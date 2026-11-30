@@ -8,6 +8,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .account_billing import AccountBilling
+from .account_login import AccountLogin
 from .account_status import AccountStatus
 from .capability import Capability
 from .network import Network
@@ -49,6 +50,11 @@ class Account(UniversalBaseModel):
     ]
     """
     The login this account came through. One login can bring several accounts, and one reconnect fixes them all.
+    """
+
+    login: AccountLogin = pydantic.Field()
+    """
+    The login it came through. An Instagram account comes through Facebook Login with its Page (facebook) or Instagram's own login (instagram). Messages, and the comment automations that send them, need the Facebook login: with Instagram's own login Meta refuses them for now, so connect the account through its Facebook Page for them (it keeps its posts and automations).
     """
 
     reconnect_by: typing_extensions.Annotated[
