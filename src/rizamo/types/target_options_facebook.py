@@ -32,11 +32,11 @@ class TargetOptionsFacebook(UniversalBaseModel):
         FieldMetadata(alias="locationId"),
         pydantic.Field(
             alias="locationId",
-            description="A Facebook Page id with a location, tagged as the post's place: feed posts (text, a link or photos) and reels. Not on a feed video or a story.",
+            description="The id of a Facebook Page with an address, digits only (its Page ID in Facebook), tagged as the post's place: feed posts (text, a link or photos) and reels. A Page Facebook does not take as a place is left out: the post goes out without it, and its target's `error` says so. Not on a feed video or a story.",
         ),
     ] = None
     """
-    A Facebook Page id with a location, tagged as the post's place: feed posts (text, a link or photos) and reels. Not on a feed video or a story.
+    The id of a Facebook Page with an address, digits only (its Page ID in Facebook), tagged as the post's place: feed posts (text, a link or photos) and reels. A Page Facebook does not take as a place is left out: the post goes out without it, and its target's `error` says so. Not on a feed video or a story.
     """
 
     is_ai_generated: typing_extensions.Annotated[

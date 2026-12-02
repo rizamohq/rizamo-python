@@ -56,11 +56,11 @@ class TargetOptionsInstagram(UniversalBaseModel):
         FieldMetadata(alias="locationId"),
         pydantic.Field(
             alias="locationId",
-            description="Feed posts, carousels and reels: a Facebook Page id used as the location. Not sent on stories.",
+            description="Feed posts, carousels and reels: the id of a Facebook Page with an address, digits only (its Page ID in Facebook), tagged as the location. A Page Instagram does not take as a place is left out: the post goes out without it, and its target's `error` says so. Not sent on stories.",
         ),
     ] = None
     """
-    Feed posts, carousels and reels: a Facebook Page id used as the location. Not sent on stories.
+    Feed posts, carousels and reels: the id of a Facebook Page with an address, digits only (its Page ID in Facebook), tagged as the location. A Page Instagram does not take as a place is left out: the post goes out without it, and its target's `error` says so. Not sent on stories.
     """
 
     fit: typing.Optional[TargetOptionsInstagramFit] = pydantic.Field(default=None)

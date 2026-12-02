@@ -75,7 +75,7 @@ class PostTarget(UniversalBaseModel):
     url: typing.Optional[str] = None
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Why it failed or is unknown. On a published target, what to know about it: a chain stopped partway, a YouTube video still processing when Rizamo last asked, or a thumbnail YouTube did not take. Null otherwise.
+    Why it failed or is unknown. On a published target, what to know about it: a chain stopped partway, a YouTube video still processing when Rizamo last asked, a thumbnail YouTube did not take, or a location Instagram or Facebook did not take, which it went out without. Null otherwise.
     """
 
     removal: typing.Optional[PostTargetRemoval] = pydantic.Field(default=None)

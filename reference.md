@@ -501,7 +501,7 @@ client.profiles.set_queue(
 </details>
 
 ## Accounts
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L39-L91">list</a>(...) -> ListAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L40-L92">list</a>(...) -> ListAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -598,7 +598,7 @@ client.accounts.list(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L93-L122">get</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L94-L123">get</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -671,7 +671,7 @@ client.accounts.get(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L124-L153">remove</a>(...) -> AccountRemoved</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L125-L154">remove</a>(...) -> AccountRemoved</code></summary>
 <dl>
 <dd>
 
@@ -744,7 +744,7 @@ client.accounts.remove(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L155-L188">update</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L156-L189">update</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -826,7 +826,7 @@ client.accounts.update(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L190-L221">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L191-L222">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
 <dl>
 <dd>
 
@@ -899,7 +899,7 @@ client.accounts.tiktok_creator_info(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L223-L280">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L224-L281">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1013,7 +1013,97 @@ client.accounts.search_music(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L282-L311">removal</a>(...) -> AccountRemoval</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L283-L326">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Places a post to this account can be tagged with, found by name: Facebook Pages with an address, the only kind Instagram and Facebook take as a location, read from Meta now (its Pages search, which may miss a Page with few followers). Set a place's `id` as the target's `locationId`. For Instagram accounts and Facebook Pages.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.search_places(
+    id="acc_01m423bp00fz39kp5pc7m42tsw",
+    q="Jardim da Estrela Lisboa",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The account (`acc_`) the post goes to: an Instagram account or a Facebook Page.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `str` — The place's name, with the city if it helps, such as `Pastelaria Versailles Lisboa`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — How many places to return, up to 10: 5 when left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L328-L357">removal</a>(...) -> AccountRemoval</code></summary>
 <dl>
 <dd>
 

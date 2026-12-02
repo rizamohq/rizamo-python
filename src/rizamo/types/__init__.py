@@ -127,6 +127,8 @@ if typing.TYPE_CHECKING:
     from .network_post_timeline_gaps_item import NetworkPostTimelineGapsItem
     from .network_post_timeline_points_item import NetworkPostTimelinePointsItem
     from .network_post_timeline_points_item_source import NetworkPostTimelinePointsItemSource
+    from .place import Place
+    from .place_address import PlaceAddress
     from .post import Post
     from .post_details import PostDetails
     from .post_details_retention import PostDetailsRetention
@@ -335,6 +337,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "NetworkPostTimelineGapsItem": ".network_post_timeline_gaps_item",
     "NetworkPostTimelinePointsItem": ".network_post_timeline_points_item",
     "NetworkPostTimelinePointsItemSource": ".network_post_timeline_points_item_source",
+    "Place": ".place",
+    "PlaceAddress": ".place_address",
     "Post": ".post",
     "PostDetails": ".post_details",
     "PostDetailsRetention": ".post_details_retention",
@@ -567,6 +571,8 @@ __all__ = [
     "NetworkPostTimelineGapsItem",
     "NetworkPostTimelinePointsItem",
     "NetworkPostTimelinePointsItemSource",
+    "Place",
+    "PlaceAddress",
     "Post",
     "PostDetails",
     "PostDetailsRetention",

@@ -13,6 +13,7 @@ if typing.TYPE_CHECKING:
         SearchMusicAccountsRequestPeriod,
         SearchMusicAccountsRequestType,
         SearchMusicAccountsResponse,
+        SearchPlacesAccountsResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "ListAccountsRequestStatus": ".types",
@@ -21,6 +22,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SearchMusicAccountsRequestPeriod": ".types",
     "SearchMusicAccountsRequestType": ".types",
     "SearchMusicAccountsResponse": ".types",
+    "SearchPlacesAccountsResponse": ".types",
 }
 
 
@@ -52,4 +54,5 @@ __all__ = [
     "SearchMusicAccountsRequestPeriod",
     "SearchMusicAccountsRequestType",
     "SearchMusicAccountsResponse",
+    "SearchPlacesAccountsResponse",
 ]

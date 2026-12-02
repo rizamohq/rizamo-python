@@ -16,6 +16,7 @@ from .types.search_music_accounts_request_genre import SearchMusicAccountsReques
 from .types.search_music_accounts_request_period import SearchMusicAccountsRequestPeriod
 from .types.search_music_accounts_request_type import SearchMusicAccountsRequestType
 from .types.search_music_accounts_response import SearchMusicAccountsResponse
+from .types.search_places_accounts_response import SearchPlacesAccountsResponse
 
 # this is used as the default value for optional parameters
 OMIT = typing.cast(typing.Any, ...)
@@ -277,6 +278,51 @@ class AccountsClient:
         _response = self._raw_client.search_music(
             id, q=q, type=type, genre=genre, country=country, period=period, request_options=request_options
         )
+        return _response.data
+
+    def search_places(
+        self,
+        id: str,
+        *,
+        q: str,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SearchPlacesAccountsResponse:
+        """
+        Places a post to this account can be tagged with, found by name: Facebook Pages with an address, the only kind Instagram and Facebook take as a location, read from Meta now (its Pages search, which may miss a Page with few followers). Set a place's `id` as the target's `locationId`. For Instagram accounts and Facebook Pages.
+
+        Parameters
+        ----------
+        id : str
+            The account (`acc_`) the post goes to: an Instagram account or a Facebook Page.
+
+        q : str
+            The place's name, with the city if it helps, such as `Pastelaria Versailles Lisboa`.
+
+        limit : typing.Optional[int]
+            How many places to return, up to 10: 5 when left out.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SearchPlacesAccountsResponse
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.accounts.search_places(
+            id="acc_01m423bp00fz39kp5pc7m42tsw",
+            q="Jardim da Estrela Lisboa",
+        )
+        """
+        _response = self._raw_client.search_places(id, q=q, limit=limit, request_options=request_options)
         return _response.data
 
     def removal(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AccountRemoval:
@@ -618,6 +664,59 @@ class AsyncAccountsClient:
         _response = await self._raw_client.search_music(
             id, q=q, type=type, genre=genre, country=country, period=period, request_options=request_options
         )
+        return _response.data
+
+    async def search_places(
+        self,
+        id: str,
+        *,
+        q: str,
+        limit: typing.Optional[int] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SearchPlacesAccountsResponse:
+        """
+        Places a post to this account can be tagged with, found by name: Facebook Pages with an address, the only kind Instagram and Facebook take as a location, read from Meta now (its Pages search, which may miss a Page with few followers). Set a place's `id` as the target's `locationId`. For Instagram accounts and Facebook Pages.
+
+        Parameters
+        ----------
+        id : str
+            The account (`acc_`) the post goes to: an Instagram account or a Facebook Page.
+
+        q : str
+            The place's name, with the city if it helps, such as `Pastelaria Versailles Lisboa`.
+
+        limit : typing.Optional[int]
+            How many places to return, up to 10: 5 when left out.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SearchPlacesAccountsResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.accounts.search_places(
+                id="acc_01m423bp00fz39kp5pc7m42tsw",
+                q="Jardim da Estrela Lisboa",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.search_places(id, q=q, limit=limit, request_options=request_options)
         return _response.data
 
     async def removal(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AccountRemoval:
