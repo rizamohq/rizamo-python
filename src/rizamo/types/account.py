@@ -54,7 +54,7 @@ class Account(UniversalBaseModel):
 
     login: AccountLogin = pydantic.Field()
     """
-    The login it came through. An Instagram account comes through Facebook Login with its Page (facebook) or Instagram's own login (instagram). Messages, and the comment automations that send them, need the Facebook login: with Instagram's own login Meta refuses them for now, so connect the account through its Facebook Page for them (it keeps its posts and automations).
+    The login it came through. An Instagram account comes through Facebook Login with its Page (facebook) or Instagram's own login (instagram). Both read and answer messages and run comment automations.
     """
 
     reconnect_by: typing_extensions.Annotated[
