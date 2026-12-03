@@ -3,5 +3,5 @@
 import typing
 
 AccountLogin = typing.Union[
-    typing.Literal["facebook", "instagram", "tiktok", "threads", "youtube", "linkedin", "google"], typing.Any
+    typing.Literal["facebook", "instagram", "tiktok", "threads", "youtube", "linkedin", "google", "bluesky"], typing.Any
 ]

@@ -66,7 +66,7 @@ class CommentAutomationsClient:
             Only this account's (`acc_`).
 
         status : typing.Optional[ListCommentAutomationsRequestStatus]
-            Paused: comments are not answered, and those that arrive meanwhile never will be.
+            Paused: comments are not answered, and those that arrive meanwhile only if it resumes with `answerRecent`.
 
         limit : typing.Optional[int]
             How many to return. Left out: every one.
@@ -124,11 +124,12 @@ class CommentAutomationsClient:
         status: typing.Optional[CreateCommentAutomationsRequestStatus] = OMIT,
         network_post_id: typing.Optional[str] = OMIT,
         post_id: typing.Optional[str] = OMIT,
+        answer_recent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommentAutomation:
         """
-        A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An Instagram account connected with Instagram login is refused too (422 `capability_missing`), as is resuming an automation on one: that login cannot send private messages yet, so connect the account through its Facebook Page, which keeps its automations.
+        A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
 
         Parameters
         ----------
@@ -173,6 +174,9 @@ class CommentAutomationsClient:
 
         post_id : typing.Optional[str]
             Or one Rizamo post (`post_`) with a target on the account, scheduled or live: it starts once the post is live there. It cannot change.
+
+        answer_recent : typing.Optional[bool]
+            Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused.
 
         idempotency_key : typing.Optional[str]
 
@@ -221,6 +225,7 @@ class CommentAutomationsClient:
             status=status,
             network_post_id=network_post_id,
             post_id=post_id,
+            answer_recent=answer_recent,
             idempotency_key=idempotency_key,
             request_options=request_options,
         )
@@ -305,10 +310,11 @@ class CommentAutomationsClient:
         once_per_person: typing.Optional[bool] = OMIT,
         utm: typing.Optional[UpdateCommentAutomationsRequestUtm] = OMIT,
         status: typing.Optional[UpdateCommentAutomationsRequestStatus] = OMIT,
+        answer_recent: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommentAutomation:
         """
-        The account and post cannot change. Pausing stops it at once; comments made while it is paused are never answered. Resuming starts from then.
+        The account and post cannot change. Pausing stops it at once; comments made while it is paused are not answered. Resuming starts from then, unless `answerRecent` asks for the last 7 days' too.
 
         Parameters
         ----------
@@ -346,7 +352,10 @@ class CommentAutomationsClient:
             UTM tags added to every address in the message, so your own analytics (Google Analytics and the like) see which network and automation brought each visitor; the Rizamo links send people to the tagged address. A tag left out takes its default: `source` the network (instagram or facebook), `medium` social, `campaign` the name as a slug ("Guide on the October reel" is guide-on-the-october-reel). An empty one adds none, and a tag already in an address stays as it is. Null: none. Changing the tags, or the name while the campaign is its slug, makes new links for the new addresses; the automation's link clicks add up across them.
 
         status : typing.Optional[UpdateCommentAutomationsRequestStatus]
-            paused stops it at once: comments made while it is paused are never answered. active resumes it from then.
+            paused stops it at once: comments made while it is paused are not answered, unless it resumes with answerRecent. active resumes it from then.
+
+        answer_recent : typing.Optional[bool]
+            Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Pass it when resuming, or on an active automation whose keywords changed. Refused on one that stays paused.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -381,6 +390,7 @@ class CommentAutomationsClient:
             once_per_person=once_per_person,
             utm=utm,
             status=status,
+            answer_recent=answer_recent,
             request_options=request_options,
         )
         return _response.data
@@ -521,7 +531,7 @@ class AsyncCommentAutomationsClient:
             Only this account's (`acc_`).
 
         status : typing.Optional[ListCommentAutomationsRequestStatus]
-            Paused: comments are not answered, and those that arrive meanwhile never will be.
+            Paused: comments are not answered, and those that arrive meanwhile only if it resumes with `answerRecent`.
 
         limit : typing.Optional[int]
             How many to return. Left out: every one.
@@ -588,11 +598,12 @@ class AsyncCommentAutomationsClient:
         status: typing.Optional[CreateCommentAutomationsRequestStatus] = OMIT,
         network_post_id: typing.Optional[str] = OMIT,
         post_id: typing.Optional[str] = OMIT,
+        answer_recent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommentAutomation:
         """
-        A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An Instagram account connected with Instagram login is refused too (422 `capability_missing`), as is resuming an automation on one: that login cannot send private messages yet, so connect the account through its Facebook Page, which keeps its automations.
+        A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
 
         Parameters
         ----------
@@ -637,6 +648,9 @@ class AsyncCommentAutomationsClient:
 
         post_id : typing.Optional[str]
             Or one Rizamo post (`post_`) with a target on the account, scheduled or live: it starts once the post is live there. It cannot change.
+
+        answer_recent : typing.Optional[bool]
+            Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused.
 
         idempotency_key : typing.Optional[str]
 
@@ -693,6 +707,7 @@ class AsyncCommentAutomationsClient:
             status=status,
             network_post_id=network_post_id,
             post_id=post_id,
+            answer_recent=answer_recent,
             idempotency_key=idempotency_key,
             request_options=request_options,
         )
@@ -793,10 +808,11 @@ class AsyncCommentAutomationsClient:
         once_per_person: typing.Optional[bool] = OMIT,
         utm: typing.Optional[UpdateCommentAutomationsRequestUtm] = OMIT,
         status: typing.Optional[UpdateCommentAutomationsRequestStatus] = OMIT,
+        answer_recent: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> CommentAutomation:
         """
-        The account and post cannot change. Pausing stops it at once; comments made while it is paused are never answered. Resuming starts from then.
+        The account and post cannot change. Pausing stops it at once; comments made while it is paused are not answered. Resuming starts from then, unless `answerRecent` asks for the last 7 days' too.
 
         Parameters
         ----------
@@ -834,7 +850,10 @@ class AsyncCommentAutomationsClient:
             UTM tags added to every address in the message, so your own analytics (Google Analytics and the like) see which network and automation brought each visitor; the Rizamo links send people to the tagged address. A tag left out takes its default: `source` the network (instagram or facebook), `medium` social, `campaign` the name as a slug ("Guide on the October reel" is guide-on-the-october-reel). An empty one adds none, and a tag already in an address stays as it is. Null: none. Changing the tags, or the name while the campaign is its slug, makes new links for the new addresses; the automation's link clicks add up across them.
 
         status : typing.Optional[UpdateCommentAutomationsRequestStatus]
-            paused stops it at once: comments made while it is paused are never answered. active resumes it from then.
+            paused stops it at once: comments made while it is paused are not answered, unless it resumes with answerRecent. active resumes it from then.
+
+        answer_recent : typing.Optional[bool]
+            Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Pass it when resuming, or on an active automation whose keywords changed. Refused on one that stays paused.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -877,6 +896,7 @@ class AsyncCommentAutomationsClient:
             once_per_person=once_per_person,
             utm=utm,
             status=status,
+            answer_recent=answer_recent,
             request_options=request_options,
         )
         return _response.data

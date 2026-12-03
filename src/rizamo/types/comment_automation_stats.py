@@ -42,6 +42,11 @@ class CommentAutomationStats(UniversalBaseModel):
     Skipped, failed and expired runs by reason, most first.
     """
 
+    unmatched: int = pydantic.Field()
+    """
+    Comments on its posts that had none of its keywords and that no other automation answered: people may be writing another word. Counted from 2026-12-03.
+    """
+
     link_clicks: typing_extensions.Annotated[
         typing.Optional[int],
         FieldMetadata(alias="linkClicks"),

@@ -1240,7 +1240,7 @@ client.connect.link(
 <dl>
 <dd>
 
-**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). LinkedIn connects in the web app only, as LinkedIn's terms ask: no connect link offers it. Once connected there, LinkedIn accounts publish and report through the API and MCP.
+**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky is coming: until Rizamo offers it, a link for it is refused as not available yet. LinkedIn connects in the web app only, as LinkedIn's terms ask: no connect link offers it. Once connected there, LinkedIn accounts publish and report through the API and MCP.
     
 </dd>
 </dl>
@@ -4786,7 +4786,7 @@ client.comment_automations.list(
 <dl>
 <dd>
 
-**status:** `typing.Optional[ListCommentAutomationsRequestStatus]` — Paused: comments are not answered, and those that arrive meanwhile never will be.
+**status:** `typing.Optional[ListCommentAutomationsRequestStatus]` — Paused: comments are not answered, and those that arrive meanwhile only if it resumes with `answerRecent`.
     
 </dd>
 </dl>
@@ -4822,7 +4822,7 @@ client.comment_automations.list(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L110-L227">create</a>(...) -> CommentAutomation</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L110-L232">create</a>(...) -> CommentAutomation</code></summary>
 <dl>
 <dd>
 
@@ -4834,7 +4834,7 @@ client.comment_automations.list(
 <dl>
 <dd>
 
-A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An Instagram account connected with Instagram login is refused too (422 `capability_missing`), as is resuming an automation on one: that login cannot send private messages yet, so connect the account through its Facebook Page, which keeps its automations.
+A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
 </dd>
 </dl>
 </dd>
@@ -5004,6 +5004,14 @@ client.comment_automations.create(
 <dl>
 <dd>
 
+**answer_recent:** `typing.Optional[bool]` — Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -5016,7 +5024,7 @@ client.comment_automations.create(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L229-L258">get</a>(...) -> CommentAutomation</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L234-L263">get</a>(...) -> CommentAutomation</code></summary>
 <dl>
 <dd>
 
@@ -5089,7 +5097,7 @@ client.comment_automations.get(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L260-L291">delete</a>(...) -> DeleteCommentAutomationsResponse</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L265-L296">delete</a>(...) -> DeleteCommentAutomationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -5162,7 +5170,7 @@ client.comment_automations.delete(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L293-L386">update</a>(...) -> CommentAutomation</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L298-L396">update</a>(...) -> CommentAutomation</code></summary>
 <dl>
 <dd>
 
@@ -5174,7 +5182,7 @@ client.comment_automations.delete(
 <dl>
 <dd>
 
-The account and post cannot change. Pausing stops it at once; comments made while it is paused are never answered. Resuming starts from then.
+The account and post cannot change. Pausing stops it at once; comments made while it is paused are not answered. Resuming starts from then, unless `answerRecent` asks for the last 7 days' too.
 </dd>
 </dl>
 </dd>
@@ -5304,7 +5312,15 @@ client.comment_automations.update(
 <dl>
 <dd>
 
-**status:** `typing.Optional[UpdateCommentAutomationsRequestStatus]` — paused stops it at once: comments made while it is paused are never answered. active resumes it from then.
+**status:** `typing.Optional[UpdateCommentAutomationsRequestStatus]` — paused stops it at once: comments made while it is paused are not answered, unless it resumes with answerRecent. active resumes it from then.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**answer_recent:** `typing.Optional[bool]` — Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Pass it when resuming, or on an active automation whose keywords changed. Refused on one that stays paused.
     
 </dd>
 </dl>
@@ -5324,7 +5340,7 @@ client.comment_automations.update(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L388-L438">runs</a>(...) -> RunsCommentAutomationsResponse</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L398-L448">runs</a>(...) -> RunsCommentAutomationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -5421,7 +5437,7 @@ client.comment_automations.runs(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L440-L484">test</a>(...) -> CommentAutomationTest</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L450-L494">test</a>(...) -> CommentAutomationTest</code></summary>
 <dl>
 <dd>
 

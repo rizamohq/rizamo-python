@@ -26,7 +26,7 @@ class CommentAutomation(UniversalBaseModel):
     name: str
     status: CommentAutomationStatus = pydantic.Field()
     """
-    Paused: comments are not answered, and those that arrive meanwhile never will be.
+    Paused: comments are not answered, and those that arrive meanwhile only if it resumes with `answerRecent`.
     """
 
     paused_reason: typing_extensions.Annotated[
