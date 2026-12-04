@@ -18,7 +18,7 @@ class UpdateCommentAutomationsRequestMessage(UniversalBaseModel):
 
     text: str = pydantic.Field()
     """
-    With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30.
+    With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (47 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30.
     """
 
     more_texts: typing_extensions.Annotated[

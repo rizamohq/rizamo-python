@@ -66,6 +66,7 @@ if typing.TYPE_CHECKING:
     from .chain_part_result_status import ChainPartResultStatus
     from .comment_automation import CommentAutomation
     from .comment_automation_follow_gate import CommentAutomationFollowGate
+    from .comment_automation_link_reminder import CommentAutomationLinkReminder
     from .comment_automation_links_item import CommentAutomationLinksItem
     from .comment_automation_match import CommentAutomationMatch
     from .comment_automation_message import CommentAutomationMessage
@@ -292,6 +293,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ChainPartResultStatus": ".chain_part_result_status",
     "CommentAutomation": ".comment_automation",
     "CommentAutomationFollowGate": ".comment_automation_follow_gate",
+    "CommentAutomationLinkReminder": ".comment_automation_link_reminder",
     "CommentAutomationLinksItem": ".comment_automation_links_item",
     "CommentAutomationMatch": ".comment_automation_match",
     "CommentAutomationMessage": ".comment_automation_message",
@@ -540,6 +542,7 @@ __all__ = [
     "ChainPartResultStatus",
     "CommentAutomation",
     "CommentAutomationFollowGate",
+    "CommentAutomationLinkReminder",
     "CommentAutomationLinksItem",
     "CommentAutomationMatch",
     "CommentAutomationMessage",

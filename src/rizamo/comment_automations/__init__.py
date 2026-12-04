@@ -8,6 +8,7 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .types import (
         CreateCommentAutomationsRequestFollowGate,
+        CreateCommentAutomationsRequestLinkReminder,
         CreateCommentAutomationsRequestMatch,
         CreateCommentAutomationsRequestMessage,
         CreateCommentAutomationsRequestMessageMoreButtonsItem,
@@ -20,6 +21,7 @@ if typing.TYPE_CHECKING:
         RunsCommentAutomationsRequestStatus,
         RunsCommentAutomationsResponse,
         UpdateCommentAutomationsRequestFollowGate,
+        UpdateCommentAutomationsRequestLinkReminder,
         UpdateCommentAutomationsRequestMatch,
         UpdateCommentAutomationsRequestMessage,
         UpdateCommentAutomationsRequestMessageMoreButtonsItem,
@@ -29,6 +31,7 @@ if typing.TYPE_CHECKING:
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateCommentAutomationsRequestFollowGate": ".types",
+    "CreateCommentAutomationsRequestLinkReminder": ".types",
     "CreateCommentAutomationsRequestMatch": ".types",
     "CreateCommentAutomationsRequestMessage": ".types",
     "CreateCommentAutomationsRequestMessageMoreButtonsItem": ".types",
@@ -41,6 +44,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RunsCommentAutomationsRequestStatus": ".types",
     "RunsCommentAutomationsResponse": ".types",
     "UpdateCommentAutomationsRequestFollowGate": ".types",
+    "UpdateCommentAutomationsRequestLinkReminder": ".types",
     "UpdateCommentAutomationsRequestMatch": ".types",
     "UpdateCommentAutomationsRequestMessage": ".types",
     "UpdateCommentAutomationsRequestMessageMoreButtonsItem": ".types",
@@ -73,6 +77,7 @@ def __dir__():
 
 __all__ = [
     "CreateCommentAutomationsRequestFollowGate",
+    "CreateCommentAutomationsRequestLinkReminder",
     "CreateCommentAutomationsRequestMatch",
     "CreateCommentAutomationsRequestMessage",
     "CreateCommentAutomationsRequestMessageMoreButtonsItem",
@@ -85,6 +90,7 @@ __all__ = [
     "RunsCommentAutomationsRequestStatus",
     "RunsCommentAutomationsResponse",
     "UpdateCommentAutomationsRequestFollowGate",
+    "UpdateCommentAutomationsRequestLinkReminder",
     "UpdateCommentAutomationsRequestMatch",
     "UpdateCommentAutomationsRequestMessage",
     "UpdateCommentAutomationsRequestMessageMoreButtonsItem",

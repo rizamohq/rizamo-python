@@ -7,6 +7,7 @@ from importlib import import_module
 
 if typing.TYPE_CHECKING:
     from .create_comment_automations_request_follow_gate import CreateCommentAutomationsRequestFollowGate
+    from .create_comment_automations_request_link_reminder import CreateCommentAutomationsRequestLinkReminder
     from .create_comment_automations_request_match import CreateCommentAutomationsRequestMatch
     from .create_comment_automations_request_message import CreateCommentAutomationsRequestMessage
     from .create_comment_automations_request_message_more_buttons_item import (
@@ -21,6 +22,7 @@ if typing.TYPE_CHECKING:
     from .runs_comment_automations_request_status import RunsCommentAutomationsRequestStatus
     from .runs_comment_automations_response import RunsCommentAutomationsResponse
     from .update_comment_automations_request_follow_gate import UpdateCommentAutomationsRequestFollowGate
+    from .update_comment_automations_request_link_reminder import UpdateCommentAutomationsRequestLinkReminder
     from .update_comment_automations_request_match import UpdateCommentAutomationsRequestMatch
     from .update_comment_automations_request_message import UpdateCommentAutomationsRequestMessage
     from .update_comment_automations_request_message_more_buttons_item import (
@@ -31,6 +33,7 @@ if typing.TYPE_CHECKING:
     from .update_comment_automations_request_utm import UpdateCommentAutomationsRequestUtm
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateCommentAutomationsRequestFollowGate": ".create_comment_automations_request_follow_gate",
+    "CreateCommentAutomationsRequestLinkReminder": ".create_comment_automations_request_link_reminder",
     "CreateCommentAutomationsRequestMatch": ".create_comment_automations_request_match",
     "CreateCommentAutomationsRequestMessage": ".create_comment_automations_request_message",
     "CreateCommentAutomationsRequestMessageMoreButtonsItem": ".create_comment_automations_request_message_more_buttons_item",
@@ -43,6 +46,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "RunsCommentAutomationsRequestStatus": ".runs_comment_automations_request_status",
     "RunsCommentAutomationsResponse": ".runs_comment_automations_response",
     "UpdateCommentAutomationsRequestFollowGate": ".update_comment_automations_request_follow_gate",
+    "UpdateCommentAutomationsRequestLinkReminder": ".update_comment_automations_request_link_reminder",
     "UpdateCommentAutomationsRequestMatch": ".update_comment_automations_request_match",
     "UpdateCommentAutomationsRequestMessage": ".update_comment_automations_request_message",
     "UpdateCommentAutomationsRequestMessageMoreButtonsItem": ".update_comment_automations_request_message_more_buttons_item",
@@ -75,6 +79,7 @@ def __dir__():
 
 __all__ = [
     "CreateCommentAutomationsRequestFollowGate",
+    "CreateCommentAutomationsRequestLinkReminder",
     "CreateCommentAutomationsRequestMatch",
     "CreateCommentAutomationsRequestMessage",
     "CreateCommentAutomationsRequestMessageMoreButtonsItem",
@@ -87,6 +92,7 @@ __all__ = [
     "RunsCommentAutomationsRequestStatus",
     "RunsCommentAutomationsResponse",
     "UpdateCommentAutomationsRequestFollowGate",
+    "UpdateCommentAutomationsRequestLinkReminder",
     "UpdateCommentAutomationsRequestMatch",
     "UpdateCommentAutomationsRequestMessage",
     "UpdateCommentAutomationsRequestMessageMoreButtonsItem",

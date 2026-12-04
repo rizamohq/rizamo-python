@@ -51,6 +51,18 @@ class TargetOptionsFacebook(UniversalBaseModel):
     Reels: labels the reel as made or edited with AI. Facebook's API takes the label on reels only.
     """
 
+    thumbnail_media_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="thumbnailMediaId"),
+        pydantic.Field(
+            alias="thumbnailMediaId",
+            description="Reels, and a single video sent as a feed post: an image uploaded to Rizamo, by its media id, as the cover, set once the video is live. If Facebook refuses it, the post stays live with Facebook's own cover and its target's `error` says so.",
+        ),
+    ] = None
+    """
+    Reels, and a single video sent as a feed post: an image uploaded to Rizamo, by its media id, as the cover, set once the video is live. If Facebook refuses it, the post stays live with Facebook's own cover and its target's `error` says so.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

@@ -426,7 +426,7 @@ class PostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ValidatePostsResponse:
         """
-        Takes what Create a post takes and creates nothing. `problems` are what would stop it now; `warnings` are what would stop it from being scheduled or published later, such as Instagram without an image or a video. Each target says what Rizamo would do to its files, and `scheduledAt` when it would go out (with `queue: true`, the queue's next time free for all of its accounts).
+        Takes what Create a post takes and creates nothing. `problems` are what would stop it now; `warnings` are what would stop it from being scheduled or published later, such as Instagram without an image or a video. Agents and API keys are also told when the text asks people to comment a word (such as GUIDE) and no comment automation answers it. Each target says what Rizamo would do to its files, and `scheduledAt` when it would go out (with `queue: true`, the queue's next time free for all of its accounts).
 
         Parameters
         ----------
@@ -1104,7 +1104,7 @@ class AsyncPostsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ValidatePostsResponse:
         """
-        Takes what Create a post takes and creates nothing. `problems` are what would stop it now; `warnings` are what would stop it from being scheduled or published later, such as Instagram without an image or a video. Each target says what Rizamo would do to its files, and `scheduledAt` when it would go out (with `queue: true`, the queue's next time free for all of its accounts).
+        Takes what Create a post takes and creates nothing. `problems` are what would stop it now; `warnings` are what would stop it from being scheduled or published later, such as Instagram without an image or a video. Agents and API keys are also told when the text asks people to comment a word (such as GUIDE) and no comment automation answers it. Each target says what Rizamo would do to its files, and `scheduledAt` when it would go out (with `queue: true`, the queue's next time free for all of its accounts).
 
         Parameters
         ----------

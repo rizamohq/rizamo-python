@@ -27,11 +27,23 @@ class TargetOptionsInstagram(UniversalBaseModel):
         FieldMetadata(alias="coverUrl"),
         pydantic.Field(
             alias="coverUrl",
-            description="Reels, and a single video sent as a feed post (Instagram makes it a reel): an image as the cover, at a public link Instagram downloads when the post goes out. Not with `coverOffsetMs`.",
+            description="Reels, and a single video sent as a feed post (Instagram makes it a reel): an image as the cover, at a public link Instagram downloads when the post goes out, so never a link to Rizamo's media, which expires: use `coverMediaId`. Not with `coverMediaId` or `coverOffsetMs`.",
         ),
     ] = None
     """
-    Reels, and a single video sent as a feed post (Instagram makes it a reel): an image as the cover, at a public link Instagram downloads when the post goes out. Not with `coverOffsetMs`.
+    Reels, and a single video sent as a feed post (Instagram makes it a reel): an image as the cover, at a public link Instagram downloads when the post goes out, so never a link to Rizamo's media, which expires: use `coverMediaId`. Not with `coverMediaId` or `coverOffsetMs`.
+    """
+
+    cover_media_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="coverMediaId"),
+        pydantic.Field(
+            alias="coverMediaId",
+            description="Reels, and a single video sent as a feed post: an image uploaded to Rizamo, by its media id, as the cover. Not with `coverUrl` or `coverOffsetMs`.",
+        ),
+    ] = None
+    """
+    Reels, and a single video sent as a feed post: an image uploaded to Rizamo, by its media id, as the cover. Not with `coverUrl` or `coverOffsetMs`.
     """
 
     cover_offset_ms: typing_extensions.Annotated[
@@ -39,11 +51,11 @@ class TargetOptionsInstagram(UniversalBaseModel):
         FieldMetadata(alias="coverOffsetMs"),
         pydantic.Field(
             alias="coverOffsetMs",
-            description="Reels, and a single video sent as a feed post: the frame this many milliseconds in becomes the cover. Instagram's default is 0, the first frame. Not with `coverUrl`.",
+            description="Reels, and a single video sent as a feed post: the frame this many milliseconds in becomes the cover. Instagram's default is 0, the first frame. Not with `coverMediaId` or `coverUrl`.",
         ),
     ] = None
     """
-    Reels, and a single video sent as a feed post: the frame this many milliseconds in becomes the cover. Instagram's default is 0, the first frame. Not with `coverUrl`.
+    Reels, and a single video sent as a feed post: the frame this many milliseconds in becomes the cover. Instagram's default is 0, the first frame. Not with `coverMediaId` or `coverUrl`.
     """
 
     collaborators: typing.Optional[typing.List[str]] = pydantic.Field(default=None)

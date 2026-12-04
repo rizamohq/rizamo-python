@@ -9,6 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .actor import Actor
 from .comment_automation_follow_gate import CommentAutomationFollowGate
+from .comment_automation_link_reminder import CommentAutomationLinkReminder
 from .comment_automation_links_item import CommentAutomationLinksItem
 from .comment_automation_match import CommentAutomationMatch
 from .comment_automation_message import CommentAutomationMessage
@@ -88,6 +89,17 @@ class CommentAutomation(UniversalBaseModel):
     ]
     """
     Answers people who mention the Instagram account in a story, once a day each, instead of comments.
+    """
+
+    messages_only: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="messagesOnly"),
+        pydantic.Field(
+            alias="messagesOnly", description="Answers direct messages with one of the keywords alone, never comments."
+        ),
+    ]
+    """
+    Answers direct messages with one of the keywords alone, never comments.
     """
 
     direct_messages: typing_extensions.Annotated[
@@ -172,6 +184,15 @@ class CommentAutomation(UniversalBaseModel):
     ] = None
     """
     The first message has only a button; the message goes out once they tap it or write back. Null: the message goes at once.
+    """
+
+    link_reminder: typing_extensions.Annotated[
+        typing.Optional[CommentAutomationLinkReminder],
+        FieldMetadata(alias="linkReminder"),
+        pydantic.Field(alias="linkReminder", description="Sent once to people who did not open the link. Null: none."),
+    ] = None
+    """
+    Sent once to people who did not open the link. Null: none.
     """
 
     once_per_person: typing_extensions.Annotated[
