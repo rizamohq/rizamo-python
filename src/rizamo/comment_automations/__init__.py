@@ -12,6 +12,7 @@ if typing.TYPE_CHECKING:
         CreateCommentAutomationsRequestMessage,
         CreateCommentAutomationsRequestMessageMoreButtonsItem,
         CreateCommentAutomationsRequestStatus,
+        CreateCommentAutomationsRequestTapFirst,
         CreateCommentAutomationsRequestUtm,
         DeleteCommentAutomationsResponse,
         ListCommentAutomationsRequestStatus,
@@ -23,6 +24,7 @@ if typing.TYPE_CHECKING:
         UpdateCommentAutomationsRequestMessage,
         UpdateCommentAutomationsRequestMessageMoreButtonsItem,
         UpdateCommentAutomationsRequestStatus,
+        UpdateCommentAutomationsRequestTapFirst,
         UpdateCommentAutomationsRequestUtm,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -31,6 +33,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateCommentAutomationsRequestMessage": ".types",
     "CreateCommentAutomationsRequestMessageMoreButtonsItem": ".types",
     "CreateCommentAutomationsRequestStatus": ".types",
+    "CreateCommentAutomationsRequestTapFirst": ".types",
     "CreateCommentAutomationsRequestUtm": ".types",
     "DeleteCommentAutomationsResponse": ".types",
     "ListCommentAutomationsRequestStatus": ".types",
@@ -42,6 +45,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateCommentAutomationsRequestMessage": ".types",
     "UpdateCommentAutomationsRequestMessageMoreButtonsItem": ".types",
     "UpdateCommentAutomationsRequestStatus": ".types",
+    "UpdateCommentAutomationsRequestTapFirst": ".types",
     "UpdateCommentAutomationsRequestUtm": ".types",
 }
 
@@ -73,6 +77,7 @@ __all__ = [
     "CreateCommentAutomationsRequestMessage",
     "CreateCommentAutomationsRequestMessageMoreButtonsItem",
     "CreateCommentAutomationsRequestStatus",
+    "CreateCommentAutomationsRequestTapFirst",
     "CreateCommentAutomationsRequestUtm",
     "DeleteCommentAutomationsResponse",
     "ListCommentAutomationsRequestStatus",
@@ -84,5 +89,6 @@ __all__ = [
     "UpdateCommentAutomationsRequestMessage",
     "UpdateCommentAutomationsRequestMessageMoreButtonsItem",
     "UpdateCommentAutomationsRequestStatus",
+    "UpdateCommentAutomationsRequestTapFirst",
     "UpdateCommentAutomationsRequestUtm",
 ]

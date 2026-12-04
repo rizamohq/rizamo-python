@@ -11,6 +11,7 @@ from .comment_automation_run_commenter import CommentAutomationRunCommenter
 from .comment_automation_run_follow_gate import CommentAutomationRunFollowGate
 from .comment_automation_run_reason import CommentAutomationRunReason
 from .comment_automation_run_status import CommentAutomationRunStatus
+from .comment_automation_run_tap_first import CommentAutomationRunTapFirst
 from .comment_automation_run_trigger import CommentAutomationRunTrigger
 
 
@@ -21,7 +22,7 @@ class CommentAutomationRun(UniversalBaseModel):
     ]
     trigger: CommentAutomationRunTrigger = pydantic.Field()
     """
-    What they wrote: a comment, or a direct message (`directMessages`), which `commentId`, `comment` and `commentedAt` then are.
+    What they did: a comment, a direct message (`directMessages`) or a story that mentions the account (`storyMentions`, whose `comment` is empty). `commentId` and `commentedAt` are then that message's.
     """
 
     thread_id: typing_extensions.Annotated[
@@ -68,7 +69,7 @@ class CommentAutomationRun(UniversalBaseModel):
     ]
     status: CommentAutomationRunStatus = pydantic.Field()
     """
-    pending: going out within minutes. waiting: the follow gate asked and waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why.
+    pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why.
     """
 
     reason: typing.Optional[CommentAutomationRunReason] = pydantic.Field(default=None)
@@ -88,6 +89,18 @@ class CommentAutomationRun(UniversalBaseModel):
     ] = None
     """
     Where the person is in the follow gate. Null without one.
+    """
+
+    tap_first: typing_extensions.Annotated[
+        typing.Optional[CommentAutomationRunTapFirst],
+        FieldMetadata(alias="tapFirst"),
+        pydantic.Field(
+            alias="tapFirst",
+            description="Whether they tapped the button of the first message. Null when the automation did not ask them to.",
+        ),
+    ] = None
+    """
+    Whether they tapped the button of the first message. Null when the automation did not ask them to.
     """
 
     public_reply: typing_extensions.Annotated[

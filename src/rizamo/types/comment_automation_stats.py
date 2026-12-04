@@ -8,12 +8,13 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .comment_automation_stats_failures_item import CommentAutomationStatsFailuresItem
 from .comment_automation_stats_follow_gate import CommentAutomationStatsFollowGate
+from .comment_automation_stats_tap_first import CommentAutomationStatsTapFirst
 
 
 class CommentAutomationStats(UniversalBaseModel):
     triggered: int = pydantic.Field()
     """
-    Comments that matched, and direct messages with `directMessages`.
+    Comments that matched, direct messages with `directMessages`, and stories with `storyMentions`.
     """
 
     sent: int = pydantic.Field()
@@ -23,7 +24,7 @@ class CommentAutomationStats(UniversalBaseModel):
 
     waiting: int = pydantic.Field()
     """
-    Matched comments still on their way, and people the follow gate is waiting on.
+    Matched comments still on their way, and people whose reply it waits for: the follow gate's, or a tap on the first message's button.
     """
 
     skipped: int = pydantic.Field()
@@ -34,7 +35,7 @@ class CommentAutomationStats(UniversalBaseModel):
     failed: int
     expired: int = pydantic.Field()
     """
-    People the follow gate waited on in vain: no reply within 7 days. triggered is sent, waiting, skipped, failed and expired added up.
+    People who never replied to the follow gate, or never tapped the first message's button, within 7 days. triggered is sent, waiting, skipped, failed and expired added up.
     """
 
     failures: typing.List[CommentAutomationStatsFailuresItem] = pydantic.Field()
@@ -67,6 +68,18 @@ class CommentAutomationStats(UniversalBaseModel):
     ] = None
     """
     Null when the automation has no follow gate and never had runs with one.
+    """
+
+    tap_first: typing_extensions.Annotated[
+        typing.Optional[CommentAutomationStatsTapFirst],
+        FieldMetadata(alias="tapFirst"),
+        pydantic.Field(
+            alias="tapFirst",
+            description="Null when the automation does not ask people to tap first and never had runs that did.",
+        ),
+    ] = None
+    """
+    Null when the automation does not ask people to tap first and never had runs that did.
     """
 
     sent_today: typing_extensions.Annotated[

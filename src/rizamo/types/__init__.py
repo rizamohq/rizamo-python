@@ -75,16 +75,22 @@ if typing.TYPE_CHECKING:
     from .comment_automation_run_follow_gate import CommentAutomationRunFollowGate
     from .comment_automation_run_reason import CommentAutomationRunReason
     from .comment_automation_run_status import CommentAutomationRunStatus
+    from .comment_automation_run_tap_first import CommentAutomationRunTapFirst
     from .comment_automation_run_trigger import CommentAutomationRunTrigger
     from .comment_automation_stats import CommentAutomationStats
     from .comment_automation_stats_failures_item import CommentAutomationStatsFailuresItem
     from .comment_automation_stats_failures_item_reason import CommentAutomationStatsFailuresItemReason
     from .comment_automation_stats_follow_gate import CommentAutomationStatsFollowGate
+    from .comment_automation_stats_tap_first import CommentAutomationStatsTapFirst
     from .comment_automation_status import CommentAutomationStatus
+    from .comment_automation_tap_first import CommentAutomationTapFirst
     from .comment_automation_test import CommentAutomationTest
     from .comment_automation_test_after_follow import CommentAutomationTestAfterFollow
     from .comment_automation_test_after_follow_button import CommentAutomationTestAfterFollowButton
     from .comment_automation_test_after_follow_more_buttons_item import CommentAutomationTestAfterFollowMoreButtonsItem
+    from .comment_automation_test_after_tap import CommentAutomationTestAfterTap
+    from .comment_automation_test_after_tap_button import CommentAutomationTestAfterTapButton
+    from .comment_automation_test_after_tap_more_buttons_item import CommentAutomationTestAfterTapMoreButtonsItem
     from .comment_automation_test_private_reply import CommentAutomationTestPrivateReply
     from .comment_automation_test_private_reply_button import CommentAutomationTestPrivateReplyButton
     from .comment_automation_test_private_reply_more_buttons_item import (
@@ -122,6 +128,8 @@ if typing.TYPE_CHECKING:
     from .media_status import MediaStatus
     from .media_type import MediaType
     from .message import Message
+    from .message_attachments_item import MessageAttachmentsItem
+    from .message_attachments_item_type import MessageAttachmentsItemType
     from .message_delivery import MessageDelivery
     from .message_direction import MessageDirection
     from .music_track import MusicTrack
@@ -163,6 +171,7 @@ if typing.TYPE_CHECKING:
     from .target_edit import TargetEdit
     from .target_edit_result import TargetEditResult
     from .target_options import TargetOptions
+    from .target_options_bluesky import TargetOptionsBluesky
     from .target_options_facebook import TargetOptionsFacebook
     from .target_options_facebook_call_to_action import TargetOptionsFacebookCallToAction
     from .target_options_facebook_call_to_action_type import TargetOptionsFacebookCallToActionType
@@ -292,16 +301,22 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CommentAutomationRunFollowGate": ".comment_automation_run_follow_gate",
     "CommentAutomationRunReason": ".comment_automation_run_reason",
     "CommentAutomationRunStatus": ".comment_automation_run_status",
+    "CommentAutomationRunTapFirst": ".comment_automation_run_tap_first",
     "CommentAutomationRunTrigger": ".comment_automation_run_trigger",
     "CommentAutomationStats": ".comment_automation_stats",
     "CommentAutomationStatsFailuresItem": ".comment_automation_stats_failures_item",
     "CommentAutomationStatsFailuresItemReason": ".comment_automation_stats_failures_item_reason",
     "CommentAutomationStatsFollowGate": ".comment_automation_stats_follow_gate",
+    "CommentAutomationStatsTapFirst": ".comment_automation_stats_tap_first",
     "CommentAutomationStatus": ".comment_automation_status",
+    "CommentAutomationTapFirst": ".comment_automation_tap_first",
     "CommentAutomationTest": ".comment_automation_test",
     "CommentAutomationTestAfterFollow": ".comment_automation_test_after_follow",
     "CommentAutomationTestAfterFollowButton": ".comment_automation_test_after_follow_button",
     "CommentAutomationTestAfterFollowMoreButtonsItem": ".comment_automation_test_after_follow_more_buttons_item",
+    "CommentAutomationTestAfterTap": ".comment_automation_test_after_tap",
+    "CommentAutomationTestAfterTapButton": ".comment_automation_test_after_tap_button",
+    "CommentAutomationTestAfterTapMoreButtonsItem": ".comment_automation_test_after_tap_more_buttons_item",
     "CommentAutomationTestPrivateReply": ".comment_automation_test_private_reply",
     "CommentAutomationTestPrivateReplyButton": ".comment_automation_test_private_reply_button",
     "CommentAutomationTestPrivateReplyMoreButtonsItem": ".comment_automation_test_private_reply_more_buttons_item",
@@ -337,6 +352,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MediaStatus": ".media_status",
     "MediaType": ".media_type",
     "Message": ".message",
+    "MessageAttachmentsItem": ".message_attachments_item",
+    "MessageAttachmentsItemType": ".message_attachments_item_type",
     "MessageDelivery": ".message_delivery",
     "MessageDirection": ".message_direction",
     "MusicTrack": ".music_track",
@@ -378,6 +395,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetEdit": ".target_edit",
     "TargetEditResult": ".target_edit_result",
     "TargetOptions": ".target_options",
+    "TargetOptionsBluesky": ".target_options_bluesky",
     "TargetOptionsFacebook": ".target_options_facebook",
     "TargetOptionsFacebookCallToAction": ".target_options_facebook_call_to_action",
     "TargetOptionsFacebookCallToActionType": ".target_options_facebook_call_to_action_type",
@@ -531,16 +549,22 @@ __all__ = [
     "CommentAutomationRunFollowGate",
     "CommentAutomationRunReason",
     "CommentAutomationRunStatus",
+    "CommentAutomationRunTapFirst",
     "CommentAutomationRunTrigger",
     "CommentAutomationStats",
     "CommentAutomationStatsFailuresItem",
     "CommentAutomationStatsFailuresItemReason",
     "CommentAutomationStatsFollowGate",
+    "CommentAutomationStatsTapFirst",
     "CommentAutomationStatus",
+    "CommentAutomationTapFirst",
     "CommentAutomationTest",
     "CommentAutomationTestAfterFollow",
     "CommentAutomationTestAfterFollowButton",
     "CommentAutomationTestAfterFollowMoreButtonsItem",
+    "CommentAutomationTestAfterTap",
+    "CommentAutomationTestAfterTapButton",
+    "CommentAutomationTestAfterTapMoreButtonsItem",
     "CommentAutomationTestPrivateReply",
     "CommentAutomationTestPrivateReplyButton",
     "CommentAutomationTestPrivateReplyMoreButtonsItem",
@@ -576,6 +600,8 @@ __all__ = [
     "MediaStatus",
     "MediaType",
     "Message",
+    "MessageAttachmentsItem",
+    "MessageAttachmentsItemType",
     "MessageDelivery",
     "MessageDirection",
     "MusicTrack",
@@ -617,6 +643,7 @@ __all__ = [
     "TargetEdit",
     "TargetEditResult",
     "TargetOptions",
+    "TargetOptionsBluesky",
     "TargetOptionsFacebook",
     "TargetOptionsFacebookCallToAction",
     "TargetOptionsFacebookCallToActionType",

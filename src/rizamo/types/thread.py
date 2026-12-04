@@ -62,7 +62,7 @@ class Thread(UniversalBaseModel):
 
     preview: str = pydantic.Field()
     """
-    The newest message's text, empty when that message has none.
+    The newest message's text, or what it is when it has none (`Photo`, `Story mention`). Empty when the network does not say.
     """
 
     last_message_at: typing_extensions.Annotated[
@@ -81,11 +81,11 @@ class Thread(UniversalBaseModel):
         FieldMetadata(alias="replyWindowEndsAt"),
         pydantic.Field(
             alias="replyWindowEndsAt",
-            description="Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null for comments, which have none.",
+            description="Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null where the network sets no limit, as for comments.",
         ),
     ] = None
     """
-    Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null for comments, which have none.
+    Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null where the network sets no limit, as for comments.
     """
 
     if IS_PYDANTIC_V2:

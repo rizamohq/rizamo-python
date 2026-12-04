@@ -13,6 +13,7 @@ if typing.TYPE_CHECKING:
         CreateCommentAutomationsRequestMessageMoreButtonsItem,
     )
     from .create_comment_automations_request_status import CreateCommentAutomationsRequestStatus
+    from .create_comment_automations_request_tap_first import CreateCommentAutomationsRequestTapFirst
     from .create_comment_automations_request_utm import CreateCommentAutomationsRequestUtm
     from .delete_comment_automations_response import DeleteCommentAutomationsResponse
     from .list_comment_automations_request_status import ListCommentAutomationsRequestStatus
@@ -26,6 +27,7 @@ if typing.TYPE_CHECKING:
         UpdateCommentAutomationsRequestMessageMoreButtonsItem,
     )
     from .update_comment_automations_request_status import UpdateCommentAutomationsRequestStatus
+    from .update_comment_automations_request_tap_first import UpdateCommentAutomationsRequestTapFirst
     from .update_comment_automations_request_utm import UpdateCommentAutomationsRequestUtm
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateCommentAutomationsRequestFollowGate": ".create_comment_automations_request_follow_gate",
@@ -33,6 +35,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateCommentAutomationsRequestMessage": ".create_comment_automations_request_message",
     "CreateCommentAutomationsRequestMessageMoreButtonsItem": ".create_comment_automations_request_message_more_buttons_item",
     "CreateCommentAutomationsRequestStatus": ".create_comment_automations_request_status",
+    "CreateCommentAutomationsRequestTapFirst": ".create_comment_automations_request_tap_first",
     "CreateCommentAutomationsRequestUtm": ".create_comment_automations_request_utm",
     "DeleteCommentAutomationsResponse": ".delete_comment_automations_response",
     "ListCommentAutomationsRequestStatus": ".list_comment_automations_request_status",
@@ -44,6 +47,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateCommentAutomationsRequestMessage": ".update_comment_automations_request_message",
     "UpdateCommentAutomationsRequestMessageMoreButtonsItem": ".update_comment_automations_request_message_more_buttons_item",
     "UpdateCommentAutomationsRequestStatus": ".update_comment_automations_request_status",
+    "UpdateCommentAutomationsRequestTapFirst": ".update_comment_automations_request_tap_first",
     "UpdateCommentAutomationsRequestUtm": ".update_comment_automations_request_utm",
 }
 
@@ -75,6 +79,7 @@ __all__ = [
     "CreateCommentAutomationsRequestMessage",
     "CreateCommentAutomationsRequestMessageMoreButtonsItem",
     "CreateCommentAutomationsRequestStatus",
+    "CreateCommentAutomationsRequestTapFirst",
     "CreateCommentAutomationsRequestUtm",
     "DeleteCommentAutomationsResponse",
     "ListCommentAutomationsRequestStatus",
@@ -86,5 +91,6 @@ __all__ = [
     "UpdateCommentAutomationsRequestMessage",
     "UpdateCommentAutomationsRequestMessageMoreButtonsItem",
     "UpdateCommentAutomationsRequestStatus",
+    "UpdateCommentAutomationsRequestTapFirst",
     "UpdateCommentAutomationsRequestUtm",
 ]

@@ -2,4 +2,4 @@
 
 import typing
 
-CommentAutomationRunTrigger = typing.Union[typing.Literal["comment", "message"], typing.Any]
+CommentAutomationRunTrigger = typing.Union[typing.Literal["comment", "message", "story_mention"], typing.Any]

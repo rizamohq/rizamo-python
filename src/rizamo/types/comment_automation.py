@@ -14,6 +14,7 @@ from .comment_automation_match import CommentAutomationMatch
 from .comment_automation_message import CommentAutomationMessage
 from .comment_automation_stats import CommentAutomationStats
 from .comment_automation_status import CommentAutomationStatus
+from .comment_automation_tap_first import CommentAutomationTapFirst
 from .comment_automation_utm import CommentAutomationUtm
 from .network import Network
 
@@ -46,11 +47,11 @@ class CommentAutomation(UniversalBaseModel):
         FieldMetadata(alias="networkPostId"),
         pydantic.Field(
             alias="networkPostId",
-            description="Only comments on this post on the network (`List posts on the networks`). Null with `postId` null and `nextPost` false: every post of the account, new ones too.",
+            description="Only comments on this post on the network (`List posts on the networks`). Null with `postId` null, and `nextPost` and `storyMentions` false: every post of the account, new ones too.",
         ),
     ] = None
     """
-    Only comments on this post on the network (`List posts on the networks`). Null with `postId` null and `nextPost` false: every post of the account, new ones too.
+    Only comments on this post on the network (`List posts on the networks`). Null with `postId` null, and `nextPost` and `storyMentions` false: every post of the account, new ones too.
     """
 
     post_id: typing_extensions.Annotated[
@@ -75,6 +76,18 @@ class CommentAutomation(UniversalBaseModel):
     ]
     """
     Waiting for the account's next post: the first one published after the automation started, in Rizamo or anywhere else (stories aside), becomes its `networkPostId`, and this turns false.
+    """
+
+    story_mentions: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="storyMentions"),
+        pydantic.Field(
+            alias="storyMentions",
+            description="Answers people who mention the Instagram account in a story, once a day each, instead of comments.",
+        ),
+    ]
+    """
+    Answers people who mention the Instagram account in a story, once a day each, instead of comments.
     """
 
     direct_messages: typing_extensions.Annotated[
@@ -149,6 +162,18 @@ class CommentAutomation(UniversalBaseModel):
         FieldMetadata(alias="followGate"),
         pydantic.Field(alias="followGate"),
     ] = None
+    tap_first: typing_extensions.Annotated[
+        typing.Optional[CommentAutomationTapFirst],
+        FieldMetadata(alias="tapFirst"),
+        pydantic.Field(
+            alias="tapFirst",
+            description="The first message has only a button; the message goes out once they tap it or write back. Null: the message goes at once.",
+        ),
+    ] = None
+    """
+    The first message has only a button; the message goes out once they tap it or write back. Null: the message goes at once.
+    """
+
     once_per_person: typing_extensions.Annotated[
         bool,
         FieldMetadata(alias="oncePerPerson"),

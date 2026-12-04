@@ -4,6 +4,7 @@ import typing
 
 import pydantic
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from .target_options_bluesky import TargetOptionsBluesky
 from .target_options_facebook import TargetOptionsFacebook
 from .target_options_google import TargetOptionsGoogle
 from .target_options_instagram import TargetOptionsInstagram
@@ -27,6 +28,7 @@ class TargetOptions(UniversalBaseModel):
     youtube: typing.Optional[TargetOptionsYoutube] = None
     google: typing.Optional[TargetOptionsGoogle] = None
     pinterest: typing.Optional[TargetOptionsPinterest] = None
+    bluesky: typing.Optional[TargetOptionsBluesky] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

@@ -31,6 +31,7 @@ from .types.create_comment_automations_request_follow_gate import CreateCommentA
 from .types.create_comment_automations_request_match import CreateCommentAutomationsRequestMatch
 from .types.create_comment_automations_request_message import CreateCommentAutomationsRequestMessage
 from .types.create_comment_automations_request_status import CreateCommentAutomationsRequestStatus
+from .types.create_comment_automations_request_tap_first import CreateCommentAutomationsRequestTapFirst
 from .types.create_comment_automations_request_utm import CreateCommentAutomationsRequestUtm
 from .types.delete_comment_automations_response import DeleteCommentAutomationsResponse
 from .types.list_comment_automations_request_status import ListCommentAutomationsRequestStatus
@@ -41,6 +42,7 @@ from .types.update_comment_automations_request_follow_gate import UpdateCommentA
 from .types.update_comment_automations_request_match import UpdateCommentAutomationsRequestMatch
 from .types.update_comment_automations_request_message import UpdateCommentAutomationsRequestMessage
 from .types.update_comment_automations_request_status import UpdateCommentAutomationsRequestStatus
+from .types.update_comment_automations_request_tap_first import UpdateCommentAutomationsRequestTapFirst
 from .types.update_comment_automations_request_utm import UpdateCommentAutomationsRequestUtm
 from pydantic import ValidationError
 
@@ -221,6 +223,7 @@ class RawCommentAutomationsClient:
         public_replies: typing.Optional[typing.Sequence[str]] = OMIT,
         mark_done: typing.Optional[bool] = OMIT,
         follow_gate: typing.Optional[CreateCommentAutomationsRequestFollowGate] = OMIT,
+        tap_first: typing.Optional[CreateCommentAutomationsRequestTapFirst] = OMIT,
         once_per_person: typing.Optional[bool] = OMIT,
         direct_messages: typing.Optional[bool] = OMIT,
         utm: typing.Optional[CreateCommentAutomationsRequestUtm] = OMIT,
@@ -228,12 +231,13 @@ class RawCommentAutomationsClient:
         network_post_id: typing.Optional[str] = OMIT,
         post_id: typing.Optional[str] = OMIT,
         next_post: typing.Optional[bool] = OMIT,
+        story_mentions: typing.Optional[bool] = OMIT,
         answer_recent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CommentAutomation]:
         """
-        A comment that matches a keyword, on one post, on the next one or on any post of an Instagram account or Facebook Page, gets a private reply with the message and up to 3 links behind buttons, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too. On Instagram a keyword in a reply under another comment counts as well: that person gets the private message only, never more than one; Rizamo reads comments every few minutes, so answers go out within minutes. With `directMessages`, so does a direct message with a keyword, within 24 hours of it. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
+        A comment that matches a keyword, on one post, on the next one or on any post of an Instagram account or Facebook Page, gets a private reply with the message and up to 3 links behind buttons, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too. On Instagram a keyword in a reply under another comment counts as well: that person gets the private message only, never more than one; Rizamo reads comments every few minutes, so answers go out within minutes. With `directMessages`, so does a direct message with a keyword, within 24 hours of it. With `storyMentions` (Instagram), people who mention the account in a story get the message instead, once a day at most. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
 
         Parameters
         ----------
@@ -264,6 +268,9 @@ class RawCommentAutomationsClient:
         follow_gate : typing.Optional[CreateCommentAutomationsRequestFollowGate]
             Instagram only. The private reply asks them to follow and reply, with a button that replies for them; their reply gets the message if they follow, or the reminder once.
 
+        tap_first : typing.Optional[CreateCommentAutomationsRequestTapFirst]
+            Ask them to tap first: the private reply is a text with a button, and the message with its links goes out once they tap it or write back, within Meta's 24 hours. Not with a follow gate, which asks first already. People who sent a direct message get the message at once. Off when left out.
+
         once_per_person : typing.Optional[bool]
             One message per person, however many times they comment. On when left out.
 
@@ -284,6 +291,9 @@ class RawCommentAutomationsClient:
 
         next_post : typing.Optional[bool]
             Or the account's next post, published from Rizamo, the phone or another tool (stories aside): the automation starts with it. A post published outside Rizamo is seen within 15 minutes or so. With `networkPostId`, `postId` and this left out: every post. It cannot change.
+
+        story_mentions : typing.Optional[bool]
+            Or stories that mention the account, instead of comments (Instagram only): each person gets the message, once a day at most. Not with a post, `keywords`, `exclude`, `publicReplies`, `directMessages` or `answerRecent`. Instagram tells about public accounts' stories, and private ones' the account follows. It cannot change.
 
         answer_recent : typing.Optional[bool]
             Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused or nextPost.
@@ -319,6 +329,11 @@ class RawCommentAutomationsClient:
                     annotation=typing.Optional[CreateCommentAutomationsRequestFollowGate],
                     direction="write",
                 ),
+                "tapFirst": convert_and_respect_annotation_metadata(
+                    object_=tap_first,
+                    annotation=typing.Optional[CreateCommentAutomationsRequestTapFirst],
+                    direction="write",
+                ),
                 "oncePerPerson": once_per_person,
                 "directMessages": direct_messages,
                 "utm": convert_and_respect_annotation_metadata(
@@ -329,6 +344,7 @@ class RawCommentAutomationsClient:
                 "networkPostId": network_post_id,
                 "postId": post_id,
                 "nextPost": next_post,
+                "storyMentions": story_mentions,
                 "answerRecent": answer_recent,
             },
             headers={
@@ -763,6 +779,7 @@ class RawCommentAutomationsClient:
         public_replies: typing.Optional[typing.Sequence[str]] = OMIT,
         mark_done: typing.Optional[bool] = OMIT,
         follow_gate: typing.Optional[UpdateCommentAutomationsRequestFollowGate] = OMIT,
+        tap_first: typing.Optional[UpdateCommentAutomationsRequestTapFirst] = OMIT,
         once_per_person: typing.Optional[bool] = OMIT,
         direct_messages: typing.Optional[bool] = OMIT,
         utm: typing.Optional[UpdateCommentAutomationsRequestUtm] = OMIT,
@@ -801,6 +818,9 @@ class RawCommentAutomationsClient:
 
         follow_gate : typing.Optional[UpdateCommentAutomationsRequestFollowGate]
             Instagram only. The private reply asks them to follow and reply, with a button that replies for them; their reply gets the message if they follow, or the reminder once.
+
+        tap_first : typing.Optional[UpdateCommentAutomationsRequestTapFirst]
+            Ask them to tap first: the private reply is a text with a button, and the message with its links goes out once they tap it or write back, within Meta's 24 hours. Not with a follow gate, which asks first already. People who sent a direct message get the message at once.
 
         once_per_person : typing.Optional[bool]
             One message per person for this automation, however many times they comment.
@@ -841,6 +861,11 @@ class RawCommentAutomationsClient:
                 "followGate": convert_and_respect_annotation_metadata(
                     object_=follow_gate,
                     annotation=typing.Optional[UpdateCommentAutomationsRequestFollowGate],
+                    direction="write",
+                ),
+                "tapFirst": convert_and_respect_annotation_metadata(
+                    object_=tap_first,
+                    annotation=typing.Optional[UpdateCommentAutomationsRequestTapFirst],
                     direction="write",
                 ),
                 "oncePerPerson": once_per_person,
@@ -1004,7 +1029,7 @@ class RawCommentAutomationsClient:
             The comment automation's id (`cauto_`).
 
         status : typing.Optional[RunsCommentAutomationsRequestStatus]
-            pending: going out within minutes. waiting: the follow gate asked and waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why.
+            pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why.
 
         cursor : typing.Optional[str]
             `nextCursor` from the page before.
@@ -1498,6 +1523,7 @@ class AsyncRawCommentAutomationsClient:
         public_replies: typing.Optional[typing.Sequence[str]] = OMIT,
         mark_done: typing.Optional[bool] = OMIT,
         follow_gate: typing.Optional[CreateCommentAutomationsRequestFollowGate] = OMIT,
+        tap_first: typing.Optional[CreateCommentAutomationsRequestTapFirst] = OMIT,
         once_per_person: typing.Optional[bool] = OMIT,
         direct_messages: typing.Optional[bool] = OMIT,
         utm: typing.Optional[CreateCommentAutomationsRequestUtm] = OMIT,
@@ -1505,12 +1531,13 @@ class AsyncRawCommentAutomationsClient:
         network_post_id: typing.Optional[str] = OMIT,
         post_id: typing.Optional[str] = OMIT,
         next_post: typing.Optional[bool] = OMIT,
+        story_mentions: typing.Optional[bool] = OMIT,
         answer_recent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CommentAutomation]:
         """
-        A comment that matches a keyword, on one post, on the next one or on any post of an Instagram account or Facebook Page, gets a private reply with the message and up to 3 links behind buttons, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too. On Instagram a keyword in a reply under another comment counts as well: that person gets the private message only, never more than one; Rizamo reads comments every few minutes, so answers go out within minutes. With `directMessages`, so does a direct message with a keyword, within 24 hours of it. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
+        A comment that matches a keyword, on one post, on the next one or on any post of an Instagram account or Facebook Page, gets a private reply with the message and up to 3 links behind buttons, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too. On Instagram a keyword in a reply under another comment counts as well: that person gets the private message only, never more than one; Rizamo reads comments every few minutes, so answers go out within minutes. With `directMessages`, so does a direct message with a keyword, within 24 hours of it. With `storyMentions` (Instagram), people who mention the account in a story get the message instead, once a day at most. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
 
         Parameters
         ----------
@@ -1541,6 +1568,9 @@ class AsyncRawCommentAutomationsClient:
         follow_gate : typing.Optional[CreateCommentAutomationsRequestFollowGate]
             Instagram only. The private reply asks them to follow and reply, with a button that replies for them; their reply gets the message if they follow, or the reminder once.
 
+        tap_first : typing.Optional[CreateCommentAutomationsRequestTapFirst]
+            Ask them to tap first: the private reply is a text with a button, and the message with its links goes out once they tap it or write back, within Meta's 24 hours. Not with a follow gate, which asks first already. People who sent a direct message get the message at once. Off when left out.
+
         once_per_person : typing.Optional[bool]
             One message per person, however many times they comment. On when left out.
 
@@ -1561,6 +1591,9 @@ class AsyncRawCommentAutomationsClient:
 
         next_post : typing.Optional[bool]
             Or the account's next post, published from Rizamo, the phone or another tool (stories aside): the automation starts with it. A post published outside Rizamo is seen within 15 minutes or so. With `networkPostId`, `postId` and this left out: every post. It cannot change.
+
+        story_mentions : typing.Optional[bool]
+            Or stories that mention the account, instead of comments (Instagram only): each person gets the message, once a day at most. Not with a post, `keywords`, `exclude`, `publicReplies`, `directMessages` or `answerRecent`. Instagram tells about public accounts' stories, and private ones' the account follows. It cannot change.
 
         answer_recent : typing.Optional[bool]
             Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused or nextPost.
@@ -1596,6 +1629,11 @@ class AsyncRawCommentAutomationsClient:
                     annotation=typing.Optional[CreateCommentAutomationsRequestFollowGate],
                     direction="write",
                 ),
+                "tapFirst": convert_and_respect_annotation_metadata(
+                    object_=tap_first,
+                    annotation=typing.Optional[CreateCommentAutomationsRequestTapFirst],
+                    direction="write",
+                ),
                 "oncePerPerson": once_per_person,
                 "directMessages": direct_messages,
                 "utm": convert_and_respect_annotation_metadata(
@@ -1606,6 +1644,7 @@ class AsyncRawCommentAutomationsClient:
                 "networkPostId": network_post_id,
                 "postId": post_id,
                 "nextPost": next_post,
+                "storyMentions": story_mentions,
                 "answerRecent": answer_recent,
             },
             headers={
@@ -2040,6 +2079,7 @@ class AsyncRawCommentAutomationsClient:
         public_replies: typing.Optional[typing.Sequence[str]] = OMIT,
         mark_done: typing.Optional[bool] = OMIT,
         follow_gate: typing.Optional[UpdateCommentAutomationsRequestFollowGate] = OMIT,
+        tap_first: typing.Optional[UpdateCommentAutomationsRequestTapFirst] = OMIT,
         once_per_person: typing.Optional[bool] = OMIT,
         direct_messages: typing.Optional[bool] = OMIT,
         utm: typing.Optional[UpdateCommentAutomationsRequestUtm] = OMIT,
@@ -2078,6 +2118,9 @@ class AsyncRawCommentAutomationsClient:
 
         follow_gate : typing.Optional[UpdateCommentAutomationsRequestFollowGate]
             Instagram only. The private reply asks them to follow and reply, with a button that replies for them; their reply gets the message if they follow, or the reminder once.
+
+        tap_first : typing.Optional[UpdateCommentAutomationsRequestTapFirst]
+            Ask them to tap first: the private reply is a text with a button, and the message with its links goes out once they tap it or write back, within Meta's 24 hours. Not with a follow gate, which asks first already. People who sent a direct message get the message at once.
 
         once_per_person : typing.Optional[bool]
             One message per person for this automation, however many times they comment.
@@ -2118,6 +2161,11 @@ class AsyncRawCommentAutomationsClient:
                 "followGate": convert_and_respect_annotation_metadata(
                     object_=follow_gate,
                     annotation=typing.Optional[UpdateCommentAutomationsRequestFollowGate],
+                    direction="write",
+                ),
+                "tapFirst": convert_and_respect_annotation_metadata(
+                    object_=tap_first,
+                    annotation=typing.Optional[UpdateCommentAutomationsRequestTapFirst],
                     direction="write",
                 ),
                 "oncePerPerson": once_per_person,
@@ -2281,7 +2329,7 @@ class AsyncRawCommentAutomationsClient:
             The comment automation's id (`cauto_`).
 
         status : typing.Optional[RunsCommentAutomationsRequestStatus]
-            pending: going out within minutes. waiting: the follow gate asked and waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why.
+            pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why.
 
         cursor : typing.Optional[str]
             `nextCursor` from the page before.

@@ -9,6 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .actor import Actor
 from .contact import Contact
+from .message_attachments_item import MessageAttachmentsItem
 from .message_delivery import MessageDelivery
 from .message_direction import MessageDirection
 
@@ -20,6 +21,11 @@ class Message(UniversalBaseModel):
     text: str = pydantic.Field()
     """
     Empty when the network does not share it, as Instagram does not for GIF and sticker comments, or when the message is only an attachment.
+    """
+
+    attachments: typing.List[MessageAttachmentsItem] = pydantic.Field()
+    """
+    Private messages without text: what came instead, read moments after the message. Empty for every other message, and when the network does not share it, as Instagram does not for voice messages, stickers, GIFs and some shared posts.
     """
 
     at: dt.datetime

@@ -7,6 +7,7 @@ import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .comment_automation_test_after_follow import CommentAutomationTestAfterFollow
+from .comment_automation_test_after_tap import CommentAutomationTestAfterTap
 from .comment_automation_test_private_reply import CommentAutomationTestPrivateReply
 from .comment_automation_test_reminder import CommentAutomationTestReminder
 
@@ -33,6 +34,17 @@ class CommentAutomationTest(UniversalBaseModel):
     ] = None
     """
     The first private reply, as it would go out: the message with its Rizamo links (the first of its texts), or the follow gate's ask. `{{username}}` stays as written, as a test has no commenter.
+    """
+
+    after_tap: typing_extensions.Annotated[
+        typing.Optional[CommentAutomationTestAfterTap],
+        FieldMetadata(alias="afterTap"),
+        pydantic.Field(
+            alias="afterTap", description="`tapFirst`: the message sent once they tap the button or write back."
+        ),
+    ] = None
+    """
+    `tapFirst`: the message sent once they tap the button or write back.
     """
 
     after_follow: typing_extensions.Annotated[
