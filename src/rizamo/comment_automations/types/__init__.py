@@ -9,6 +9,9 @@ if typing.TYPE_CHECKING:
     from .create_comment_automations_request_follow_gate import CreateCommentAutomationsRequestFollowGate
     from .create_comment_automations_request_match import CreateCommentAutomationsRequestMatch
     from .create_comment_automations_request_message import CreateCommentAutomationsRequestMessage
+    from .create_comment_automations_request_message_more_buttons_item import (
+        CreateCommentAutomationsRequestMessageMoreButtonsItem,
+    )
     from .create_comment_automations_request_status import CreateCommentAutomationsRequestStatus
     from .create_comment_automations_request_utm import CreateCommentAutomationsRequestUtm
     from .delete_comment_automations_response import DeleteCommentAutomationsResponse
@@ -19,12 +22,16 @@ if typing.TYPE_CHECKING:
     from .update_comment_automations_request_follow_gate import UpdateCommentAutomationsRequestFollowGate
     from .update_comment_automations_request_match import UpdateCommentAutomationsRequestMatch
     from .update_comment_automations_request_message import UpdateCommentAutomationsRequestMessage
+    from .update_comment_automations_request_message_more_buttons_item import (
+        UpdateCommentAutomationsRequestMessageMoreButtonsItem,
+    )
     from .update_comment_automations_request_status import UpdateCommentAutomationsRequestStatus
     from .update_comment_automations_request_utm import UpdateCommentAutomationsRequestUtm
 _dynamic_imports: typing.Dict[str, str] = {
     "CreateCommentAutomationsRequestFollowGate": ".create_comment_automations_request_follow_gate",
     "CreateCommentAutomationsRequestMatch": ".create_comment_automations_request_match",
     "CreateCommentAutomationsRequestMessage": ".create_comment_automations_request_message",
+    "CreateCommentAutomationsRequestMessageMoreButtonsItem": ".create_comment_automations_request_message_more_buttons_item",
     "CreateCommentAutomationsRequestStatus": ".create_comment_automations_request_status",
     "CreateCommentAutomationsRequestUtm": ".create_comment_automations_request_utm",
     "DeleteCommentAutomationsResponse": ".delete_comment_automations_response",
@@ -35,6 +42,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateCommentAutomationsRequestFollowGate": ".update_comment_automations_request_follow_gate",
     "UpdateCommentAutomationsRequestMatch": ".update_comment_automations_request_match",
     "UpdateCommentAutomationsRequestMessage": ".update_comment_automations_request_message",
+    "UpdateCommentAutomationsRequestMessageMoreButtonsItem": ".update_comment_automations_request_message_more_buttons_item",
     "UpdateCommentAutomationsRequestStatus": ".update_comment_automations_request_status",
     "UpdateCommentAutomationsRequestUtm": ".update_comment_automations_request_utm",
 }
@@ -65,6 +73,7 @@ __all__ = [
     "CreateCommentAutomationsRequestFollowGate",
     "CreateCommentAutomationsRequestMatch",
     "CreateCommentAutomationsRequestMessage",
+    "CreateCommentAutomationsRequestMessageMoreButtonsItem",
     "CreateCommentAutomationsRequestStatus",
     "CreateCommentAutomationsRequestUtm",
     "DeleteCommentAutomationsResponse",
@@ -75,6 +84,7 @@ __all__ = [
     "UpdateCommentAutomationsRequestFollowGate",
     "UpdateCommentAutomationsRequestMatch",
     "UpdateCommentAutomationsRequestMessage",
+    "UpdateCommentAutomationsRequestMessageMoreButtonsItem",
     "UpdateCommentAutomationsRequestStatus",
     "UpdateCommentAutomationsRequestUtm",
 ]

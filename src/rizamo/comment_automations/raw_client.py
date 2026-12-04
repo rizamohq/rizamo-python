@@ -222,16 +222,18 @@ class RawCommentAutomationsClient:
         mark_done: typing.Optional[bool] = OMIT,
         follow_gate: typing.Optional[CreateCommentAutomationsRequestFollowGate] = OMIT,
         once_per_person: typing.Optional[bool] = OMIT,
+        direct_messages: typing.Optional[bool] = OMIT,
         utm: typing.Optional[CreateCommentAutomationsRequestUtm] = OMIT,
         status: typing.Optional[CreateCommentAutomationsRequestStatus] = OMIT,
         network_post_id: typing.Optional[str] = OMIT,
         post_id: typing.Optional[str] = OMIT,
+        next_post: typing.Optional[bool] = OMIT,
         answer_recent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[CommentAutomation]:
         """
-        A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
+        A comment that matches a keyword, on one post, on the next one or on any post of an Instagram account or Facebook Page, gets a private reply with the message and up to 3 links behind buttons, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too. On Instagram a keyword in a reply under another comment counts as well: that person gets the private message only, never more than one; Rizamo reads comments every few minutes, so answers go out within minutes. With `directMessages`, so does a direct message with a keyword, within 24 hours of it. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
 
         Parameters
         ----------
@@ -239,7 +241,7 @@ class RawCommentAutomationsClient:
             For people: "Guide on the October reel".
 
         message : CreateCommentAutomationsRequestMessage
-            The private reply: its text, and the link behind a button.
+            The private reply: its text, and up to 3 links behind buttons.
 
         account_id : str
             The Instagram account or Facebook Page (`acc_`) whose comments it answers (not TikTok: see Create a comment automation). It cannot change.
@@ -254,7 +256,7 @@ class RawCommentAutomationsClient:
             A comment with any of these, as whole words, never triggers it.
 
         public_replies : typing.Optional[typing.Sequence[str]]
-            Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same.
+            Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same. `{{username}}` becomes the commenter's Instagram username (`@{{username}}` mentions them), or their name on Facebook.
 
         mark_done : typing.Optional[bool]
             Mark the comment's thread done once the private reply went out. Off when left out.
@@ -264,6 +266,9 @@ class RawCommentAutomationsClient:
 
         once_per_person : typing.Optional[bool]
             One message per person, however many times they comment. On when left out.
+
+        direct_messages : typing.Optional[bool]
+            Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first. Off when left out.
 
         utm : typing.Optional[CreateCommentAutomationsRequestUtm]
             UTM tags added to every address in the message, so your own analytics (Google Analytics and the like) see which network and automation brought each visitor; the Rizamo links send people to the tagged address. A tag left out takes its default: `source` the network (instagram or facebook), `medium` social, `campaign` the name as a slug ("Guide on the October reel" is guide-on-the-october-reel). An empty one adds none, and a tag already in an address stays as it is. Null: none. Changing the tags, or the name while the campaign is its slug, makes new links for the new addresses; the automation's link clicks add up across them. Left out on a new automation: on, with every default.
@@ -277,8 +282,11 @@ class RawCommentAutomationsClient:
         post_id : typing.Optional[str]
             Or one Rizamo post (`post_`) with a target on the account, scheduled or live: it starts once the post is live there. It cannot change.
 
+        next_post : typing.Optional[bool]
+            Or the account's next post, published from Rizamo, the phone or another tool (stories aside): the automation starts with it. A post published outside Rizamo is seen within 15 minutes or so. With `networkPostId`, `postId` and this left out: every post. It cannot change.
+
         answer_recent : typing.Optional[bool]
-            Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused.
+            Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused or nextPost.
 
         idempotency_key : typing.Optional[str]
 
@@ -312,6 +320,7 @@ class RawCommentAutomationsClient:
                     direction="write",
                 ),
                 "oncePerPerson": once_per_person,
+                "directMessages": direct_messages,
                 "utm": convert_and_respect_annotation_metadata(
                     object_=utm, annotation=typing.Optional[CreateCommentAutomationsRequestUtm], direction="write"
                 ),
@@ -319,6 +328,7 @@ class RawCommentAutomationsClient:
                 "accountId": account_id,
                 "networkPostId": network_post_id,
                 "postId": post_id,
+                "nextPost": next_post,
                 "answerRecent": answer_recent,
             },
             headers={
@@ -754,6 +764,7 @@ class RawCommentAutomationsClient:
         mark_done: typing.Optional[bool] = OMIT,
         follow_gate: typing.Optional[UpdateCommentAutomationsRequestFollowGate] = OMIT,
         once_per_person: typing.Optional[bool] = OMIT,
+        direct_messages: typing.Optional[bool] = OMIT,
         utm: typing.Optional[UpdateCommentAutomationsRequestUtm] = OMIT,
         status: typing.Optional[UpdateCommentAutomationsRequestStatus] = OMIT,
         answer_recent: typing.Optional[bool] = OMIT,
@@ -780,10 +791,10 @@ class RawCommentAutomationsClient:
             A comment with any of these, as whole words, never triggers it.
 
         message : typing.Optional[UpdateCommentAutomationsRequestMessage]
-            The private reply: its text, and the link behind a button.
+            The private reply: its text, and up to 3 links behind buttons.
 
         public_replies : typing.Optional[typing.Sequence[str]]
-            Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same.
+            Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same. `{{username}}` becomes the commenter's Instagram username (`@{{username}}` mentions them), or their name on Facebook.
 
         mark_done : typing.Optional[bool]
             Mark the comment's thread done once the private reply went out.
@@ -793,6 +804,9 @@ class RawCommentAutomationsClient:
 
         once_per_person : typing.Optional[bool]
             One message per person for this automation, however many times they comment.
+
+        direct_messages : typing.Optional[bool]
+            Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first.
 
         utm : typing.Optional[UpdateCommentAutomationsRequestUtm]
             UTM tags added to every address in the message, so your own analytics (Google Analytics and the like) see which network and automation brought each visitor; the Rizamo links send people to the tagged address. A tag left out takes its default: `source` the network (instagram or facebook), `medium` social, `campaign` the name as a slug ("Guide on the October reel" is guide-on-the-october-reel). An empty one adds none, and a tag already in an address stays as it is. Null: none. Changing the tags, or the name while the campaign is its slug, makes new links for the new addresses; the automation's link clicks add up across them.
@@ -830,6 +844,7 @@ class RawCommentAutomationsClient:
                     direction="write",
                 ),
                 "oncePerPerson": once_per_person,
+                "directMessages": direct_messages,
                 "utm": convert_and_respect_annotation_metadata(
                     object_=utm, annotation=typing.Optional[UpdateCommentAutomationsRequestUtm], direction="write"
                 ),
@@ -981,7 +996,7 @@ class RawCommentAutomationsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[CommentAutomationRun, RunsCommentAutomationsResponse]:
         """
-        One run per matched comment, newest first, a page at a time: pass `nextCursor` as `cursor` for the next one. A run stays when its comment is deleted, but its `threadId` may then be gone from the inbox, and a private reply not sent yet is skipped (`refused`).
+        One run per matched comment or direct message, newest first, a page at a time: pass `nextCursor` as `cursor` for the next one. A run stays when its comment is deleted, but its `threadId` may then be gone from the inbox, and a private reply not sent yet is skipped (`refused`).
 
         Parameters
         ----------
@@ -1484,16 +1499,18 @@ class AsyncRawCommentAutomationsClient:
         mark_done: typing.Optional[bool] = OMIT,
         follow_gate: typing.Optional[CreateCommentAutomationsRequestFollowGate] = OMIT,
         once_per_person: typing.Optional[bool] = OMIT,
+        direct_messages: typing.Optional[bool] = OMIT,
         utm: typing.Optional[CreateCommentAutomationsRequestUtm] = OMIT,
         status: typing.Optional[CreateCommentAutomationsRequestStatus] = OMIT,
         network_post_id: typing.Optional[str] = OMIT,
         post_id: typing.Optional[str] = OMIT,
+        next_post: typing.Optional[bool] = OMIT,
         answer_recent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[CommentAutomation]:
         """
-        A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
+        A comment that matches a keyword, on one post, on the next one or on any post of an Instagram account or Facebook Page, gets a private reply with the message and up to 3 links behind buttons, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too. On Instagram a keyword in a reply under another comment counts as well: that person gets the private message only, never more than one; Rizamo reads comments every few minutes, so answers go out within minutes. With `directMessages`, so does a direct message with a keyword, within 24 hours of it. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
 
         Parameters
         ----------
@@ -1501,7 +1518,7 @@ class AsyncRawCommentAutomationsClient:
             For people: "Guide on the October reel".
 
         message : CreateCommentAutomationsRequestMessage
-            The private reply: its text, and the link behind a button.
+            The private reply: its text, and up to 3 links behind buttons.
 
         account_id : str
             The Instagram account or Facebook Page (`acc_`) whose comments it answers (not TikTok: see Create a comment automation). It cannot change.
@@ -1516,7 +1533,7 @@ class AsyncRawCommentAutomationsClient:
             A comment with any of these, as whole words, never triggers it.
 
         public_replies : typing.Optional[typing.Sequence[str]]
-            Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same.
+            Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same. `{{username}}` becomes the commenter's Instagram username (`@{{username}}` mentions them), or their name on Facebook.
 
         mark_done : typing.Optional[bool]
             Mark the comment's thread done once the private reply went out. Off when left out.
@@ -1526,6 +1543,9 @@ class AsyncRawCommentAutomationsClient:
 
         once_per_person : typing.Optional[bool]
             One message per person, however many times they comment. On when left out.
+
+        direct_messages : typing.Optional[bool]
+            Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first. Off when left out.
 
         utm : typing.Optional[CreateCommentAutomationsRequestUtm]
             UTM tags added to every address in the message, so your own analytics (Google Analytics and the like) see which network and automation brought each visitor; the Rizamo links send people to the tagged address. A tag left out takes its default: `source` the network (instagram or facebook), `medium` social, `campaign` the name as a slug ("Guide on the October reel" is guide-on-the-october-reel). An empty one adds none, and a tag already in an address stays as it is. Null: none. Changing the tags, or the name while the campaign is its slug, makes new links for the new addresses; the automation's link clicks add up across them. Left out on a new automation: on, with every default.
@@ -1539,8 +1559,11 @@ class AsyncRawCommentAutomationsClient:
         post_id : typing.Optional[str]
             Or one Rizamo post (`post_`) with a target on the account, scheduled or live: it starts once the post is live there. It cannot change.
 
+        next_post : typing.Optional[bool]
+            Or the account's next post, published from Rizamo, the phone or another tool (stories aside): the automation starts with it. A post published outside Rizamo is seen within 15 minutes or so. With `networkPostId`, `postId` and this left out: every post. It cannot change.
+
         answer_recent : typing.Optional[bool]
-            Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused.
+            Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused or nextPost.
 
         idempotency_key : typing.Optional[str]
 
@@ -1574,6 +1597,7 @@ class AsyncRawCommentAutomationsClient:
                     direction="write",
                 ),
                 "oncePerPerson": once_per_person,
+                "directMessages": direct_messages,
                 "utm": convert_and_respect_annotation_metadata(
                     object_=utm, annotation=typing.Optional[CreateCommentAutomationsRequestUtm], direction="write"
                 ),
@@ -1581,6 +1605,7 @@ class AsyncRawCommentAutomationsClient:
                 "accountId": account_id,
                 "networkPostId": network_post_id,
                 "postId": post_id,
+                "nextPost": next_post,
                 "answerRecent": answer_recent,
             },
             headers={
@@ -2016,6 +2041,7 @@ class AsyncRawCommentAutomationsClient:
         mark_done: typing.Optional[bool] = OMIT,
         follow_gate: typing.Optional[UpdateCommentAutomationsRequestFollowGate] = OMIT,
         once_per_person: typing.Optional[bool] = OMIT,
+        direct_messages: typing.Optional[bool] = OMIT,
         utm: typing.Optional[UpdateCommentAutomationsRequestUtm] = OMIT,
         status: typing.Optional[UpdateCommentAutomationsRequestStatus] = OMIT,
         answer_recent: typing.Optional[bool] = OMIT,
@@ -2042,10 +2068,10 @@ class AsyncRawCommentAutomationsClient:
             A comment with any of these, as whole words, never triggers it.
 
         message : typing.Optional[UpdateCommentAutomationsRequestMessage]
-            The private reply: its text, and the link behind a button.
+            The private reply: its text, and up to 3 links behind buttons.
 
         public_replies : typing.Optional[typing.Sequence[str]]
-            Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same.
+            Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same. `{{username}}` becomes the commenter's Instagram username (`@{{username}}` mentions them), or their name on Facebook.
 
         mark_done : typing.Optional[bool]
             Mark the comment's thread done once the private reply went out.
@@ -2055,6 +2081,9 @@ class AsyncRawCommentAutomationsClient:
 
         once_per_person : typing.Optional[bool]
             One message per person for this automation, however many times they comment.
+
+        direct_messages : typing.Optional[bool]
+            Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first.
 
         utm : typing.Optional[UpdateCommentAutomationsRequestUtm]
             UTM tags added to every address in the message, so your own analytics (Google Analytics and the like) see which network and automation brought each visitor; the Rizamo links send people to the tagged address. A tag left out takes its default: `source` the network (instagram or facebook), `medium` social, `campaign` the name as a slug ("Guide on the October reel" is guide-on-the-october-reel). An empty one adds none, and a tag already in an address stays as it is. Null: none. Changing the tags, or the name while the campaign is its slug, makes new links for the new addresses; the automation's link clicks add up across them.
@@ -2092,6 +2121,7 @@ class AsyncRawCommentAutomationsClient:
                     direction="write",
                 ),
                 "oncePerPerson": once_per_person,
+                "directMessages": direct_messages,
                 "utm": convert_and_respect_annotation_metadata(
                     object_=utm, annotation=typing.Optional[UpdateCommentAutomationsRequestUtm], direction="write"
                 ),
@@ -2243,7 +2273,7 @@ class AsyncRawCommentAutomationsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[CommentAutomationRun, RunsCommentAutomationsResponse]:
         """
-        One run per matched comment, newest first, a page at a time: pass `nextCursor` as `cursor` for the next one. A run stays when its comment is deleted, but its `threadId` may then be gone from the inbox, and a private reply not sent yet is skipped (`refused`).
+        One run per matched comment or direct message, newest first, a page at a time: pass `nextCursor` as `cursor` for the next one. A run stays when its comment is deleted, but its `threadId` may then be gone from the inbox, and a private reply not sent yet is skipped (`refused`).
 
         Parameters
         ----------

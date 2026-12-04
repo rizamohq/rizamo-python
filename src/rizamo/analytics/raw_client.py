@@ -212,7 +212,7 @@ class RawAnalyticsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[PostsAnalyticsResponse]:
         """
-        Every post published in the period on the team's accounts, made in Rizamo or anywhere else, deleted ones included, with its numbers so far: its lifetime totals as Rizamo last read them, every one its network gives in `metrics`, and its `details` (rates, traffic sources, viewer types, retention, viewers) where its network gives them. Sorted by views unless asked otherwise, a page at a time. Days are the profile's, and a period of `days` ends yesterday, as in Analytics overview.
+        Every post published in the period on the team's accounts, made in Rizamo or anywhere else, deleted ones included, with its numbers so far: its lifetime totals as Rizamo last read them, every one its network gives in `metrics`, and its `details` (rates, traffic sources, viewer types, retention, viewers) where its network gives them. Sorted by views unless asked otherwise (posts whose network gives none come last, by engagements), a page at a time. Days are the profile's, and a period of `days` ends yesterday, as in Analytics overview.
 
         Parameters
         ----------
@@ -843,7 +843,7 @@ class AsyncRawAnalyticsClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[PostsAnalyticsResponse]:
         """
-        Every post published in the period on the team's accounts, made in Rizamo or anywhere else, deleted ones included, with its numbers so far: its lifetime totals as Rizamo last read them, every one its network gives in `metrics`, and its `details` (rates, traffic sources, viewer types, retention, viewers) where its network gives them. Sorted by views unless asked otherwise, a page at a time. Days are the profile's, and a period of `days` ends yesterday, as in Analytics overview.
+        Every post published in the period on the team's accounts, made in Rizamo or anywhere else, deleted ones included, with its numbers so far: its lifetime totals as Rizamo last read them, every one its network gives in `metrics`, and its `details` (rates, traffic sources, viewer types, retention, viewers) where its network gives them. Sorted by views unless asked otherwise (posts whose network gives none come last, by engagements), a page at a time. Days are the profile's, and a period of `days` ends yesterday, as in Analytics overview.
 
         Parameters
         ----------

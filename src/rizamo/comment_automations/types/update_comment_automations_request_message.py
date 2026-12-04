@@ -3,17 +3,34 @@
 import typing
 
 import pydantic
+import typing_extensions
 from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ...core.serialization import FieldMetadata
+from .update_comment_automations_request_message_more_buttons_item import (
+    UpdateCommentAutomationsRequestMessageMoreButtonsItem,
+)
 
 
 class UpdateCommentAutomationsRequestMessage(UniversalBaseModel):
     """
-    The private reply: its text, and the link behind a button.
+    The private reply: its text, and up to 3 links behind buttons.
     """
 
     text: str = pydantic.Field()
     """
-    With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters).
+    With a link, up to 640 characters, above the button. Without, up to 1,000 bytes: Meta counts bytes, and accents and emoji take 2 to 4. Every web address in it becomes a Rizamo link that counts clicks, and counts as one (38 characters). `{{username}}` becomes the commenter's Instagram username, or their name on Facebook, and counts as 30.
+    """
+
+    more_texts: typing_extensions.Annotated[
+        typing.Optional[typing.List[str]],
+        FieldMetadata(alias="moreTexts"),
+        pydantic.Field(
+            alias="moreTexts",
+            description="Up to 4 other ways to say `text`, within its limits: each person gets one of them all, picked at random, so the messages do not all read the same. Left out: none on a new automation, those it had on an update, so change them with `text`.",
+        ),
+    ] = None
+    """
+    Up to 4 other ways to say `text`, within its limits: each person gets one of them all, picked at random, so the messages do not all read the same. Left out: none on a new automation, those it had on an update, so change them with `text`.
     """
 
     link: typing.Optional[str] = pydantic.Field(default=None)
@@ -24,6 +41,18 @@ class UpdateCommentAutomationsRequestMessage(UniversalBaseModel):
     button: typing.Optional[str] = pydantic.Field(default=None)
     """
     The button's title, up to 20 characters, such as "Get the guide". Left out: Open link on a new automation, the title it had on an update. Shown only with a link.
+    """
+
+    more_buttons: typing_extensions.Annotated[
+        typing.Optional[typing.List[UpdateCommentAutomationsRequestMessageMoreButtonsItem]],
+        FieldMetadata(alias="moreButtons"),
+        pydantic.Field(
+            alias="moreButtons",
+            description="Up to 2 more link buttons under the first, each with its own link and clicks. They need `link`. Left out: none on a new automation, those it had on an update that keeps a link.",
+        ),
+    ] = None
+    """
+    Up to 2 more link buttons under the first, each with its own link and clicks. They need `link`. Left out: none on a new automation, those it had on an update that keeps a link.
     """
 
     if IS_PYDANTIC_V2:

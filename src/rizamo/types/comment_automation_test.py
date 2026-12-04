@@ -28,11 +28,11 @@ class CommentAutomationTest(UniversalBaseModel):
         FieldMetadata(alias="privateReply"),
         pydantic.Field(
             alias="privateReply",
-            description="The first private reply, as it would go out: the message with its Rizamo links, or the follow gate's ask.",
+            description="The first private reply, as it would go out: the message with its Rizamo links (the first of its texts), or the follow gate's ask. `{{username}}` stays as written, as a test has no commenter.",
         ),
     ] = None
     """
-    The first private reply, as it would go out: the message with its Rizamo links, or the follow gate's ask.
+    The first private reply, as it would go out: the message with its Rizamo links (the first of its texts), or the follow gate's ask. `{{username}}` stays as written, as a test has no commenter.
     """
 
     after_follow: typing_extensions.Annotated[

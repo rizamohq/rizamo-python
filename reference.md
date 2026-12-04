@@ -4822,7 +4822,7 @@ client.comment_automations.list(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L110-L232">create</a>(...) -> CommentAutomation</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L110-L243">create</a>(...) -> CommentAutomation</code></summary>
 <dl>
 <dd>
 
@@ -4834,7 +4834,7 @@ client.comment_automations.list(
 <dl>
 <dd>
 
-A comment that matches a keyword, on one post or on any post of an Instagram account or Facebook Page, gets a private reply with the message and its link behind a button, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only top-level comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too; Rizamo reads comments every few minutes, so answers go out within minutes. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
+A comment that matches a keyword, on one post, on the next one or on any post of an Instagram account or Facebook Page, gets a private reply with the message and up to 3 links behind buttons, once per person by default. Optionally one of up to 5 public replies is posted under it afterwards, and its thread is marked done. On Instagram a follow gate can ask them to follow and reply first, with a button that replies for them. Only comments from others count, made after the automation starts, and with `answerRecent` those of the last 7 days too. On Instagram a keyword in a reply under another comment counts as well: that person gets the private message only, never more than one; Rizamo reads comments every few minutes, so answers go out within minutes. With `directMessages`, so does a direct message with a keyword, within 24 hours of it. Meta takes one private reply per comment, within 7 days of it. An account sends a set number of automated messages a day at most (`dailyCap` in the numbers), paced well under Meta's limits. Not on TikTok: automations answer by private message, and TikTok does not offer its messaging API to accounts in the EEA, Switzerland or the UK, so a TikTok account is refused with that reason. An account that cannot send messages through Rizamo, such as one connected before Rizamo asked for them, is refused too (422 `capability_missing`): log in again and allow it.
 </dd>
 </dl>
 </dd>
@@ -4874,6 +4874,7 @@ client.comment_automations.create(
         "Check your DMs!"
     ],
     mark_done=True,
+    direct_messages=True,
     account_id="acc_01m423bp00fz39kp5pc7m42tsw",
     network_post_id="npost_01m4fkyer0em9939e5rz4f89v7",
 )
@@ -4900,7 +4901,7 @@ client.comment_automations.create(
 <dl>
 <dd>
 
-**message:** `CreateCommentAutomationsRequestMessage` — The private reply: its text, and the link behind a button.
+**message:** `CreateCommentAutomationsRequestMessage` — The private reply: its text, and up to 3 links behind buttons.
     
 </dd>
 </dl>
@@ -4940,7 +4941,7 @@ client.comment_automations.create(
 <dl>
 <dd>
 
-**public_replies:** `typing.Optional[typing.List[str]]` — Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same.
+**public_replies:** `typing.Optional[typing.List[str]]` — Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same. `{{username}}` becomes the commenter's Instagram username (`@{{username}}` mentions them), or their name on Facebook.
     
 </dd>
 </dl>
@@ -4965,6 +4966,14 @@ client.comment_automations.create(
 <dd>
 
 **once_per_person:** `typing.Optional[bool]` — One message per person, however many times they comment. On when left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direct_messages:** `typing.Optional[bool]` — Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first. Off when left out.
     
 </dd>
 </dl>
@@ -5004,7 +5013,15 @@ client.comment_automations.create(
 <dl>
 <dd>
 
-**answer_recent:** `typing.Optional[bool]` — Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused.
+**next_post:** `typing.Optional[bool]` — Or the account's next post, published from Rizamo, the phone or another tool (stories aside): the automation starts with it. A post published outside Rizamo is seen within 15 minutes or so. With `networkPostId`, `postId` and this left out: every post. It cannot change.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**answer_recent:** `typing.Optional[bool]` — Also answer matching comments from the last 7 days, the longest Meta takes a private reply: at most the newest 500 with no automation's answer yet, sent slowly so new comments go first. Off when left out. Not with status paused or nextPost.
     
 </dd>
 </dl>
@@ -5024,7 +5041,7 @@ client.comment_automations.create(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L234-L263">get</a>(...) -> CommentAutomation</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L245-L274">get</a>(...) -> CommentAutomation</code></summary>
 <dl>
 <dd>
 
@@ -5097,7 +5114,7 @@ client.comment_automations.get(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L265-L296">delete</a>(...) -> DeleteCommentAutomationsResponse</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L276-L307">delete</a>(...) -> DeleteCommentAutomationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -5170,7 +5187,7 @@ client.comment_automations.delete(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L298-L396">update</a>(...) -> CommentAutomation</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L309-L412">update</a>(...) -> CommentAutomation</code></summary>
 <dl>
 <dd>
 
@@ -5264,7 +5281,7 @@ client.comment_automations.update(
 <dl>
 <dd>
 
-**message:** `typing.Optional[UpdateCommentAutomationsRequestMessage]` — The private reply: its text, and the link behind a button.
+**message:** `typing.Optional[UpdateCommentAutomationsRequestMessage]` — The private reply: its text, and up to 3 links behind buttons.
     
 </dd>
 </dl>
@@ -5272,7 +5289,7 @@ client.comment_automations.update(
 <dl>
 <dd>
 
-**public_replies:** `typing.Optional[typing.List[str]]` — Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same.
+**public_replies:** `typing.Optional[typing.List[str]]` — Up to 5. After the private reply goes out, one is posted under the comment, picked at random, so the replies do not all read the same. `{{username}}` becomes the commenter's Instagram username (`@{{username}}` mentions them), or their name on Facebook.
     
 </dd>
 </dl>
@@ -5297,6 +5314,14 @@ client.comment_automations.update(
 <dd>
 
 **once_per_person:** `typing.Optional[bool]` — One message per person for this automation, however many times they comment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**direct_messages:** `typing.Optional[bool]` — Also answer people who send the account a direct message with one of the keywords: the same message, once per person, within minutes. It needs a keyword, matched as in comments. With a follow gate, followers get the message at once and the others are asked first.
     
 </dd>
 </dl>
@@ -5340,7 +5365,7 @@ client.comment_automations.update(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L398-L448">runs</a>(...) -> RunsCommentAutomationsResponse</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L414-L464">runs</a>(...) -> RunsCommentAutomationsResponse</code></summary>
 <dl>
 <dd>
 
@@ -5352,7 +5377,7 @@ client.comment_automations.update(
 <dl>
 <dd>
 
-One run per matched comment, newest first, a page at a time: pass `nextCursor` as `cursor` for the next one. A run stays when its comment is deleted, but its `threadId` may then be gone from the inbox, and a private reply not sent yet is skipped (`refused`).
+One run per matched comment or direct message, newest first, a page at a time: pass `nextCursor` as `cursor` for the next one. A run stays when its comment is deleted, but its `threadId` may then be gone from the inbox, and a private reply not sent yet is skipped (`refused`).
 </dd>
 </dl>
 </dd>
@@ -5437,7 +5462,7 @@ client.comment_automations.runs(
 </dl>
 </details>
 
-<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L450-L494">test</a>(...) -> CommentAutomationTest</code></summary>
+<details><summary><code>client.comment_automations.<a href="src/rizamo/comment_automations/client.py#L466-L510">test</a>(...) -> CommentAutomationTest</code></summary>
 <dl>
 <dd>
 
@@ -5661,7 +5686,7 @@ client.analytics.overview(
 <dl>
 <dd>
 
-Every post published in the period on the team's accounts, made in Rizamo or anywhere else, deleted ones included, with its numbers so far: its lifetime totals as Rizamo last read them, every one its network gives in `metrics`, and its `details` (rates, traffic sources, viewer types, retention, viewers) where its network gives them. Sorted by views unless asked otherwise, a page at a time. Days are the profile's, and a period of `days` ends yesterday, as in Analytics overview.
+Every post published in the period on the team's accounts, made in Rizamo or anywhere else, deleted ones included, with its numbers so far: its lifetime totals as Rizamo last read them, every one its network gives in `metrics`, and its `details` (rates, traffic sources, viewer types, retention, viewers) where its network gives them. Sorted by views unless asked otherwise (posts whose network gives none come last, by engagements), a page at a time. Days are the profile's, and a period of `days` ends yesterday, as in Analytics overview.
 </dd>
 </dl>
 </dd>

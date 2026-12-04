@@ -10,6 +10,7 @@ if typing.TYPE_CHECKING:
         CreateCommentAutomationsRequestFollowGate,
         CreateCommentAutomationsRequestMatch,
         CreateCommentAutomationsRequestMessage,
+        CreateCommentAutomationsRequestMessageMoreButtonsItem,
         CreateCommentAutomationsRequestStatus,
         CreateCommentAutomationsRequestUtm,
         DeleteCommentAutomationsResponse,
@@ -20,6 +21,7 @@ if typing.TYPE_CHECKING:
         UpdateCommentAutomationsRequestFollowGate,
         UpdateCommentAutomationsRequestMatch,
         UpdateCommentAutomationsRequestMessage,
+        UpdateCommentAutomationsRequestMessageMoreButtonsItem,
         UpdateCommentAutomationsRequestStatus,
         UpdateCommentAutomationsRequestUtm,
     )
@@ -27,6 +29,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CreateCommentAutomationsRequestFollowGate": ".types",
     "CreateCommentAutomationsRequestMatch": ".types",
     "CreateCommentAutomationsRequestMessage": ".types",
+    "CreateCommentAutomationsRequestMessageMoreButtonsItem": ".types",
     "CreateCommentAutomationsRequestStatus": ".types",
     "CreateCommentAutomationsRequestUtm": ".types",
     "DeleteCommentAutomationsResponse": ".types",
@@ -37,6 +40,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "UpdateCommentAutomationsRequestFollowGate": ".types",
     "UpdateCommentAutomationsRequestMatch": ".types",
     "UpdateCommentAutomationsRequestMessage": ".types",
+    "UpdateCommentAutomationsRequestMessageMoreButtonsItem": ".types",
     "UpdateCommentAutomationsRequestStatus": ".types",
     "UpdateCommentAutomationsRequestUtm": ".types",
 }
@@ -67,6 +71,7 @@ __all__ = [
     "CreateCommentAutomationsRequestFollowGate",
     "CreateCommentAutomationsRequestMatch",
     "CreateCommentAutomationsRequestMessage",
+    "CreateCommentAutomationsRequestMessageMoreButtonsItem",
     "CreateCommentAutomationsRequestStatus",
     "CreateCommentAutomationsRequestUtm",
     "DeleteCommentAutomationsResponse",
@@ -77,6 +82,7 @@ __all__ = [
     "UpdateCommentAutomationsRequestFollowGate",
     "UpdateCommentAutomationsRequestMatch",
     "UpdateCommentAutomationsRequestMessage",
+    "UpdateCommentAutomationsRequestMessageMoreButtonsItem",
     "UpdateCommentAutomationsRequestStatus",
     "UpdateCommentAutomationsRequestUtm",
 ]

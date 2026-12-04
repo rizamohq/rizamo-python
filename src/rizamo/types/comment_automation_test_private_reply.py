@@ -3,15 +3,29 @@
 import typing
 
 import pydantic
+import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
+from ..core.serialization import FieldMetadata
 from .comment_automation_test_private_reply_button import CommentAutomationTestPrivateReplyButton
+from .comment_automation_test_private_reply_more_buttons_item import CommentAutomationTestPrivateReplyMoreButtonsItem
 
 
 class CommentAutomationTestPrivateReply(UniversalBaseModel):
     text: str
     button: typing.Optional[CommentAutomationTestPrivateReplyButton] = pydantic.Field(default=None)
     """
-    One button inside the message, under the text. Null for text alone.
+    The button inside the message, under the text. Null for text alone.
+    """
+
+    more_buttons: typing_extensions.Annotated[
+        typing.Optional[typing.List[CommentAutomationTestPrivateReplyMoreButtonsItem]],
+        FieldMetadata(alias="moreButtons"),
+        pydantic.Field(
+            alias="moreButtons", description="The other link buttons, under the first. Left out when there are none."
+        ),
+    ] = None
+    """
+    The other link buttons, under the first. Left out when there are none.
     """
 
     if IS_PYDANTIC_V2:

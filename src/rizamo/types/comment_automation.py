@@ -46,11 +46,11 @@ class CommentAutomation(UniversalBaseModel):
         FieldMetadata(alias="networkPostId"),
         pydantic.Field(
             alias="networkPostId",
-            description="Only comments on this post on the network (`List posts on the networks`). Null with `postId` null: every post of the account, new ones too.",
+            description="Only comments on this post on the network (`List posts on the networks`). Null with `postId` null and `nextPost` false: every post of the account, new ones too.",
         ),
     ] = None
     """
-    Only comments on this post on the network (`List posts on the networks`). Null with `postId` null: every post of the account, new ones too.
+    Only comments on this post on the network (`List posts on the networks`). Null with `postId` null and `nextPost` false: every post of the account, new ones too.
     """
 
     post_id: typing_extensions.Annotated[
@@ -65,9 +65,33 @@ class CommentAutomation(UniversalBaseModel):
     Only comments on this Rizamo post, on the account: it can be scheduled, and the automation starts when it goes live there.
     """
 
+    next_post: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="nextPost"),
+        pydantic.Field(
+            alias="nextPost",
+            description="Waiting for the account's next post: the first one published after the automation started, in Rizamo or anywhere else (stories aside), becomes its `networkPostId`, and this turns false.",
+        ),
+    ]
+    """
+    Waiting for the account's next post: the first one published after the automation started, in Rizamo or anywhere else (stories aside), becomes its `networkPostId`, and this turns false.
+    """
+
+    direct_messages: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="directMessages"),
+        pydantic.Field(
+            alias="directMessages",
+            description="Also answers people who send the account a direct message with one of the keywords, once each.",
+        ),
+    ]
+    """
+    Also answers people who send the account a direct message with one of the keywords, once each.
+    """
+
     armed: bool = pydantic.Field()
     """
-    False while its Rizamo post is not live on the account yet.
+    False while its post is not live on the account yet: its Rizamo post, or the next one (`nextPost`). Direct messages are answered all the same.
     """
 
     keywords: typing.List[str] = pydantic.Field()

@@ -35,6 +35,11 @@ class CommentAutomationLinksItem(UniversalBaseModel):
     The Rizamo link. Null while clicks are not counted.
     """
 
+    clicks: typing.Optional[int] = pydantic.Field(default=None)
+    """
+    Clicks on this Rizamo link. Null while clicks are not counted. An address whose UTM tags change gets a new link, from zero: `linkClicks` in the numbers adds up every one.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

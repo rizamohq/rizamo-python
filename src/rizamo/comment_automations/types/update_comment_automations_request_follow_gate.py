@@ -9,7 +9,7 @@ from ...core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class UpdateCommentAutomationsRequestFollowGate(UniversalBaseModel):
     ask: str = pydantic.Field()
     """
-    The first private reply, sent instead of the message, above the button: ask them to follow and reply, such as "Follow us, then tap below or reply LINK to get it". Up to 640 characters, sent as written.
+    The first private reply, sent instead of the message, above the button: ask them to follow and reply, such as "Follow us, then tap below or reply LINK to get it". Up to 640 characters, sent as written, with `{{username}}` filled in.
     """
 
     reminder: str = pydantic.Field()

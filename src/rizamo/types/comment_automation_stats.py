@@ -13,7 +13,7 @@ from .comment_automation_stats_follow_gate import CommentAutomationStatsFollowGa
 class CommentAutomationStats(UniversalBaseModel):
     triggered: int = pydantic.Field()
     """
-    Comments that matched.
+    Comments that matched, and direct messages with `directMessages`.
     """
 
     sent: int = pydantic.Field()

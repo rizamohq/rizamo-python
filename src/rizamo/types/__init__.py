@@ -69,11 +69,13 @@ if typing.TYPE_CHECKING:
     from .comment_automation_links_item import CommentAutomationLinksItem
     from .comment_automation_match import CommentAutomationMatch
     from .comment_automation_message import CommentAutomationMessage
+    from .comment_automation_message_more_buttons_item import CommentAutomationMessageMoreButtonsItem
     from .comment_automation_run import CommentAutomationRun
     from .comment_automation_run_commenter import CommentAutomationRunCommenter
     from .comment_automation_run_follow_gate import CommentAutomationRunFollowGate
     from .comment_automation_run_reason import CommentAutomationRunReason
     from .comment_automation_run_status import CommentAutomationRunStatus
+    from .comment_automation_run_trigger import CommentAutomationRunTrigger
     from .comment_automation_stats import CommentAutomationStats
     from .comment_automation_stats_failures_item import CommentAutomationStatsFailuresItem
     from .comment_automation_stats_failures_item_reason import CommentAutomationStatsFailuresItemReason
@@ -82,10 +84,15 @@ if typing.TYPE_CHECKING:
     from .comment_automation_test import CommentAutomationTest
     from .comment_automation_test_after_follow import CommentAutomationTestAfterFollow
     from .comment_automation_test_after_follow_button import CommentAutomationTestAfterFollowButton
+    from .comment_automation_test_after_follow_more_buttons_item import CommentAutomationTestAfterFollowMoreButtonsItem
     from .comment_automation_test_private_reply import CommentAutomationTestPrivateReply
     from .comment_automation_test_private_reply_button import CommentAutomationTestPrivateReplyButton
+    from .comment_automation_test_private_reply_more_buttons_item import (
+        CommentAutomationTestPrivateReplyMoreButtonsItem,
+    )
     from .comment_automation_test_reminder import CommentAutomationTestReminder
     from .comment_automation_test_reminder_button import CommentAutomationTestReminderButton
+    from .comment_automation_test_reminder_more_buttons_item import CommentAutomationTestReminderMoreButtonsItem
     from .comment_automation_utm import CommentAutomationUtm
     from .connect_link import ConnectLink
     from .connect_link_profile import ConnectLinkProfile
@@ -279,11 +286,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CommentAutomationLinksItem": ".comment_automation_links_item",
     "CommentAutomationMatch": ".comment_automation_match",
     "CommentAutomationMessage": ".comment_automation_message",
+    "CommentAutomationMessageMoreButtonsItem": ".comment_automation_message_more_buttons_item",
     "CommentAutomationRun": ".comment_automation_run",
     "CommentAutomationRunCommenter": ".comment_automation_run_commenter",
     "CommentAutomationRunFollowGate": ".comment_automation_run_follow_gate",
     "CommentAutomationRunReason": ".comment_automation_run_reason",
     "CommentAutomationRunStatus": ".comment_automation_run_status",
+    "CommentAutomationRunTrigger": ".comment_automation_run_trigger",
     "CommentAutomationStats": ".comment_automation_stats",
     "CommentAutomationStatsFailuresItem": ".comment_automation_stats_failures_item",
     "CommentAutomationStatsFailuresItemReason": ".comment_automation_stats_failures_item_reason",
@@ -292,10 +301,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "CommentAutomationTest": ".comment_automation_test",
     "CommentAutomationTestAfterFollow": ".comment_automation_test_after_follow",
     "CommentAutomationTestAfterFollowButton": ".comment_automation_test_after_follow_button",
+    "CommentAutomationTestAfterFollowMoreButtonsItem": ".comment_automation_test_after_follow_more_buttons_item",
     "CommentAutomationTestPrivateReply": ".comment_automation_test_private_reply",
     "CommentAutomationTestPrivateReplyButton": ".comment_automation_test_private_reply_button",
+    "CommentAutomationTestPrivateReplyMoreButtonsItem": ".comment_automation_test_private_reply_more_buttons_item",
     "CommentAutomationTestReminder": ".comment_automation_test_reminder",
     "CommentAutomationTestReminderButton": ".comment_automation_test_reminder_button",
+    "CommentAutomationTestReminderMoreButtonsItem": ".comment_automation_test_reminder_more_buttons_item",
     "CommentAutomationUtm": ".comment_automation_utm",
     "ConnectLink": ".connect_link",
     "ConnectLinkProfile": ".connect_link_profile",
@@ -513,11 +525,13 @@ __all__ = [
     "CommentAutomationLinksItem",
     "CommentAutomationMatch",
     "CommentAutomationMessage",
+    "CommentAutomationMessageMoreButtonsItem",
     "CommentAutomationRun",
     "CommentAutomationRunCommenter",
     "CommentAutomationRunFollowGate",
     "CommentAutomationRunReason",
     "CommentAutomationRunStatus",
+    "CommentAutomationRunTrigger",
     "CommentAutomationStats",
     "CommentAutomationStatsFailuresItem",
     "CommentAutomationStatsFailuresItemReason",
@@ -526,10 +540,13 @@ __all__ = [
     "CommentAutomationTest",
     "CommentAutomationTestAfterFollow",
     "CommentAutomationTestAfterFollowButton",
+    "CommentAutomationTestAfterFollowMoreButtonsItem",
     "CommentAutomationTestPrivateReply",
     "CommentAutomationTestPrivateReplyButton",
+    "CommentAutomationTestPrivateReplyMoreButtonsItem",
     "CommentAutomationTestReminder",
     "CommentAutomationTestReminderButton",
+    "CommentAutomationTestReminderMoreButtonsItem",
     "CommentAutomationUtm",
     "ConnectLink",
     "ConnectLinkProfile",

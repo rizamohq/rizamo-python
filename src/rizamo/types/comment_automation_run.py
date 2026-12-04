@@ -11,6 +11,7 @@ from .comment_automation_run_commenter import CommentAutomationRunCommenter
 from .comment_automation_run_follow_gate import CommentAutomationRunFollowGate
 from .comment_automation_run_reason import CommentAutomationRunReason
 from .comment_automation_run_status import CommentAutomationRunStatus
+from .comment_automation_run_trigger import CommentAutomationRunTrigger
 
 
 class CommentAutomationRun(UniversalBaseModel):
@@ -18,16 +19,21 @@ class CommentAutomationRun(UniversalBaseModel):
     automation_id: typing_extensions.Annotated[
         str, FieldMetadata(alias="automationId"), pydantic.Field(alias="automationId")
     ]
+    trigger: CommentAutomationRunTrigger = pydantic.Field()
+    """
+    What they wrote: a comment, or a direct message (`directMessages`), which `commentId`, `comment` and `commentedAt` then are.
+    """
+
     thread_id: typing_extensions.Annotated[
         str,
         FieldMetadata(alias="threadId"),
         pydantic.Field(
             alias="threadId",
-            description="The comment's thread in the inbox. It may be gone: deleting a thread's first comment deletes the thread (`Delete a comment`), and `Get a thread` then answers not found.",
+            description="The comment's thread in the inbox, or the direct message's. It may be gone: deleting a thread's first comment deletes the thread (`Delete a comment`), and `Get a thread` then answers not found.",
         ),
     ]
     """
-    The comment's thread in the inbox. It may be gone: deleting a thread's first comment deletes the thread (`Delete a comment`), and `Get a thread` then answers not found.
+    The comment's thread in the inbox, or the direct message's. It may be gone: deleting a thread's first comment deletes the thread (`Delete a comment`), and `Get a thread` then answers not found.
     """
 
     conversation_id: typing_extensions.Annotated[
@@ -67,7 +73,7 @@ class CommentAutomationRun(UniversalBaseModel):
 
     reason: typing.Optional[CommentAutomationRunReason] = pydantic.Field(default=None)
     """
-    already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days.
+    already_sent: this person already got this automation's message, or may have (an unclear one). too_old: the comment was more than 7 days old when Rizamo got to it, past Meta's window, or the direct message more than 24 hours old. refused: Meta refused this message, such as a person who does not take messages, or a comment that already got its one private reply (another app or team with the account sent first), or would have: the comment was deleted before the message went out (skipped); the run's `error` says which. unclear: Rizamo could not tell whether it went out, so it never sends it again. expired: the follow gate got no reply within 7 days of its last message. A refused login or permission is no reason here: the automation is paused with it, and its runs wait as they were, to go out once it is resumed within the 7 days.
     """
 
     error: typing.Optional[str] = pydantic.Field(default=None)
