@@ -6,8 +6,8 @@ license-files = ["LICENSE"]
 
 [tool.poetry]
 name = "rizamo"
-version = "1.12.0"
-description = "The official Python SDK for the Rizamo API: publish, schedule and measure social posts on Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube and Google Business Profile, answer comments, messages and reviews, and receive webhooks."
+version = "1.13.0"
+description = "The official Python SDK for the Rizamo API: publish, schedule and measure social posts on Instagram, Facebook, TikTok, Threads, LinkedIn, YouTube, Google Business Profile and Bluesky, answer comments, messages and reviews, and receive webhooks."
 readme = "README.md"
 authors = [
     "Rizamo <hi@rizamo.com>"
@@ -24,6 +24,7 @@ keywords = [
     "linkedin-api",
     "youtube-api",
     "google-business-profile-api",
+    "bluesky-api",
     "schedule-posts",
     "publishing",
     "ai-agents",
