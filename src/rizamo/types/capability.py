@@ -14,6 +14,7 @@ Capability = typing.Union[
         "analytics",
         "story_insights",
         "music",
+        "long_posts",
     ],
     typing.Any,
 ]

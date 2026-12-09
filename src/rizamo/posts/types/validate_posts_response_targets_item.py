@@ -9,6 +9,7 @@ from ...core.serialization import FieldMetadata
 from ...types.media_change import MediaChange
 from ...types.network import Network
 from ...types.post_format import PostFormat
+from .validate_posts_response_targets_item_cost import ValidatePostsResponseTargetsItemCost
 
 
 class ValidatePostsResponseTargetsItem(UniversalBaseModel):
@@ -16,6 +17,10 @@ class ValidatePostsResponseTargetsItem(UniversalBaseModel):
     network: Network
     format: PostFormat
     changes: typing.List[MediaChange]
+    cost: typing.Optional[ValidatePostsResponseTargetsItemCost] = pydantic.Field(default=None)
+    """
+    What the network charges for this target, where it charges per post (X). Null on every other network.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

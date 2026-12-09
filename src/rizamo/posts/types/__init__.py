@@ -30,6 +30,7 @@ if typing.TYPE_CHECKING:
     from .validate_posts_response import ValidatePostsResponse
     from .validate_posts_response_problems_item import ValidatePostsResponseProblemsItem
     from .validate_posts_response_targets_item import ValidatePostsResponseTargetsItem
+    from .validate_posts_response_targets_item_cost import ValidatePostsResponseTargetsItemCost
     from .validate_posts_response_warnings_item import ValidatePostsResponseWarningsItem
 _dynamic_imports: typing.Dict[str, str] = {
     "CreatePostsRequestChainItem": ".create_posts_request_chain_item",
@@ -56,6 +57,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ValidatePostsResponse": ".validate_posts_response",
     "ValidatePostsResponseProblemsItem": ".validate_posts_response_problems_item",
     "ValidatePostsResponseTargetsItem": ".validate_posts_response_targets_item",
+    "ValidatePostsResponseTargetsItemCost": ".validate_posts_response_targets_item_cost",
     "ValidatePostsResponseWarningsItem": ".validate_posts_response_warnings_item",
 }
 
@@ -106,5 +108,6 @@ __all__ = [
     "ValidatePostsResponse",
     "ValidatePostsResponseProblemsItem",
     "ValidatePostsResponseTargetsItem",
+    "ValidatePostsResponseTargetsItemCost",
     "ValidatePostsResponseWarningsItem",
 ]

@@ -31,6 +31,7 @@ if typing.TYPE_CHECKING:
         ValidatePostsResponse,
         ValidatePostsResponseProblemsItem,
         ValidatePostsResponseTargetsItem,
+        ValidatePostsResponseTargetsItemCost,
         ValidatePostsResponseWarningsItem,
     )
 _dynamic_imports: typing.Dict[str, str] = {
@@ -58,6 +59,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ValidatePostsResponse": ".types",
     "ValidatePostsResponseProblemsItem": ".types",
     "ValidatePostsResponseTargetsItem": ".types",
+    "ValidatePostsResponseTargetsItemCost": ".types",
     "ValidatePostsResponseWarningsItem": ".types",
 }
 
@@ -108,5 +110,6 @@ __all__ = [
     "ValidatePostsResponse",
     "ValidatePostsResponseProblemsItem",
     "ValidatePostsResponseTargetsItem",
+    "ValidatePostsResponseTargetsItemCost",
     "ValidatePostsResponseWarningsItem",
 ]

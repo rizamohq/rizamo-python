@@ -13,6 +13,7 @@ from .target_options_pinterest import TargetOptionsPinterest
 from .target_options_telegram import TargetOptionsTelegram
 from .target_options_threads import TargetOptionsThreads
 from .target_options_tiktok import TargetOptionsTiktok
+from .target_options_x import TargetOptionsX
 from .target_options_youtube import TargetOptionsYoutube
 
 
@@ -31,6 +32,7 @@ class TargetOptions(UniversalBaseModel):
     pinterest: typing.Optional[TargetOptionsPinterest] = None
     bluesky: typing.Optional[TargetOptionsBluesky] = None
     telegram: typing.Optional[TargetOptionsTelegram] = None
+    x: typing.Optional[TargetOptionsX] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

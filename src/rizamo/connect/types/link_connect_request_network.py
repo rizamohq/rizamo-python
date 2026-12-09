@@ -4,7 +4,7 @@ import typing
 
 LinkConnectRequestNetwork = typing.Union[
     typing.Literal[
-        "facebook", "instagram", "tiktok", "threads", "youtube", "google", "bluesky", "pinterest", "telegram"
+        "facebook", "instagram", "tiktok", "threads", "youtube", "google", "bluesky", "pinterest", "telegram", "x"
     ],
     typing.Any,
 ]

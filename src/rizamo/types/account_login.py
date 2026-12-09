@@ -14,6 +14,7 @@ AccountLogin = typing.Union[
         "bluesky",
         "pinterest",
         "telegram",
+        "x",
     ],
     typing.Any,
 ]

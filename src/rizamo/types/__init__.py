@@ -211,6 +211,9 @@ if typing.TYPE_CHECKING:
     from .target_options_tiktok import TargetOptionsTiktok
     from .target_options_tiktok_music import TargetOptionsTiktokMusic
     from .target_options_tiktok_privacy_level import TargetOptionsTiktokPrivacyLevel
+    from .target_options_x import TargetOptionsX
+    from .target_options_x_poll import TargetOptionsXPoll
+    from .target_options_x_who_can_reply import TargetOptionsXWhoCanReply
     from .target_options_youtube import TargetOptionsYoutube
     from .target_options_youtube_license import TargetOptionsYoutubeLicense
     from .target_options_youtube_privacy import TargetOptionsYoutubePrivacy
@@ -451,6 +454,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetOptionsTiktok": ".target_options_tiktok",
     "TargetOptionsTiktokMusic": ".target_options_tiktok_music",
     "TargetOptionsTiktokPrivacyLevel": ".target_options_tiktok_privacy_level",
+    "TargetOptionsX": ".target_options_x",
+    "TargetOptionsXPoll": ".target_options_x_poll",
+    "TargetOptionsXWhoCanReply": ".target_options_x_who_can_reply",
     "TargetOptionsYoutube": ".target_options_youtube",
     "TargetOptionsYoutubeLicense": ".target_options_youtube_license",
     "TargetOptionsYoutubePrivacy": ".target_options_youtube_privacy",
@@ -715,6 +721,9 @@ __all__ = [
     "TargetOptionsTiktok",
     "TargetOptionsTiktokMusic",
     "TargetOptionsTiktokPrivacyLevel",
+    "TargetOptionsX",
+    "TargetOptionsXPoll",
+    "TargetOptionsXWhoCanReply",
     "TargetOptionsYoutube",
     "TargetOptionsYoutubeLicense",
     "TargetOptionsYoutubePrivacy",
