@@ -8,6 +8,9 @@ from ..core.request_options import RequestOptions
 from ..types.account import Account
 from ..types.account_removal import AccountRemoval
 from ..types.account_removed import AccountRemoved
+from ..types.pinterest_board import PinterestBoard
+from ..types.pinterest_board_sections import PinterestBoardSections
+from ..types.pinterest_boards import PinterestBoards
 from ..types.tik_tok_creator_info import TikTokCreatorInfo
 from .raw_client import AsyncRawAccountsClient, RawAccountsClient
 from .types.list_accounts_request_status import ListAccountsRequestStatus
@@ -219,6 +222,135 @@ class AccountsClient:
         )
         """
         _response = self._raw_client.tiktok_creator_info(id, request_options=request_options)
+        return _response.data
+
+    def pinterest_boards(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> PinterestBoards:
+        """
+        The boards a Pinterest account can pin to, read from Pinterest now and never kept: its own and the group boards it collaborates on. Every Pin goes to one board, named by `options.pinterest.boardId`.
+
+        Parameters
+        ----------
+        id : str
+            The Pinterest account's id (`acc_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PinterestBoards
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.accounts.pinterest_boards(
+            id="acc_01m86q2x30f7rbn0x4t3kpz9wq",
+        )
+        """
+        _response = self._raw_client.pinterest_boards(id, request_options=request_options)
+        return _response.data
+
+    def create_pinterest_board(
+        self,
+        id: str,
+        *,
+        name: str,
+        description: typing.Optional[str] = OMIT,
+        secret: typing.Optional[bool] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PinterestBoard:
+        """
+        Makes a board on a Pinterest account, public or secret, and answers it as Pinterest gives it. Its id is what a Pin's `options.pinterest.boardId` names.
+
+        Parameters
+        ----------
+        id : str
+            The Pinterest account's id (`acc_`).
+
+        name : str
+            The board's name, up to 50 characters.
+
+        description : typing.Optional[str]
+            What it is about, up to 500 characters.
+
+        secret : typing.Optional[bool]
+            A secret board: only the account and the people it invites see its Pins. Left out: public.
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PinterestBoard
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.accounts.create_pinterest_board(
+            id="acc_01m86q2x30f7rbn0x4t3kpz9wq",
+            name="Winter menu",
+            description="Soups, bread and hot chocolate",
+            secret=False,
+        )
+        """
+        _response = self._raw_client.create_pinterest_board(
+            id,
+            name=name,
+            description=description,
+            secret=secret,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    def pinterest_board_sections(
+        self, id: str, board_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> PinterestBoardSections:
+        """
+        The sections of one of a Pinterest account's boards, read from Pinterest now and never kept. A Pin goes to the board itself, or to one of its sections named by `options.pinterest.boardSectionId`. A board the account cannot pin to answers 404.
+
+        Parameters
+        ----------
+        id : str
+            The Pinterest account's id (`acc_`).
+
+        board_id : str
+            The board, by Pinterest's id (its digits), from List a Pinterest account's boards.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PinterestBoardSections
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.accounts.pinterest_board_sections(
+            id="acc_01m86q2x30f7rbn0x4t3kpz9wq",
+            board_id="549755885175",
+        )
+        """
+        _response = self._raw_client.pinterest_board_sections(id, board_id, request_options=request_options)
         return _response.data
 
     def search_music(
@@ -597,6 +729,161 @@ class AsyncAccountsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.tiktok_creator_info(id, request_options=request_options)
+        return _response.data
+
+    async def pinterest_boards(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> PinterestBoards:
+        """
+        The boards a Pinterest account can pin to, read from Pinterest now and never kept: its own and the group boards it collaborates on. Every Pin goes to one board, named by `options.pinterest.boardId`.
+
+        Parameters
+        ----------
+        id : str
+            The Pinterest account's id (`acc_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PinterestBoards
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.accounts.pinterest_boards(
+                id="acc_01m86q2x30f7rbn0x4t3kpz9wq",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.pinterest_boards(id, request_options=request_options)
+        return _response.data
+
+    async def create_pinterest_board(
+        self,
+        id: str,
+        *,
+        name: str,
+        description: typing.Optional[str] = OMIT,
+        secret: typing.Optional[bool] = OMIT,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> PinterestBoard:
+        """
+        Makes a board on a Pinterest account, public or secret, and answers it as Pinterest gives it. Its id is what a Pin's `options.pinterest.boardId` names.
+
+        Parameters
+        ----------
+        id : str
+            The Pinterest account's id (`acc_`).
+
+        name : str
+            The board's name, up to 50 characters.
+
+        description : typing.Optional[str]
+            What it is about, up to 500 characters.
+
+        secret : typing.Optional[bool]
+            A secret board: only the account and the people it invites see its Pins. Left out: public.
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PinterestBoard
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.accounts.create_pinterest_board(
+                id="acc_01m86q2x30f7rbn0x4t3kpz9wq",
+                name="Winter menu",
+                description="Soups, bread and hot chocolate",
+                secret=False,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.create_pinterest_board(
+            id,
+            name=name,
+            description=description,
+            secret=secret,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
+        )
+        return _response.data
+
+    async def pinterest_board_sections(
+        self, id: str, board_id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> PinterestBoardSections:
+        """
+        The sections of one of a Pinterest account's boards, read from Pinterest now and never kept. A Pin goes to the board itself, or to one of its sections named by `options.pinterest.boardSectionId`. A board the account cannot pin to answers 404.
+
+        Parameters
+        ----------
+        id : str
+            The Pinterest account's id (`acc_`).
+
+        board_id : str
+            The board, by Pinterest's id (its digits), from List a Pinterest account's boards.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        PinterestBoardSections
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.accounts.pinterest_board_sections(
+                id="acc_01m86q2x30f7rbn0x4t3kpz9wq",
+                board_id="549755885175",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.pinterest_board_sections(id, board_id, request_options=request_options)
         return _response.data
 
     async def search_music(

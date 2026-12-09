@@ -50,7 +50,7 @@ class RawConnectClient:
         Parameters
         ----------
         network : LinkConnectRequestNetwork
-            Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). LinkedIn connects in the web app only, as LinkedIn's terms ask: no connect link offers it. Once connected there, LinkedIn accounts publish and report through the API and MCP.
+            Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram is coming: until Rizamo offers it, a link for it is refused as not available yet. LinkedIn connects in the web app only, as LinkedIn's terms ask: no connect link offers it. Once connected there, LinkedIn accounts publish and report through the API and MCP.
 
         profile_id : typing.Optional[str]
             The profile (`prof_`) new accounts go to. Required unless `connectionId` is given.
@@ -203,7 +203,7 @@ class AsyncRawConnectClient:
         Parameters
         ----------
         network : LinkConnectRequestNetwork
-            Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). LinkedIn connects in the web app only, as LinkedIn's terms ask: no connect link offers it. Once connected there, LinkedIn accounts publish and report through the API and MCP.
+            Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram is coming: until Rizamo offers it, a link for it is refused as not available yet. LinkedIn connects in the web app only, as LinkedIn's terms ask: no connect link offers it. Once connected there, LinkedIn accounts publish and report through the API and MCP.
 
         profile_id : typing.Optional[str]
             The profile (`prof_`) new accounts go to. Required unless `connectionId` is given.

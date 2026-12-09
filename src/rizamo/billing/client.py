@@ -3,9 +3,16 @@
 import typing
 
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
+from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
+from ..types.balance_line import BalanceLine
 from ..types.billing import Billing
 from .raw_client import AsyncRawBillingClient, RawBillingClient
+from .types.lines_billing_response import LinesBillingResponse
+from .types.top_up_billing_response import TopUpBillingResponse
+
+# this is used as the default value for optional parameters
+OMIT = typing.cast(typing.Any, ...)
 
 
 class BillingClient:
@@ -25,7 +32,7 @@ class BillingClient:
 
     def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> Billing:
         """
-        Billed per connected account, the first 2 free. Only keys and people that reach every profile see it, since the plan counts every profile's accounts.
+        Billed per connected account, the first 2 free. Only keys and people that reach every profile see it, since the plan counts every profile's accounts. `balance` is the prepaid balance X's calls are paid from, at X's own price, where X is offered.
 
         Parameters
         ----------
@@ -49,6 +56,89 @@ class BillingClient:
         _response = self._raw_client.get(request_options=request_options)
         return _response.data
 
+    def top_up(
+        self,
+        *,
+        amount: int,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> TopUpBillingResponse:
+        """
+        A Stripe Checkout link that adds `amount` US dollars to the team's balance once paid, with tax on top where it applies. Give it to the person who pays: nothing is added until they do, and the link expires (`expiresAt`). Whole dollars from $10 to $500. A team owner in the web app, or a key or agent that reaches every profile, may make one. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+
+        Parameters
+        ----------
+        amount : int
+            Whole US dollars, before tax: $10 to $500.
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TopUpBillingResponse
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.billing.top_up(
+            amount=25,
+        )
+        """
+        _response = self._raw_client.top_up(
+            amount=amount, idempotency_key=idempotency_key, request_options=request_options
+        )
+        return _response.data
+
+    def lines(
+        self,
+        *,
+        limit: typing.Optional[int] = None,
+        cursor: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> SyncPager[BalanceLine, LinesBillingResponse]:
+        """
+        Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+
+        Parameters
+        ----------
+        limit : typing.Optional[int]
+            How many to return, up to 200: 50 when left out.
+
+        cursor : typing.Optional[str]
+            `nextCursor` from the page before.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SyncPager[BalanceLine, LinesBillingResponse]
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        response = client.billing.lines()
+        for item in response:
+            yield item
+        # alternatively, you can paginate page-by-page
+        for page in response.iter_pages():
+            yield page
+        """
+        return self._raw_client.lines(limit=limit, cursor=cursor, request_options=request_options)
+
 
 class AsyncBillingClient:
     def __init__(self, *, client_wrapper: AsyncClientWrapper):
@@ -67,7 +157,7 @@ class AsyncBillingClient:
 
     async def get(self, *, request_options: typing.Optional[RequestOptions] = None) -> Billing:
         """
-        Billed per connected account, the first 2 free. Only keys and people that reach every profile see it, since the plan counts every profile's accounts.
+        Billed per connected account, the first 2 free. Only keys and people that reach every profile see it, since the plan counts every profile's accounts. `balance` is the prepaid balance X's calls are paid from, at X's own price, where X is offered.
 
         Parameters
         ----------
@@ -98,3 +188,103 @@ class AsyncBillingClient:
         """
         _response = await self._raw_client.get(request_options=request_options)
         return _response.data
+
+    async def top_up(
+        self,
+        *,
+        amount: int,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> TopUpBillingResponse:
+        """
+        A Stripe Checkout link that adds `amount` US dollars to the team's balance once paid, with tax on top where it applies. Give it to the person who pays: nothing is added until they do, and the link expires (`expiresAt`). Whole dollars from $10 to $500. A team owner in the web app, or a key or agent that reaches every profile, may make one. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+
+        Parameters
+        ----------
+        amount : int
+            Whole US dollars, before tax: $10 to $500.
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        TopUpBillingResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.billing.top_up(
+                amount=25,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.top_up(
+            amount=amount, idempotency_key=idempotency_key, request_options=request_options
+        )
+        return _response.data
+
+    async def lines(
+        self,
+        *,
+        limit: typing.Optional[int] = None,
+        cursor: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> AsyncPager[BalanceLine, LinesBillingResponse]:
+        """
+        Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+
+        Parameters
+        ----------
+        limit : typing.Optional[int]
+            How many to return, up to 200: 50 when left out.
+
+        cursor : typing.Optional[str]
+            `nextCursor` from the page before.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        AsyncPager[BalanceLine, LinesBillingResponse]
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            response = await client.billing.lines()
+            async for item in response:
+                yield item
+
+            # alternatively, you can paginate page-by-page
+            async for page in response.iter_pages():
+                yield page
+
+
+        asyncio.run(main())
+        """
+        return await self._raw_client.lines(limit=limit, cursor=cursor, request_options=request_options)

@@ -52,6 +52,14 @@ if typing.TYPE_CHECKING:
     from .audience import Audience
     from .audience_breakdowns import AudienceBreakdowns
     from .audience_share import AudienceShare
+    from .balance import Balance
+    from .balance_currency import BalanceCurrency
+    from .balance_line import BalanceLine
+    from .balance_line_kind import BalanceLineKind
+    from .balance_line_network import BalanceLineNetwork
+    from .balance_pays_item import BalancePaysItem
+    from .balance_state import BalanceState
+    from .balance_top_up import BalanceTopUp
     from .billing import Billing
     from .billing_accounts import BillingAccounts
     from .billing_action import BillingAction
@@ -143,6 +151,11 @@ if typing.TYPE_CHECKING:
     from .network_post_timeline_gaps_item import NetworkPostTimelineGapsItem
     from .network_post_timeline_points_item import NetworkPostTimelinePointsItem
     from .network_post_timeline_points_item_source import NetworkPostTimelinePointsItemSource
+    from .pinterest_board import PinterestBoard
+    from .pinterest_board_privacy import PinterestBoardPrivacy
+    from .pinterest_board_section import PinterestBoardSection
+    from .pinterest_board_sections import PinterestBoardSections
+    from .pinterest_boards import PinterestBoards
     from .place import Place
     from .place_address import PlaceAddress
     from .post import Post
@@ -190,6 +203,8 @@ if typing.TYPE_CHECKING:
     from .target_options_linkedin_poll import TargetOptionsLinkedinPoll
     from .target_options_linkedin_visibility import TargetOptionsLinkedinVisibility
     from .target_options_pinterest import TargetOptionsPinterest
+    from .target_options_telegram import TargetOptionsTelegram
+    from .target_options_telegram_format import TargetOptionsTelegramFormat
     from .target_options_threads import TargetOptionsThreads
     from .target_options_threads_poll import TargetOptionsThreadsPoll
     from .target_options_threads_reply_control import TargetOptionsThreadsReplyControl
@@ -279,6 +294,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Audience": ".audience",
     "AudienceBreakdowns": ".audience_breakdowns",
     "AudienceShare": ".audience_share",
+    "Balance": ".balance",
+    "BalanceCurrency": ".balance_currency",
+    "BalanceLine": ".balance_line",
+    "BalanceLineKind": ".balance_line_kind",
+    "BalanceLineNetwork": ".balance_line_network",
+    "BalancePaysItem": ".balance_pays_item",
+    "BalanceState": ".balance_state",
+    "BalanceTopUp": ".balance_top_up",
     "Billing": ".billing",
     "BillingAccounts": ".billing_accounts",
     "BillingAction": ".billing_action",
@@ -368,6 +391,11 @@ _dynamic_imports: typing.Dict[str, str] = {
     "NetworkPostTimelineGapsItem": ".network_post_timeline_gaps_item",
     "NetworkPostTimelinePointsItem": ".network_post_timeline_points_item",
     "NetworkPostTimelinePointsItemSource": ".network_post_timeline_points_item_source",
+    "PinterestBoard": ".pinterest_board",
+    "PinterestBoardPrivacy": ".pinterest_board_privacy",
+    "PinterestBoardSection": ".pinterest_board_section",
+    "PinterestBoardSections": ".pinterest_board_sections",
+    "PinterestBoards": ".pinterest_boards",
     "Place": ".place",
     "PlaceAddress": ".place_address",
     "Post": ".post",
@@ -415,6 +443,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetOptionsLinkedinPoll": ".target_options_linkedin_poll",
     "TargetOptionsLinkedinVisibility": ".target_options_linkedin_visibility",
     "TargetOptionsPinterest": ".target_options_pinterest",
+    "TargetOptionsTelegram": ".target_options_telegram",
+    "TargetOptionsTelegramFormat": ".target_options_telegram_format",
     "TargetOptionsThreads": ".target_options_threads",
     "TargetOptionsThreadsPoll": ".target_options_threads_poll",
     "TargetOptionsThreadsReplyControl": ".target_options_threads_reply_control",
@@ -528,6 +558,14 @@ __all__ = [
     "Audience",
     "AudienceBreakdowns",
     "AudienceShare",
+    "Balance",
+    "BalanceCurrency",
+    "BalanceLine",
+    "BalanceLineKind",
+    "BalanceLineNetwork",
+    "BalancePaysItem",
+    "BalanceState",
+    "BalanceTopUp",
     "Billing",
     "BillingAccounts",
     "BillingAction",
@@ -617,6 +655,11 @@ __all__ = [
     "NetworkPostTimelineGapsItem",
     "NetworkPostTimelinePointsItem",
     "NetworkPostTimelinePointsItemSource",
+    "PinterestBoard",
+    "PinterestBoardPrivacy",
+    "PinterestBoardSection",
+    "PinterestBoardSections",
+    "PinterestBoards",
     "Place",
     "PlaceAddress",
     "Post",
@@ -664,6 +707,8 @@ __all__ = [
     "TargetOptionsLinkedinPoll",
     "TargetOptionsLinkedinVisibility",
     "TargetOptionsPinterest",
+    "TargetOptionsTelegram",
+    "TargetOptionsTelegramFormat",
     "TargetOptionsThreads",
     "TargetOptionsThreadsPoll",
     "TargetOptionsThreadsReplyControl",

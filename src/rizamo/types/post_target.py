@@ -69,13 +69,18 @@ class PostTarget(UniversalBaseModel):
 
     status: PostTargetStatus = pydantic.Field()
     """
-    pending: waiting for its time. publishing: going out now. unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again.
+    pending: waiting for its time. publishing: going out now, or held at a posting limit until there is room (`waiting` says which). unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again.
     """
 
     url: typing.Optional[str] = None
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Why it failed or is unknown. On a published target, what to know about it: a chain stopped partway, a YouTube video still processing when Rizamo last asked, a thumbnail YouTube did not take, or a location Instagram or Facebook did not take, which it went out without. Null otherwise.
+    Why it failed or is unknown. On a published target, what to know about it: how late it went out after waiting at a posting limit, a chain stopped partway, a YouTube video still processing when Rizamo last asked, a thumbnail YouTube did not take, or a location Instagram or Facebook did not take, which it went out without. Null otherwise.
+    """
+
+    waiting: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    While publishing, why it is held back: its account reached a daily posting limit, the network's (Instagram and Threads count posts from every app) or the one Rizamo keeps under it. Rizamo looks for room every hour, for up to 24 hours, then fails it. Null otherwise.
     """
 
     removal: typing.Optional[PostTargetRemoval] = pydantic.Field(default=None)

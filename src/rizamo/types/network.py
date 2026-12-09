@@ -4,7 +4,17 @@ import typing
 
 Network = typing.Union[
     typing.Literal[
-        "instagram", "facebook", "threads", "linkedin", "tiktok", "youtube", "x", "pinterest", "google", "bluesky"
+        "instagram",
+        "facebook",
+        "threads",
+        "linkedin",
+        "tiktok",
+        "youtube",
+        "x",
+        "pinterest",
+        "google",
+        "bluesky",
+        "telegram",
     ],
     typing.Any,
 ]

@@ -69,7 +69,7 @@ class CommentAutomationRun(UniversalBaseModel):
     ]
     status: CommentAutomationRunStatus = pydantic.Field()
     """
-    pending: going out within minutes. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why.
+    pending: going out within seconds, more slowly when many come at once. waiting: the follow gate, or the first message's button, waits for their reply. sent: the message with the link went out. skipped, failed, expired: `reason` says why.
     """
 
     reason: typing.Optional[CommentAutomationRunReason] = pydantic.Field(default=None)

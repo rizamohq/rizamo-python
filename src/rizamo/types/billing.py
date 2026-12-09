@@ -7,6 +7,7 @@ import pydantic
 import typing_extensions
 from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
+from .balance import Balance
 from .billing_accounts import BillingAccounts
 from .billing_action import BillingAction
 from .billing_api_cap import BillingApiCap
@@ -47,6 +48,11 @@ class Billing(UniversalBaseModel):
     ]
     """
     What an owner lets connect links add on a paid plan (ADR 0025).
+    """
+
+    balance: typing.Optional[Balance] = pydantic.Field(default=None)
+    """
+    The prepaid balance X's calls are paid from. Null where X is not offered yet.
     """
 
     action: typing.Optional[BillingAction] = pydantic.Field(default=None)

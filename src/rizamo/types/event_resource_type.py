@@ -2,4 +2,6 @@
 
 import typing
 
-EventResourceType = typing.Union[typing.Literal["post", "thread", "account", "comment_automation"], typing.Any]
+EventResourceType = typing.Union[
+    typing.Literal["post", "thread", "account", "comment_automation", "balance"], typing.Any
+]

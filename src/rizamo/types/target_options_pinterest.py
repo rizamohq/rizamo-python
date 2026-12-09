@@ -10,10 +10,74 @@ from ..core.serialization import FieldMetadata
 
 class TargetOptionsPinterest(UniversalBaseModel):
     board_id: typing_extensions.Annotated[
-        typing.Optional[str], FieldMetadata(alias="boardId"), pydantic.Field(alias="boardId")
+        typing.Optional[str],
+        FieldMetadata(alias="boardId"),
+        pydantic.Field(
+            alias="boardId",
+            description="Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards; ask the person which one.",
+        ),
     ] = None
-    title: typing.Optional[str] = None
-    link: typing.Optional[str] = None
+    """
+    Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards; ask the person which one.
+    """
+
+    board_section_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="boardSectionId"),
+        pydantic.Field(
+            alias="boardSectionId",
+            description="A section of the board to put the Pin in, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards/{boardId}/sections lists a board's sections. Left out: the board itself.",
+        ),
+    ] = None
+    """
+    A section of the board to put the Pin in, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards/{boardId}/sections lists a board's sections. Left out: the board itself.
+    """
+
+    title: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The Pin's title, up to 100 characters. Left out: none (Pinterest shows the description).
+    """
+
+    link: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Where the Pin leads when someone opens it, such as the page of the product or the recipe.
+    """
+
+    cover_media_id: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="coverMediaId"),
+        pydantic.Field(
+            alias="coverMediaId",
+            description="Videos: an image (`med_`) shown before the video plays. Left out: the video's first frame.",
+        ),
+    ] = None
+    """
+    Videos: an image (`med_`) shown before the video plays. Left out: the video's first frame.
+    """
+
+    is_ai_generated: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="isAiGenerated"),
+        pydantic.Field(
+            alias="isAiGenerated",
+            description="Labels the Pin as made or changed with AI (Pinterest's `AI_MODIFIED` disclosure).",
+        ),
+    ] = None
+    """
+    Labels the Pin as made or changed with AI (Pinterest's `AI_MODIFIED` disclosure).
+    """
+
+    ai_person: typing_extensions.Annotated[
+        typing.Optional[bool],
+        FieldMetadata(alias="aiPerson"),
+        pydantic.Field(
+            alias="aiPerson",
+            description="The Pin shows a person made or changed with AI (Pinterest's `SYNTHETIC_PERFORMER` disclosure), a declaration of its own beside isAiGenerated's.",
+        ),
+    ] = None
+    """
+    The Pin shows a person made or changed with AI (Pinterest's `SYNTHETIC_PERFORMER` disclosure), a declaration of its own beside isAiGenerated's.
+    """
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

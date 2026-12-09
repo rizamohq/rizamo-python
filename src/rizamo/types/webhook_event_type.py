@@ -28,6 +28,7 @@ WebhookEventType = typing.Union[
         "account.disconnected",
         "account.updated",
         "account.removed",
+        "balance.low",
     ],
     typing.Any,
 ]
