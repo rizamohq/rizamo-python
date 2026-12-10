@@ -10,6 +10,7 @@ from ..core.serialization import FieldMetadata
 from .account_billing import AccountBilling
 from .account_login import AccountLogin
 from .account_status import AccountStatus
+from .account_x import AccountX
 from .capability import Capability
 from .network import Network
 from .post_format import PostFormat
@@ -89,6 +90,11 @@ class Account(UniversalBaseModel):
     ]
     """
     True when the account's owner turned off Instagram's "Allow access to messages": Instagram then gives Rizamo none of its messages. They turn it on in the Instagram app (Settings and activity, Messages and story replies, Message controls, Connected tools, Allow access to messages), and Rizamo reads them again within the hour. False on every other network.
+    """
+
+    x: typing.Optional[AccountX] = pydantic.Field(default=None)
+    """
+    An X account's settings, which `Change an X account's settings` changes. Null on other networks.
     """
 
     if IS_PYDANTIC_V2:

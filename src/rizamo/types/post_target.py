@@ -69,7 +69,7 @@ class PostTarget(UniversalBaseModel):
 
     status: PostTargetStatus = pydantic.Field()
     """
-    pending: waiting for its time. publishing: going out now, or held at a posting limit until there is room (`waiting` says which). unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again.
+    pending: waiting for its time, or with `waiting`, for the team's balance (X). publishing: going out now, or held at a posting limit until there is room (`waiting` says which). unknown: the network did not confirm and we could not tell whether it went out; check the account before publishing again.
     """
 
     url: typing.Optional[str] = None
@@ -80,7 +80,7 @@ class PostTarget(UniversalBaseModel):
 
     waiting: typing.Optional[str] = pydantic.Field(default=None)
     """
-    While publishing, why it is held back: its account reached a daily posting limit, the network's (Instagram and Threads count posts from every app) or the one Rizamo keeps under it. Rizamo looks for room every hour, for up to 24 hours, then fails it. Null otherwise.
+    Why it is held back. While publishing: its account reached a daily posting limit, the network's (Instagram and Threads count posts from every app) or the one Rizamo keeps under it; Rizamo looks for room every hour, for up to 24 hours, then fails it. While pending (X): the team's balance does not cover all its calls, or this month's X spending reached the cap; it goes out on its own once the balance covers it (a top-up, or the next month), and a thread goes on from the part it reached. Null otherwise.
     """
 
     removal: typing.Optional[PostTargetRemoval] = pydantic.Field(default=None)

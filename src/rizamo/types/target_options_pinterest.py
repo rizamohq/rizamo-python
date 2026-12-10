@@ -14,11 +14,11 @@ class TargetOptionsPinterest(UniversalBaseModel):
         FieldMetadata(alias="boardId"),
         pydantic.Field(
             alias="boardId",
-            description="Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards; ask the person which one.",
+            description="Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards, for the person to choose.",
         ),
     ] = None
     """
-    Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards; ask the person which one.
+    Required: the board the Pin goes to, by Pinterest's id (its digits). GET /v1/accounts/{id}/pinterest/boards lists the account's boards, for the person to choose.
     """
 
     board_section_id: typing_extensions.Annotated[

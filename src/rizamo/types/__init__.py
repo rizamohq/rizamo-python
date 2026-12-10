@@ -23,6 +23,7 @@ if typing.TYPE_CHECKING:
     from .account_removed_posts_published import AccountRemovedPostsPublished
     from .account_removed_posts_scheduled import AccountRemovedPostsScheduled
     from .account_status import AccountStatus
+    from .account_x import AccountX
     from .active_hours import ActiveHours
     from .active_hours_hours_item import ActiveHoursHoursItem
     from .actor import Actor, Actor_Agent, Actor_ApiKey, Actor_Automation, Actor_User
@@ -264,6 +265,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AccountRemovedPostsPublished": ".account_removed_posts_published",
     "AccountRemovedPostsScheduled": ".account_removed_posts_scheduled",
     "AccountStatus": ".account_status",
+    "AccountX": ".account_x",
     "ActiveHours": ".active_hours",
     "ActiveHoursHoursItem": ".active_hours_hours_item",
     "Actor": ".actor",
@@ -531,6 +533,7 @@ __all__ = [
     "AccountRemovedPostsPublished",
     "AccountRemovedPostsScheduled",
     "AccountStatus",
+    "AccountX",
     "ActiveHours",
     "ActiveHoursHoursItem",
     "Actor",

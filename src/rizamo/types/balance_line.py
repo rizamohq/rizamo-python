@@ -31,25 +31,36 @@ class BalanceLine(UniversalBaseModel):
 
     action: typing.Optional[str] = pydantic.Field(default=None)
     """
-    What a charge paid for, such as `post`, `post_with_link`, `reply`, `delete` or `read_post`.
+    What a charge, or the release that gave it back, paid for: X's kind of call, `post`, `post_with_link` (a post, thread part or first comment whose text has a link), `alt_text`, `delete`, `post_read` (posts read: to find one X did not confirm, settled to how many it returned, or an account's posts and their numbers while its reads are on, a post at most once a UTC day) or `user_read` (the account read: when connecting, or its followers once a UTC day while its reads are on).
     """
 
     post_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="postId"),
-        pydantic.Field(alias="postId", description="The post a charge was for, when it was for one."),
+        pydantic.Field(
+            alias="postId",
+            description="The post a charge was for: its publishing or its deleting. Null for connecting and reads.",
+        ),
     ] = None
     """
-    The post a charge was for, when it was for one.
+    The post a charge was for: its publishing or its deleting. Null for connecting and reads.
     """
 
     account_id: typing_extensions.Annotated[
         typing.Optional[str],
         FieldMetadata(alias="accountId"),
-        pydantic.Field(alias="accountId", description="The account a charge was for."),
+        pydantic.Field(
+            alias="accountId",
+            description="The account a charge was for. Null for connecting, before the account is added.",
+        ),
     ] = None
     """
-    The account a charge was for.
+    The account a charge was for. Null for connecting, before the account is added.
+    """
+
+    reference: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    What else names a charge: the post's target for publishing, X's post id for a delete or a post's read, X's user id for an account's read, or the connect attempt for connecting. Null or left out when there is none.
     """
 
     if IS_PYDANTIC_V2:

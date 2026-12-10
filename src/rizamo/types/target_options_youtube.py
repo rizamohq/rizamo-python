@@ -27,11 +27,11 @@ class TargetOptionsYoutube(UniversalBaseModel):
         FieldMetadata(alias="madeForKids"),
         pydantic.Field(
             alias="madeForKids",
-            description="Whether the video is made for kids (YouTube's audience setting, COPPA). Required to schedule or publish, with no default: ask the person. Made for kids turns off comments and personalized ads on YouTube.",
+            description="Whether the video is made for kids (YouTube's audience setting, COPPA). Required to schedule or publish, with no default: the person's own declaration. Made for kids turns off comments and personalized ads on YouTube.",
         ),
     ] = None
     """
-    Whether the video is made for kids (YouTube's audience setting, COPPA). Required to schedule or publish, with no default: ask the person. Made for kids turns off comments and personalized ads on YouTube.
+    Whether the video is made for kids (YouTube's audience setting, COPPA). Required to schedule or publish, with no default: the person's own declaration. Made for kids turns off comments and personalized ads on YouTube.
     """
 
     tags: typing.Optional[typing.List[str]] = pydantic.Field(default=None)
@@ -80,11 +80,11 @@ class TargetOptionsYoutube(UniversalBaseModel):
         FieldMetadata(alias="paidProductPlacement"),
         pydantic.Field(
             alias="paidProductPlacement",
-            description="Whether the video has paid product placement (YouTube's `hasPaidProductPlacement`): true declares it, false declares there is none. Left out, Rizamo sends nothing and the video declares nothing: since November 16, 2026, YouTube no longer reads a missing answer as false. It is the person's own declaration: ask them rather than guess.",
+            description="Whether the video has paid product placement (YouTube's `hasPaidProductPlacement`): true declares it, false declares there is none. Left out, Rizamo sends nothing and the video declares nothing: since November 16, 2026, YouTube no longer reads a missing answer as false. It is the person's own declaration.",
         ),
     ] = None
     """
-    Whether the video has paid product placement (YouTube's `hasPaidProductPlacement`): true declares it, false declares there is none. Left out, Rizamo sends nothing and the video declares nothing: since November 16, 2026, YouTube no longer reads a missing answer as false. It is the person's own declaration: ask them rather than guess.
+    Whether the video has paid product placement (YouTube's `hasPaidProductPlacement`): true declares it, false declares there is none. Left out, Rizamo sends nothing and the video declares nothing: since November 16, 2026, YouTube no longer reads a missing answer as false. It is the person's own declaration.
     """
 
     thumbnail_media_id: typing_extensions.Annotated[

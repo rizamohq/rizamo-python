@@ -16,11 +16,11 @@ class TargetOptionsTiktok(UniversalBaseModel):
         FieldMetadata(alias="disableComments"),
         pydantic.Field(
             alias="disableComments",
-            description="Required. Turns comments off. Ask the person; true when the account's creator info says comments are off.",
+            description="Required. Turns comments off: the creator's choice, with no default; true when the account's creator info says comments are off.",
         ),
     ] = None
     """
-    Required. Turns comments off. Ask the person; true when the account's creator info says comments are off.
+    Required. Turns comments off: the creator's choice, with no default; true when the account's creator info says comments are off.
     """
 
     disable_duet: typing_extensions.Annotated[
@@ -28,11 +28,11 @@ class TargetOptionsTiktok(UniversalBaseModel):
         FieldMetadata(alias="disableDuet"),
         pydantic.Field(
             alias="disableDuet",
-            description="Required for videos. Turns Duet off. Ask the person; true when the account's creator info says Duet is off.",
+            description="Required for videos. Turns Duet off: the creator's choice, with no default; true when the account's creator info says Duet is off.",
         ),
     ] = None
     """
-    Required for videos. Turns Duet off. Ask the person; true when the account's creator info says Duet is off.
+    Required for videos. Turns Duet off: the creator's choice, with no default; true when the account's creator info says Duet is off.
     """
 
     disable_stitch: typing_extensions.Annotated[
@@ -40,11 +40,11 @@ class TargetOptionsTiktok(UniversalBaseModel):
         FieldMetadata(alias="disableStitch"),
         pydantic.Field(
             alias="disableStitch",
-            description="Required for videos. Turns Stitch off. Ask the person; true when the account's creator info says Stitch is off.",
+            description="Required for videos. Turns Stitch off: the creator's choice, with no default; true when the account's creator info says Stitch is off.",
         ),
     ] = None
     """
-    Required for videos. Turns Stitch off. Ask the person; true when the account's creator info says Stitch is off.
+    Required for videos. Turns Stitch off: the creator's choice, with no default; true when the account's creator info says Stitch is off.
     """
 
     is_your_brand: typing_extensions.Annotated[
@@ -155,7 +155,7 @@ class TargetOptionsTiktok(UniversalBaseModel):
 
     consent: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Required to publish: the person saw the post, the account's name and these choices, and agreed to TikTok's Music Usage Confirmation (and its Branded Content Policy for branded content). Never set it without asking.
+    Required to publish: true states that the person saw the post, the account's name and these choices, and agreed to TikTok's Music Usage Confirmation (and its Branded Content Policy for branded content).
     """
 
     if IS_PYDANTIC_V2:

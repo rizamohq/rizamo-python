@@ -16,6 +16,7 @@ EventType = typing.Union[
         "post.target.failed",
         "post.target.updated",
         "post.target.deleted",
+        "post.target.waiting",
         "comment.received",
         "message.received",
         "message.sent",

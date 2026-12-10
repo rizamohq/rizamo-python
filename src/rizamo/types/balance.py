@@ -15,7 +15,7 @@ from .balance_top_up import BalanceTopUp
 class Balance(UniversalBaseModel):
     amount: float = pydantic.Field()
     """
-    What is left. Below zero only after a refund or a dispute of a top-up: X's calls wait until a top-up brings it back above. In US dollars, to the micro-dollar: X's prices are below a cent.
+    What is left. Below zero only after a refund or a dispute of a top-up: no X call is made until a top-up brings it back above. In US dollars, to the micro-dollar: X's prices are below a cent.
     """
 
     currency: BalanceCurrency
@@ -50,7 +50,7 @@ class Balance(UniversalBaseModel):
 
     state: BalanceState = pydantic.Field()
     """
-    ok: X's calls go on. low: under `low`. empty: nothing left, so X's posts wait with that reason and X's reads pause until a top-up; nothing else in Rizamo changes. capped: this month's spend reached `monthlyCap`, so X's calls wait until the next month or a higher cap.
+    ok: X's calls go on. low: under `low`. empty: what is left does not cover a call, so X posts wait with the reason (their target's `waiting`) and connecting X is refused, until a top-up; nothing else in Rizamo changes. capped: this month's spend reached `monthlyCap`, so X posts wait the same way until the next month or a higher cap. A post starts only when the balance covers all of its calls, its thread's parts, first comment and alt text included, and waiting posts go out on their own once it does, the oldest first.
     """
 
     pays: typing.List[BalancePaysItem] = pydantic.Field()

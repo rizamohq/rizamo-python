@@ -457,6 +457,43 @@ class AccountsClient:
         _response = self._raw_client.search_places(id, q=q, limit=limit, request_options=request_options)
         return _response.data
 
+    def update_x(
+        self, id: str, *, reads: typing.Optional[bool] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> Account:
+        """
+        Turns an X account's reads on or off (`x.reads` on the account). Turned on, the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Turned off, nothing more is read or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network.
+
+        Parameters
+        ----------
+        id : str
+            The X account's id (`acc_`).
+
+        reads : typing.Optional[bool]
+            Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance at X's price ($0.005 a post read, $0.01 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Account
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.accounts.update_x(
+            id="acc_01m87g3y40f2kq8vd5x6tn1hzr",
+            reads=True,
+        )
+        """
+        _response = self._raw_client.update_x(id, reads=reads, request_options=request_options)
+        return _response.data
+
     def removal(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AccountRemoval:
         """
         What removing the account would do to the posts that use it, counted now, with nothing changed: show it to the person before they confirm. `Remove an account` answers the same counts once it is done.
@@ -1004,6 +1041,51 @@ class AsyncAccountsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.search_places(id, q=q, limit=limit, request_options=request_options)
+        return _response.data
+
+    async def update_x(
+        self, id: str, *, reads: typing.Optional[bool] = OMIT, request_options: typing.Optional[RequestOptions] = None
+    ) -> Account:
+        """
+        Turns an X account's reads on or off (`x.reads` on the account). Turned on, the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Turned off, nothing more is read or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network.
+
+        Parameters
+        ----------
+        id : str
+            The X account's id (`acc_`).
+
+        reads : typing.Optional[bool]
+            Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance at X's price ($0.005 a post read, $0.01 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why.
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Account
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.accounts.update_x(
+                id="acc_01m87g3y40f2kq8vd5x6tn1hzr",
+                reads=True,
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.update_x(id, reads=reads, request_options=request_options)
         return _response.data
 
     async def removal(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AccountRemoval:
