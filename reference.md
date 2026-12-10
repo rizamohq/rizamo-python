@@ -1358,7 +1358,7 @@ client.accounts.search_places(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L460-L495">update_x</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L460-L503">update_x</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -1370,7 +1370,7 @@ client.accounts.search_places(
 <dl>
 <dd>
 
-Turns an X account's reads on or off (`x.reads` on the account). Turned on, the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Turned off, nothing more is read or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network.
+Turns an X account's reads or replies on or off (`x.reads` and `x.replies` on the account). Reads turned on: the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Replies turned on: within a minute, X starts sending each new reply to the account's posts, which comes into the inbox as a comment; replies written before are not fetched. Turned off, nothing more is read, received or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network, and replies (422 `capability_missing`) for an account whose login did not allow managing replies, which a new login fixes.
 </dd>
 </dl>
 </dd>
@@ -1428,6 +1428,14 @@ client.accounts.update_x(
 <dl>
 <dd>
 
+**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a post ($0.015, $0.20 with a link); hiding one is not billed. Mentions elsewhere on X are not read.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -1440,7 +1448,7 @@ client.accounts.update_x(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L497-L526">removal</a>(...) -> AccountRemoval</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L505-L534">removal</a>(...) -> AccountRemoval</code></summary>
 <dl>
 <dd>
 

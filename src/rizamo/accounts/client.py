@@ -458,10 +458,15 @@ class AccountsClient:
         return _response.data
 
     def update_x(
-        self, id: str, *, reads: typing.Optional[bool] = OMIT, request_options: typing.Optional[RequestOptions] = None
+        self,
+        id: str,
+        *,
+        reads: typing.Optional[bool] = OMIT,
+        replies: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> Account:
         """
-        Turns an X account's reads on or off (`x.reads` on the account). Turned on, the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Turned off, nothing more is read or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network.
+        Turns an X account's reads or replies on or off (`x.reads` and `x.replies` on the account). Reads turned on: the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Replies turned on: within a minute, X starts sending each new reply to the account's posts, which comes into the inbox as a comment; replies written before are not fetched. Turned off, nothing more is read, received or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network, and replies (422 `capability_missing`) for an account whose login did not allow managing replies, which a new login fixes.
 
         Parameters
         ----------
@@ -470,6 +475,9 @@ class AccountsClient:
 
         reads : typing.Optional[bool]
             Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance at X's price ($0.005 a post read, $0.01 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why.
+
+        replies : typing.Optional[bool]
+            Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a post ($0.015, $0.20 with a link); hiding one is not billed. Mentions elsewhere on X are not read.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -491,7 +499,7 @@ class AccountsClient:
             reads=True,
         )
         """
-        _response = self._raw_client.update_x(id, reads=reads, request_options=request_options)
+        _response = self._raw_client.update_x(id, reads=reads, replies=replies, request_options=request_options)
         return _response.data
 
     def removal(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AccountRemoval:
@@ -1044,10 +1052,15 @@ class AsyncAccountsClient:
         return _response.data
 
     async def update_x(
-        self, id: str, *, reads: typing.Optional[bool] = OMIT, request_options: typing.Optional[RequestOptions] = None
+        self,
+        id: str,
+        *,
+        reads: typing.Optional[bool] = OMIT,
+        replies: typing.Optional[bool] = OMIT,
+        request_options: typing.Optional[RequestOptions] = None,
     ) -> Account:
         """
-        Turns an X account's reads on or off (`x.reads` on the account). Turned on, the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Turned off, nothing more is read or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network.
+        Turns an X account's reads or replies on or off (`x.reads` and `x.replies` on the account). Reads turned on: the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Replies turned on: within a minute, X starts sending each new reply to the account's posts, which comes into the inbox as a comment; replies written before are not fetched. Turned off, nothing more is read, received or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network, and replies (422 `capability_missing`) for an account whose login did not allow managing replies, which a new login fixes.
 
         Parameters
         ----------
@@ -1056,6 +1069,9 @@ class AsyncAccountsClient:
 
         reads : typing.Optional[bool]
             Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance at X's price ($0.005 a post read, $0.01 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why.
+
+        replies : typing.Optional[bool]
+            Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a post ($0.015, $0.20 with a link); hiding one is not billed. Mentions elsewhere on X are not read.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1085,7 +1101,7 @@ class AsyncAccountsClient:
 
         asyncio.run(main())
         """
-        _response = await self._raw_client.update_x(id, reads=reads, request_options=request_options)
+        _response = await self._raw_client.update_x(id, reads=reads, replies=replies, request_options=request_options)
         return _response.data
 
     async def removal(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> AccountRemoval:
