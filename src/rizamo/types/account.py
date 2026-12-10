@@ -79,6 +79,18 @@ class Account(UniversalBaseModel):
     The formats this account can publish.
     """
 
+    messages_off: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="messagesOff"),
+        pydantic.Field(
+            alias="messagesOff",
+            description="True when the account's owner turned off Instagram's \"Allow access to messages\": Instagram then gives Rizamo none of its messages. They turn it on in the Instagram app (Settings and activity, Messages and story replies, Message controls, Connected tools, Allow access to messages), and Rizamo reads them again within the hour. False on every other network.",
+        ),
+    ]
+    """
+    True when the account's owner turned off Instagram's "Allow access to messages": Instagram then gives Rizamo none of its messages. They turn it on in the Instagram app (Settings and activity, Messages and story replies, Message controls, Connected tools, Allow access to messages), and Rizamo reads them again within the hour. False on every other network.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:
