@@ -1428,7 +1428,7 @@ client.accounts.update_x(
 <dl>
 <dd>
 
-**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a post ($0.015, $0.20 with a link); hiding one is not billed. Mentions elsewhere on X are not read.
+**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.01, with a link or not); hiding one is not billed. Mentions elsewhere on X are not read.
     
 </dd>
 </dl>

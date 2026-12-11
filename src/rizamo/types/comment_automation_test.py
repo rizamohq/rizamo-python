@@ -13,7 +13,11 @@ from .comment_automation_test_reminder import CommentAutomationTestReminder
 
 
 class CommentAutomationTest(UniversalBaseModel):
-    triggers: bool
+    triggers: bool = pydantic.Field()
+    """
+    Whether the comment matches. A paused automation, or one not started yet, shows its messages too: `reason` says when it answers.
+    """
+
     reason: str = pydantic.Field()
     """
     Why it would or would not answer, in a sentence.

@@ -50,7 +50,7 @@ class Balance(UniversalBaseModel):
 
     state: BalanceState = pydantic.Field()
     """
-    ok: X's calls go on. low: under `low`. empty: what is left does not cover a call, so X posts wait with the reason (their target's `waiting`) and connecting X is refused, until a top-up; nothing else in Rizamo changes. capped: this month's spend reached `monthlyCap`, so X posts wait the same way until the next month or a higher cap. A post starts only when the balance covers all of its calls, its thread's parts, first comment and alt text included, and waiting posts go out on their own once it does, the oldest first.
+    ok: X's calls go on. low: under `low`. empty: what is left does not cover a call, so X posts wait with the reason (their target's `waiting`) until a top-up; nothing else in Rizamo changes. capped: this month's spend reached `monthlyCap`, so X posts wait the same way until the next month or a higher cap. A post starts only when the balance covers all of its calls, its thread's parts, first comment and alt text included, and waiting posts go out on their own once it does, the oldest first.
     """
 
     pays: typing.List[BalancePaysItem] = pydantic.Field()
