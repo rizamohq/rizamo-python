@@ -1585,7 +1585,7 @@ client.connect.link(
 <dl>
 <dd>
 
-**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
     
 </dd>
 </dl>
@@ -1997,7 +1997,7 @@ client.fields.update(
 </details>
 
 ## Posts
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L50-L141">list</a>(...) -> ListPostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L51-L142">list</a>(...) -> ListPostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2150,7 +2150,7 @@ client.posts.list(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L143-L253">create</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L144-L254">create</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -2320,7 +2320,7 @@ client.posts.create(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L255-L284">get</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L256-L285">get</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -2393,7 +2393,7 @@ client.posts.get(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L286-L315">delete</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L287-L316">delete</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -2466,7 +2466,7 @@ client.posts.delete(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L317-L410">update</a>(...) -> UpdatePostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L318-L411">update</a>(...) -> UpdatePostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2622,7 +2622,7 @@ client.posts.update(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L412-L515">validate</a>(...) -> ValidatePostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L413-L516">validate</a>(...) -> ValidatePostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2786,7 +2786,7 @@ client.posts.validate(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L517-L554">publish</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L518-L555">publish</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -2859,7 +2859,7 @@ client.posts.publish(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L556-L593">restore</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L557-L594">restore</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -2932,7 +2932,7 @@ client.posts.restore(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L595-L632">share</a>(...) -> SharePostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L596-L633">share</a>(...) -> SharePostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3005,7 +3005,7 @@ client.posts.share(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L634-L671">unshare</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L635-L672">unshare</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -3041,6 +3041,79 @@ client = Rizamo(
 )
 
 client.posts.unshare(
+    id="post_01m47bjzm0edmtk7w6gp7br39v",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The post's id (`post_`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L674-L713">refresh_metrics</a>(...) -> MetricsRefresh</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Queues a read of each published target's numbers on its network, for the next minutes (`readBy`), whatever the read schedule says: on X too, where an account's own reads may be off. Each target is read at most once an hour; one asked for sooner, not published, on a network or format that gives no numbers, or whose account cannot be read now is not queued, and its `reason` says why. The read is not made in this request: `Get a post` and `Get a post on the networks` show the numbers once read. On X a read is billed to the team's balance as the scheduled ones are, $0.005 a post read (each published part of a thread one too), once a UTC day: a post already read that day costs nothing more. A target whose balance does not cover X's reads is not queued, nor an X target asked for by a caller who cannot change accounts, the right turning an account's reads on takes.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.posts.refresh_metrics(
     id="post_01m47bjzm0edmtk7w6gp7br39v",
 )
 
@@ -4572,7 +4645,7 @@ client.inbox.update(
 <dl>
 <dd>
 
-Answers as the account: publicly under the comment, or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
+Answers as the account: publicly under the comment, or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
 </dd>
 </dl>
 </dd>
@@ -4918,7 +4991,7 @@ client.inbox.hide_comment(
 <dl>
 <dd>
 
-Likes the comment as the Facebook or LinkedIn Page, or takes the like back (`liked: false`), then records it on the message. Comments on Facebook or LinkedIn Pages only, by others than the Page. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+Likes the comment as the Facebook or LinkedIn Page, or takes the like back (`liked: false`), then records it on the message. Comments on Facebook or LinkedIn Pages only, by others than the Page. On Telegram, the like is Rizamo's bot's 👍 reaction on others' comments. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 </dd>
 </dl>
 </dd>

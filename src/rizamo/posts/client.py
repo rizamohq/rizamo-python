@@ -6,6 +6,7 @@ import typing
 from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.pagination import AsyncPager, SyncPager
 from ..core.request_options import RequestOptions
+from ..types.metrics_refresh import MetricsRefresh
 from ..types.post import Post
 from ..types.post_status import PostStatus
 from .raw_client import AsyncRawPostsClient, RawPostsClient
@@ -668,6 +669,47 @@ class PostsClient:
         )
         """
         _response = self._raw_client.unshare(id, idempotency_key=idempotency_key, request_options=request_options)
+        return _response.data
+
+    def refresh_metrics(
+        self,
+        id: str,
+        *,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> MetricsRefresh:
+        """
+        Queues a read of each published target's numbers on its network, for the next minutes (`readBy`), whatever the read schedule says: on X too, where an account's own reads may be off. Each target is read at most once an hour; one asked for sooner, not published, on a network or format that gives no numbers, or whose account cannot be read now is not queued, and its `reason` says why. The read is not made in this request: `Get a post` and `Get a post on the networks` show the numbers once read. On X a read is billed to the team's balance as the scheduled ones are, $0.005 a post read (each published part of a thread one too), once a UTC day: a post already read that day costs nothing more. A target whose balance does not cover X's reads is not queued, nor an X target asked for by a caller who cannot change accounts, the right turning an account's reads on takes.
+
+        Parameters
+        ----------
+        id : str
+            The post's id (`post_`).
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        MetricsRefresh
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.posts.refresh_metrics(
+            id="post_01m47bjzm0edmtk7w6gp7br39v",
+        )
+        """
+        _response = self._raw_client.refresh_metrics(
+            id, idempotency_key=idempotency_key, request_options=request_options
+        )
         return _response.data
 
 
@@ -1386,4 +1428,53 @@ class AsyncPostsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.unshare(id, idempotency_key=idempotency_key, request_options=request_options)
+        return _response.data
+
+    async def refresh_metrics(
+        self,
+        id: str,
+        *,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> MetricsRefresh:
+        """
+        Queues a read of each published target's numbers on its network, for the next minutes (`readBy`), whatever the read schedule says: on X too, where an account's own reads may be off. Each target is read at most once an hour; one asked for sooner, not published, on a network or format that gives no numbers, or whose account cannot be read now is not queued, and its `reason` says why. The read is not made in this request: `Get a post` and `Get a post on the networks` show the numbers once read. On X a read is billed to the team's balance as the scheduled ones are, $0.005 a post read (each published part of a thread one too), once a UTC day: a post already read that day costs nothing more. A target whose balance does not cover X's reads is not queued, nor an X target asked for by a caller who cannot change accounts, the right turning an account's reads on takes.
+
+        Parameters
+        ----------
+        id : str
+            The post's id (`post_`).
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        MetricsRefresh
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.posts.refresh_metrics(
+                id="post_01m47bjzm0edmtk7w6gp7br39v",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.refresh_metrics(
+            id, idempotency_key=idempotency_key, request_options=request_options
+        )
         return _response.data

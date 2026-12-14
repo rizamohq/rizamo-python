@@ -151,6 +151,9 @@ if typing.TYPE_CHECKING:
     from .message_attachments_item_type import MessageAttachmentsItemType
     from .message_delivery import MessageDelivery
     from .message_direction import MessageDirection
+    from .metrics_refresh import MetricsRefresh
+    from .metrics_refresh_targets_item import MetricsRefreshTargetsItem
+    from .metrics_refresh_targets_item_cost import MetricsRefreshTargetsItemCost
     from .music_track import MusicTrack
     from .music_track_kind import MusicTrackKind
     from .network import Network
@@ -404,6 +407,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "MessageAttachmentsItemType": ".message_attachments_item_type",
     "MessageDelivery": ".message_delivery",
     "MessageDirection": ".message_direction",
+    "MetricsRefresh": ".metrics_refresh",
+    "MetricsRefreshTargetsItem": ".metrics_refresh_targets_item",
+    "MetricsRefreshTargetsItemCost": ".metrics_refresh_targets_item_cost",
     "MusicTrack": ".music_track",
     "MusicTrackKind": ".music_track_kind",
     "Network": ".network",
@@ -681,6 +687,9 @@ __all__ = [
     "MessageAttachmentsItemType",
     "MessageDelivery",
     "MessageDirection",
+    "MetricsRefresh",
+    "MetricsRefreshTargetsItem",
+    "MetricsRefreshTargetsItemCost",
     "MusicTrack",
     "MusicTrackKind",
     "Network",
