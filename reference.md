@@ -1428,7 +1428,7 @@ client.accounts.update_x(
 <dl>
 <dd>
 
-**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.01, with a link or not); hiding one is not billed. Mentions elsewhere on X are not read.
+**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.01, with a link or not); hiding one, or showing it again, is billed $0.01. Mentions elsewhere on X are not read.
     
 </dd>
 </dl>
@@ -6409,7 +6409,7 @@ client.analytics.keywords(
 </details>
 
 ## Billing
-<details><summary><code>client.billing.<a href="src/rizamo/billing/client.py#L33-L57">get</a>() -> Billing</code></summary>
+<details><summary><code>client.billing.<a href="src/rizamo/billing/client.py#L39-L63">get</a>() -> Billing</code></summary>
 <dl>
 <dd>
 
@@ -6472,7 +6472,7 @@ client.billing.get()
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/rizamo/billing/client.py#L59-L98">top_up</a>(...) -> TopUpBillingResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/rizamo/billing/client.py#L65-L104">top_up</a>(...) -> TopUpBillingResponse</code></summary>
 <dl>
 <dd>
 
@@ -6484,7 +6484,7 @@ client.billing.get()
 <dl>
 <dd>
 
-A Stripe Checkout link that adds `amount` US dollars to the team's balance once paid, with tax on top where it applies. Give it to the person who pays: nothing is added until they do, and the link expires (`expiresAt`). Whole dollars from $10 to $500. A team owner in the web app, or a key or agent that reaches every profile, may make one. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+A Stripe Checkout link that adds `amount` US dollars to the team's balance once paid, with tax on top where it applies. Give it to the person who pays: nothing is added until they do, and the link expires (`expiresAt`). Whole dollars from $5 to $500. A team owner in the web app, or a key or agent that reaches every profile, may make one. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 </dd>
 </dl>
 </dd>
@@ -6525,7 +6525,7 @@ client.billing.top_up(
 <dl>
 <dd>
 
-**amount:** `int` — Whole US dollars, before tax: $10 to $500.
+**amount:** `int` — Whole US dollars, before tax: $5 to $500.
     
 </dd>
 </dl>
@@ -6545,7 +6545,7 @@ client.billing.top_up(
 </dl>
 </details>
 
-<details><summary><code>client.billing.<a href="src/rizamo/billing/client.py#L100-L140">lines</a>(...) -> LinesBillingResponse</code></summary>
+<details><summary><code>client.billing.<a href="src/rizamo/billing/client.py#L106-L177">lines</a>(...) -> LinesBillingResponse</code></summary>
 <dl>
 <dd>
 
@@ -6557,7 +6557,7 @@ client.billing.top_up(
 <dl>
 <dd>
 
-Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 </dd>
 </dl>
 </dd>
@@ -6580,7 +6580,9 @@ client = Rizamo(
     environment=RizamoEnvironment.PRODUCTION,
 )
 
-client.billing.lines()
+client.billing.lines(
+    account_id="acc_01m87g3y40f2kq8vd5x6tn1hzr",
+)
 
 ```
 </dd>
@@ -6597,6 +6599,214 @@ client.billing.lines()
 <dd>
 
 **limit:** `typing.Optional[int]` — How many to return, up to 200: 50 when left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — `nextCursor` from the page before.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**account_id:** `typing.Optional[str]` — Only the charges for this account (`acc_`), a removed account's too.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**action:** `typing.Optional[LinesBillingRequestAction]` — Only the charges for this kind of call, and those given back.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**kind:** `typing.Optional[LinesBillingRequestKind]` — Only lines of this kind.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[datetime.datetime]` — Only lines from this time on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `typing.Optional[datetime.datetime]` — Only lines before this time.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rizamo/billing/client.py#L179-L221">usage</a>(...) -> BalanceUsage</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Where the team's balance went in a period, from its lines added up: what X's calls cost (charges less those given back), by kind of call and by account with how many calls, and the period's lines by kind (top-ups, charges, releases, refunds, disputes). A calendar `month` (UTC), or `from` and `to`, up to 366 days; this month (UTC) when left out. Only keys and people that reach every profile see it. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.billing.usage(
+    month="2026-11",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**month:** `typing.Optional[str]` — A calendar month (UTC), such as `2026-12`. Not with `from` or `to`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**from:** `typing.Optional[datetime.datetime]` — The period's start.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**to:** `typing.Optional[datetime.datetime]` — The period's end, not included: now when left out. Needs `from`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.billing.<a href="src/rizamo/billing/client.py#L223-L263">days</a>(...) -> DaysBillingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The balance's lines added up by day, newest first, as the web app shows them: a UTC day's X charges of one kind of call and one account in one row, with how many and what they came to, and every other line (a top-up, a charge given back, a refund, a dispute) in a row of its own. A row is whole on whichever page it comes, and never moves to another. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.billing.days()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — How many to return, up to 100: 30 when left out.
     
 </dd>
 </dl>

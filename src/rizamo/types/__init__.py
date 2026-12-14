@@ -54,13 +54,22 @@ if typing.TYPE_CHECKING:
     from .audience_breakdowns import AudienceBreakdowns
     from .audience_share import AudienceShare
     from .balance import Balance
+    from .balance_action_spent import BalanceActionSpent
     from .balance_currency import BalanceCurrency
+    from .balance_day import BalanceDay
+    from .balance_day_kind import BalanceDayKind
+    from .balance_day_network import BalanceDayNetwork
     from .balance_line import BalanceLine
     from .balance_line_kind import BalanceLineKind
     from .balance_line_network import BalanceLineNetwork
     from .balance_pays_item import BalancePaysItem
     from .balance_state import BalanceState
     from .balance_top_up import BalanceTopUp
+    from .balance_usage import BalanceUsage
+    from .balance_usage_by_account_item import BalanceUsageByAccountItem
+    from .balance_usage_by_kind_item import BalanceUsageByKindItem
+    from .balance_usage_by_kind_item_kind import BalanceUsageByKindItemKind
+    from .balance_usage_currency import BalanceUsageCurrency
     from .billing import Billing
     from .billing_accounts import BillingAccounts
     from .billing_action import BillingAction
@@ -300,13 +309,22 @@ _dynamic_imports: typing.Dict[str, str] = {
     "AudienceBreakdowns": ".audience_breakdowns",
     "AudienceShare": ".audience_share",
     "Balance": ".balance",
+    "BalanceActionSpent": ".balance_action_spent",
     "BalanceCurrency": ".balance_currency",
+    "BalanceDay": ".balance_day",
+    "BalanceDayKind": ".balance_day_kind",
+    "BalanceDayNetwork": ".balance_day_network",
     "BalanceLine": ".balance_line",
     "BalanceLineKind": ".balance_line_kind",
     "BalanceLineNetwork": ".balance_line_network",
     "BalancePaysItem": ".balance_pays_item",
     "BalanceState": ".balance_state",
     "BalanceTopUp": ".balance_top_up",
+    "BalanceUsage": ".balance_usage",
+    "BalanceUsageByAccountItem": ".balance_usage_by_account_item",
+    "BalanceUsageByKindItem": ".balance_usage_by_kind_item",
+    "BalanceUsageByKindItemKind": ".balance_usage_by_kind_item_kind",
+    "BalanceUsageCurrency": ".balance_usage_currency",
     "Billing": ".billing",
     "BillingAccounts": ".billing_accounts",
     "BillingAction": ".billing_action",
@@ -568,13 +586,22 @@ __all__ = [
     "AudienceBreakdowns",
     "AudienceShare",
     "Balance",
+    "BalanceActionSpent",
     "BalanceCurrency",
+    "BalanceDay",
+    "BalanceDayKind",
+    "BalanceDayNetwork",
     "BalanceLine",
     "BalanceLineKind",
     "BalanceLineNetwork",
     "BalancePaysItem",
     "BalanceState",
     "BalanceTopUp",
+    "BalanceUsage",
+    "BalanceUsageByAccountItem",
+    "BalanceUsageByKindItem",
+    "BalanceUsageByKindItemKind",
+    "BalanceUsageCurrency",
     "Billing",
     "BillingAccounts",
     "BillingAction",

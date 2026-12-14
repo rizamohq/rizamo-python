@@ -6,9 +6,15 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
+    from .days_billing_response import DaysBillingResponse
+    from .lines_billing_request_action import LinesBillingRequestAction
+    from .lines_billing_request_kind import LinesBillingRequestKind
     from .lines_billing_response import LinesBillingResponse
     from .top_up_billing_response import TopUpBillingResponse
 _dynamic_imports: typing.Dict[str, str] = {
+    "DaysBillingResponse": ".days_billing_response",
+    "LinesBillingRequestAction": ".lines_billing_request_action",
+    "LinesBillingRequestKind": ".lines_billing_request_kind",
     "LinesBillingResponse": ".lines_billing_response",
     "TopUpBillingResponse": ".top_up_billing_response",
 }
@@ -35,4 +41,10 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["LinesBillingResponse", "TopUpBillingResponse"]
+__all__ = [
+    "DaysBillingResponse",
+    "LinesBillingRequestAction",
+    "LinesBillingRequestKind",
+    "LinesBillingResponse",
+    "TopUpBillingResponse",
+]

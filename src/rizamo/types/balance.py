@@ -15,7 +15,7 @@ from .balance_top_up import BalanceTopUp
 class Balance(UniversalBaseModel):
     amount: float = pydantic.Field()
     """
-    What is left. Below zero only after a refund or a dispute of a top-up: no X call is made until a top-up brings it back above. In US dollars, to the micro-dollar: X's prices are below a cent.
+    What is left. Never paid back, a closed team's included (the Terms, section 14). Below zero only after a refund or a dispute of a top-up: no X call is made until a top-up brings it back above. In US dollars, to the micro-dollar: X's prices are below a cent.
     """
 
     currency: BalanceCurrency

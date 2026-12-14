@@ -31,7 +31,7 @@ class BalanceLine(UniversalBaseModel):
 
     action: typing.Optional[str] = pydantic.Field(default=None)
     """
-    What a charge, or the release that gave it back, paid for: X's kind of call, `post`, `post_with_link` (a post whose text has a web address), `reply` (a thread part after the first, a first comment or an answer sent from the inbox, the same with a link or not), `alt_text`, `delete`, `post_read` (posts read: to find one X did not confirm, settled to how many it returned, or an account's posts and their numbers while its reads are on, a post at most once a UTC day), `user_read` (its followers once a UTC day while its reads are on) or `reply_received` (a reply to the account's posts X sent while its replies are on, once; when the same X account is in several teams, they share X's price).
+    What a charge, or the release that gave it back, paid for: X's kind of call, `post`, `post_with_link` (a post whose text has a web address), `reply` (a thread part after the first, a first comment or an answer sent from the inbox, the same with a link or not), `alt_text`, `delete`, `hide` (a reply hidden from the inbox, or shown again), `post_read` (posts read: to find one X did not confirm, settled to how many it returned, or an account's posts and their numbers while its reads are on, a post at most once a UTC day), `user_read` (its followers once a UTC day while its reads are on) or `reply_received` (a reply to the account's posts X sent while its replies are on, once; when the same X account is in several teams, they share X's price).
     """
 
     post_id: typing_extensions.Annotated[
@@ -60,7 +60,19 @@ class BalanceLine(UniversalBaseModel):
 
     reference: typing.Optional[str] = pydantic.Field(default=None)
     """
-    What else names a charge: the post's target for publishing, X's post id for a delete, a post's read, a reply received or a reply answered, X's user id for an account's read, or the connect attempt for connecting. Null or left out when there is none.
+    What else names a charge: the post's target for publishing, X's post id for a delete, a post's read, a reply received, a reply answered or a reply hidden, X's user id for an account's read, or the connect attempt for connecting. Null or left out when there is none.
+    """
+
+    network_url: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="networkUrl"),
+        pydantic.Field(
+            alias="networkUrl",
+            description="The X post a charge paid for, on X, where its line says so for certain: a post read's post, a reply received, the reply an answer from the inbox went to, or a reply hidden or shown again. Null for publishing (`postId` is the post in Rizamo), a delete (the post is gone), a user read and every other kind of line.",
+        ),
+    ] = None
+    """
+    The X post a charge paid for, on X, where its line says so for certain: a post read's post, a reply received, the reply an answer from the inbox went to, or a reply hidden or shown again. Null for publishing (`postId` is the post in Rizamo), a delete (the post is gone), a user read and every other kind of line.
     """
 
     if IS_PYDANTIC_V2:
