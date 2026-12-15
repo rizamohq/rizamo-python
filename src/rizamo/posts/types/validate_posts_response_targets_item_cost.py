@@ -14,7 +14,7 @@ class ValidatePostsResponseTargetsItemCost(UniversalBaseModel):
 
     message: str = pydantic.Field()
     """
-    The price in words, such as "$0.20: this post has a link". Rizamo never moves a link or changes the text.
+    The price in words, such as "$0.23: this post has a link". Rizamo never moves a link or changes the text.
     """
 
     if IS_PYDANTIC_V2:

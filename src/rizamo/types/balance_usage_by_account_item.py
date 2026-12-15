@@ -29,7 +29,7 @@ class BalanceUsageByAccountItem(UniversalBaseModel):
 
     spent: float = pydantic.Field()
     """
-    What its calls cost, less what was given back. In US dollars, to the micro-dollar: X's prices are below a cent.
+    What its calls cost, less what was given back. In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     by_action: typing_extensions.Annotated[

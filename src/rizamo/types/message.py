@@ -69,6 +69,18 @@ class Message(UniversalBaseModel):
     Comments: the thread's first comment, which started it. Deleting it deletes the thread, and it is the only one Threads hides (with the replies under it). False for the replies, and for every message; false for all of a thread whose first comment Rizamo never read.
     """
 
+    private_reply_to: typing_extensions.Annotated[
+        typing.Optional[str],
+        FieldMetadata(alias="privateReplyTo"),
+        pydantic.Field(
+            alias="privateReplyTo",
+            description="A private reply (sent with `Reply privately to a comment`, or by a comment automation): the comment thread whose first comment it answers. Null for every other message.",
+        ),
+    ] = None
+    """
+    A private reply (sent with `Reply privately to a comment`, or by a comment automation): the comment thread whose first comment it answers. Null for every other message.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

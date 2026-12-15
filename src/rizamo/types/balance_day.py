@@ -9,6 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .balance_day_kind import BalanceDayKind
 from .balance_day_network import BalanceDayNetwork
+from .balance_day_top_up import BalanceDayTopUp
 
 
 class BalanceDay(UniversalBaseModel):
@@ -19,7 +20,7 @@ class BalanceDay(UniversalBaseModel):
 
     kind: BalanceDayKind = pydantic.Field()
     """
-    top_up: a payment in Checkout added it. charge: one X call, at X's price. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
+    top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
     """
 
     network: typing.Optional[BalanceDayNetwork] = pydantic.Field(default=None)
@@ -48,12 +49,24 @@ class BalanceDay(UniversalBaseModel):
 
     count: int = pydantic.Field()
     """
-    How many lines it adds up: one for a top-up, a charge given back, a refund or a dispute.
+    How many lines it adds up: for X's charges, the calls less those given back (`givenBack`); one for a top-up, a refund or a dispute, and for a charge given back on a later UTC day than it was made.
+    """
+
+    given_back: typing_extensions.Annotated[
+        int,
+        FieldMetadata(alias="givenBack"),
+        pydantic.Field(
+            alias="givenBack",
+            description="X's calls in the row that X refused and Rizamo gave back the same UTC day: each charge and its `release` are netted out of `count` and `amount`, and a pair alone leaves no row. 0 when none was.",
+        ),
+    ]
+    """
+    X's calls in the row that X refused and Rizamo gave back the same UTC day: each charge and its `release` are netted out of `count` and `amount`, and a pair alone leaves no row. 0 when none was.
     """
 
     amount: float = pydantic.Field()
     """
-    What its lines added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's prices are below a cent.
+    What its lines added (above zero) or took (below zero), charges given back netted out. In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     post_id: typing_extensions.Annotated[
@@ -72,11 +85,11 @@ class BalanceDay(UniversalBaseModel):
         FieldMetadata(alias="networkUrl"),
         pydantic.Field(
             alias="networkUrl",
-            description="Its one line's X post, as `BalanceLine.networkUrl` gives it. Null for a row of several lines.",
+            description="Its one call's X post, as `BalanceLine.networkUrl` gives it. Null for a row of several calls.",
         ),
     ] = None
     """
-    Its one line's X post, as `BalanceLine.networkUrl` gives it. Null for a row of several lines.
+    Its one call's X post, as `BalanceLine.networkUrl` gives it. Null for a row of several calls.
     """
 
     line_id: typing_extensions.Annotated[
@@ -84,11 +97,23 @@ class BalanceDay(UniversalBaseModel):
         FieldMetadata(alias="lineId"),
         pydantic.Field(
             alias="lineId",
-            description="Its line, when it has one. The lines of a row of several are listed by `List balance lines` with its `kind`, `action` and `accountId`, `from` the start of `day` (UTC) `to` the next day's.",
+            description="Its line, when it has one. The lines of a row of several (its charges and those given back) are listed by `List balance lines` with its `action` and `accountId`, `from` the start of `day` (UTC) `to` the next day's.",
         ),
     ] = None
     """
-    Its line, when it has one. The lines of a row of several are listed by `List balance lines` with its `kind`, `action` and `accountId`, `from` the start of `day` (UTC) `to` the next day's.
+    Its line, when it has one. The lines of a row of several (its charges and those given back) are listed by `List balance lines` with its `action` and `accountId`, `from` the start of `day` (UTC) `to` the next day's.
+    """
+
+    top_up: typing_extensions.Annotated[
+        typing.Optional[BalanceDayTopUp],
+        FieldMetadata(alias="topUp"),
+        pydantic.Field(
+            alias="topUp",
+            description="The top-up a `refund`, `refund_reversed`, `dispute` or `dispute_won` belongs to: its line's `id` and when it was paid. Null for every other kind.",
+        ),
+    ] = None
+    """
+    The top-up a `refund`, `refund_reversed`, `dispute` or `dispute_won` belongs to: its line's `id` and when it was paid. Null for every other kind.
     """
 
     if IS_PYDANTIC_V2:

@@ -13,6 +13,7 @@ ActorAgentAgent = typing.Union[
         "perplexity",
         "openclaw",
         "muse",
+        "okou",
         "n8n",
         "make",
         "zapier",

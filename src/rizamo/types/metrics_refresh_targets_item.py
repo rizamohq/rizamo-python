@@ -40,7 +40,7 @@ class MetricsRefreshTargetsItem(UniversalBaseModel):
 
     cost: typing.Optional[MetricsRefreshTargetsItemCost] = pydantic.Field(default=None)
     """
-    What the read may cost, where the network bills reads: on X $0.005 a post read, the post and each published part of its thread, nothing for a post already read that UTC day. Null on other networks, and when not queued.
+    What the read may cost, where the network bills reads: on X $0.006 a post read, the post and each published part of its thread, nothing for a post already read that UTC day. Null on other networks, and when not queued.
     """
 
     if IS_PYDANTIC_V2:

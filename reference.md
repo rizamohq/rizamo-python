@@ -1420,7 +1420,7 @@ client.accounts.update_x(
 <dl>
 <dd>
 
-**reads:** `typing.Optional[bool]` — Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance at X's price ($0.005 a post read, $0.01 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why.
+**reads:** `typing.Optional[bool]` — Whether Rizamo reads the account's numbers on X: each post's at 1 hour, 1 day, 7 days and 30 days after it went out, posts made outside Rizamo found every hour from the newest one known, and its followers once a day. Each read is billed to the team's balance ($0.006 a post read, $0.012 for the followers; a post read twice in a UTC day is billed once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, they pause without failing and start again on their own once it does; the account's analytics say why.
     
 </dd>
 </dl>
@@ -1428,7 +1428,7 @@ client.accounts.update_x(
 <dl>
 <dd>
 
-**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. X bills each reply it sends, $0.005 (the same reply twice in a UTC day once), charged to the team's balance, so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.01, with a link or not); hiding one, or showing it again, is billed $0.01. Mentions elsewhere on X are not read.
+**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. Each reply X sends is billed to the team's balance, $0.006 (the same reply twice in a UTC day once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.012, with a link or not); hiding one, or showing it again, is billed $0.012. Mentions elsewhere on X are not read.
     
 </dd>
 </dl>
@@ -2634,7 +2634,7 @@ client.posts.update(
 <dl>
 <dd>
 
-Takes what Create a post takes and creates nothing. `problems` are what would stop it now; `warnings` are what would stop it from being scheduled or published later, such as Instagram without an image or a video. Agents and API keys are also told when the text asks people to comment a word (such as GUIDE) and no comment automation answers it. Each target says what Rizamo would do to its files, and `scheduledAt` when it would go out (with `queue: true`, the queue's next time free for all of its accounts).
+Takes what Create a post takes and creates nothing. `problems` are what would stop it now; `warnings` are what would stop it from being scheduled or published later, such as Instagram without an image or a video. Agents and API keys are also told when the text asks people to comment a word (such as GUIDE) and no comment automation answers it. Each target says what Rizamo would do to its files, and `scheduledAt` when it would go out (with `queue: true`, the queue's next time free for all of its accounts). An X target the team's balance would not cover if it went out now, with the post's X targets before it, is a warning in the words its `waiting` would say: it would wait, and go out on its own once the balance covers it (a top-up, or next month when the month's cap is reached). A caller that reads the balance (one that reaches every profile and, for a key or agent, has `accounts:read`) is also told what the target costs and what is left.
 </dd>
 </dl>
 </dd>
@@ -3090,7 +3090,7 @@ client.posts.unshare(
 <dl>
 <dd>
 
-Queues a read of each published target's numbers on its network, for the next minutes (`readBy`), whatever the read schedule says: on X too, where an account's own reads may be off. Each target is read at most once an hour; one asked for sooner, not published, on a network or format that gives no numbers, or whose account cannot be read now is not queued, and its `reason` says why. The read is not made in this request: `Get a post` and `Get a post on the networks` show the numbers once read. On X a read is billed to the team's balance as the scheduled ones are, $0.005 a post read (each published part of a thread one too), once a UTC day: a post already read that day costs nothing more. A target whose balance does not cover X's reads is not queued, nor an X target asked for by a caller who cannot change accounts, the right turning an account's reads on takes.
+Queues a read of each published target's numbers on its network, for the next minutes (`readBy`), whatever the read schedule says: on X too, where an account's own reads may be off. Each target is read at most once an hour; one asked for sooner, not published, on a network or format that gives no numbers, or whose account cannot be read now is not queued, and its `reason` says why. The read is not made in this request: `Get a post` and `Get a post on the networks` show the numbers once read. On X a read is billed to the team's balance as the scheduled ones are, $0.006 a post read (each published part of a thread one too), once a UTC day: a post already read that day costs nothing more. A target whose balance does not cover X's reads is not queued, nor an X target asked for by a caller who cannot change accounts, the right turning an account's reads on takes.
 </dd>
 </dl>
 </dd>
@@ -4250,7 +4250,7 @@ client.links.update(
 <dl>
 <dd>
 
-One thread per first comment, with the replies under it, and one per person for messages. Those with the newest messages first, 200 at a time unless `limit` says fewer: pass `nextCursor` as `cursor` for the next page, with the same filters.
+One thread per first comment, with the replies under it, one per person for messages, and one per mention (a caption or comment on another account's post that @mentions the account, with the account's replies). Those with the newest messages first, 200 at a time unless `limit` says fewer: pass `nextCursor` as `cursor` for the next page, with the same filters.
 </dd>
 </dl>
 </dd>
@@ -4297,7 +4297,7 @@ client.inbox.list()
 <dl>
 <dd>
 
-**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: not collected yet.
+**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook read them today.
     
 </dd>
 </dl>
@@ -4645,7 +4645,7 @@ client.inbox.update(
 <dl>
 <dd>
 
-Answers as the account: publicly under the comment, or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
+Answers as the account: publicly under the comment or the mention (a comment on the other account's post), or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
 </dd>
 </dl>
 </dd>
@@ -4723,7 +4723,89 @@ client.inbox.reply(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L307-L355">mark_post_done</a>(...) -> MarkPostDoneInboxResponse</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L307-L351">private_reply</a>(...) -> Message</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Sends the person who wrote the comment thread's first comment one message from the account, tied to that comment (Meta's private reply), instead of a public reply. Instagram and Facebook only. One per comment, shared with every app that manages the account, comment automations included: a comment that already got one is refused. Within 7 days of the comment. Someone who does not follow the account may find it in their message requests. Refused when the account cannot send messages: without the messages permission, or with Instagram's "Allow access to messages" turned off (`messagesOff`). The answer is the message, in the `dm` thread with the person (its `threadId`), made when there is none; the comment thread's `privateReply` then says when it went.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.inbox.private_reply(
+    id="thr_01m4bvs7w0fmf9g0mrdy7j6bc5",
+    text="Hi Marta! Here is the full winter menu, oat milk options included: https://cafelumen.pt/menu",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The thread's id (`thr_`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**text:** `str` — The message, as the account sends it: up to 1,000 bytes, where accents and emoji take 2 to 4 each.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L353-L401">mark_post_done</a>(...) -> MarkPostDoneInboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -4806,7 +4888,7 @@ client.inbox.mark_post_done(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L357-L392">delete_comment</a>(...) -> DeleteCommentInboxResponse</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L403-L438">delete_comment</a>(...) -> DeleteCommentInboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -4818,7 +4900,7 @@ client.inbox.mark_post_done(
 <dl>
 <dd>
 
-Deletes the comment from its network, as the account, with the replies under it, and from the thread: it no longer shows in `Get a thread`. When it is the thread's first comment (`first`), the thread goes too, and leaves every list and count. One already gone from the network counts as deleted, so a delete that failed can be asked again. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach. On Threads, 422 too for the profile's own reply until Meta approves Rizamo's access to deletes.
+Deletes the comment from its network, as the account, with the replies under it, and from the thread: it no longer shows in `Get a thread`. When it is the thread's first comment (`first`), the thread goes too, and leaves every list and count. One already gone from the network counts as deleted, so a delete that failed can be asked again. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach. On Threads, 422 too for the profile's own reply until Meta approves Rizamo's access to deletes.
 </dd>
 </dl>
 </dd>
@@ -4888,7 +4970,7 @@ client.inbox.delete_comment(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L394-L433">hide_comment</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L440-L479">hide_comment</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -4900,7 +4982,7 @@ client.inbox.delete_comment(
 <dl>
 <dd>
 
-Hides the comment on its network, as the account, or shows it again (`hidden: false`), then records it on the message. The account's own comments are never hidden, and on Threads only first-level replies (`first`), which hide the replies under them too. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+Hides the comment on its network, as the account, or shows it again (`hidden: false`), then records it on the message. The account's own comments are never hidden, and on Threads only first-level replies (`first`), which hide the replies under them too. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 </dd>
 </dl>
 </dd>
@@ -4979,7 +5061,7 @@ client.inbox.hide_comment(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L435-L484">like_comment</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L481-L530">like_comment</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -4991,7 +5073,7 @@ client.inbox.hide_comment(
 <dl>
 <dd>
 
-Likes the comment as the Facebook or LinkedIn Page, or takes the like back (`liked: false`), then records it on the message. Comments on Facebook or LinkedIn Pages only, by others than the Page. On Telegram, the like is Rizamo's bot's 👍 reaction on others' comments. Errors: 400, before any call, when it is not a comment (a message) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+Likes the comment as the Facebook or LinkedIn Page, or takes the like back (`liked: false`), then records it on the message. Comments on Facebook or LinkedIn Pages only, by others than the Page. On Telegram, the like is Rizamo's bot's 👍 reaction on others' comments. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 </dd>
 </dl>
 </dd>
@@ -6494,7 +6576,7 @@ client.analytics.keywords(
 <dl>
 <dd>
 
-Billed per connected account, the first 2 free. Only keys and people that reach every profile see it, since the plan counts every profile's accounts. `balance` is the prepaid balance X's calls are paid from, at X's own price, where X is offered.
+Billed per connected account, the first 2 free. Only keys and people that reach every profile see it, since the plan counts every profile's accounts. `balance` is the prepaid balance X's calls are paid from, where X is offered.
 </dd>
 </dl>
 </dd>
@@ -6630,7 +6712,7 @@ client.billing.top_up(
 <dl>
 <dd>
 
-Every change to the team's balance, newest first: top-ups, X's calls at X's price and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+Every change to the team's balance, newest first: top-ups, X's calls and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 </dd>
 </dl>
 </dd>
@@ -6840,7 +6922,7 @@ client.billing.usage(
 <dl>
 <dd>
 
-The balance's lines added up by day, newest first, as the web app shows them: a UTC day's X charges of one kind of call and one account in one row, with how many and what they came to, and every other line (a top-up, a charge given back, a refund, a dispute) in a row of its own. A row is whole on whichever page it comes, and never moves to another. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+The balance's lines added up by day, newest first, as the web app shows them: a UTC day's X charges of one kind of call and one account in one row, with how many and what they came to net of those X refused and Rizamo gave back that day (`givenBack`), and every other line (a top-up, a refund or a dispute with the top-up it belongs to, a charge given back on a later day) in a row of its own. A row is whole on whichever page it comes, and never moves to another. A page at a time: pass `nextCursor` as `cursor` for the next one. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 </dd>
 </dl>
 </dd>

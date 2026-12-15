@@ -10,7 +10,7 @@ from .balance_usage_by_kind_item_kind import BalanceUsageByKindItemKind
 class BalanceUsageByKindItem(UniversalBaseModel):
     kind: BalanceUsageByKindItemKind = pydantic.Field()
     """
-    top_up: a payment in Checkout added it. charge: one X call, at X's price. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
+    top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
     """
 
     count: int = pydantic.Field()
@@ -20,7 +20,7 @@ class BalanceUsageByKindItem(UniversalBaseModel):
 
     amount: float = pydantic.Field()
     """
-    What they added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's prices are below a cent.
+    What they added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     if IS_PYDANTIC_V2:

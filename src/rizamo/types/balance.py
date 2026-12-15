@@ -15,7 +15,7 @@ from .balance_top_up import BalanceTopUp
 class Balance(UniversalBaseModel):
     amount: float = pydantic.Field()
     """
-    What is left. Never paid back, a closed team's included (the Terms, section 14). Below zero only after a refund or a dispute of a top-up: no X call is made until a top-up brings it back above. In US dollars, to the micro-dollar: X's prices are below a cent.
+    What is left. Never paid back, a closed team's included (the Terms, section 14). Below zero only after a refund or a dispute of a top-up: no X call is made until a top-up brings it back above. In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     currency: BalanceCurrency
@@ -24,11 +24,11 @@ class Balance(UniversalBaseModel):
         FieldMetadata(alias="spentThisMonth"),
         pydantic.Field(
             alias="spentThisMonth",
-            description="What the team's calls cost this calendar month (UTC). In US dollars, to the micro-dollar: X's prices are below a cent.",
+            description="What the team's calls cost this calendar month (UTC). In US dollars, to the micro-dollar: X's calls cost less than a cent.",
         ),
     ]
     """
-    What the team's calls cost this calendar month (UTC). In US dollars, to the micro-dollar: X's prices are below a cent.
+    What the team's calls cost this calendar month (UTC). In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     monthly_cap: typing_extensions.Annotated[
@@ -36,16 +36,16 @@ class Balance(UniversalBaseModel):
         FieldMetadata(alias="monthlyCap"),
         pydantic.Field(
             alias="monthlyCap",
-            description="The most the team spends in a calendar month (UTC). Raised on request: write to Rizamo. In US dollars, to the micro-dollar: X's prices are below a cent.",
+            description="The most the team spends in a calendar month (UTC). Raised on request: write to Rizamo. In US dollars, to the micro-dollar: X's calls cost less than a cent.",
         ),
     ]
     """
-    The most the team spends in a calendar month (UTC). Raised on request: write to Rizamo. In US dollars, to the micro-dollar: X's prices are below a cent.
+    The most the team spends in a calendar month (UTC). Raised on request: write to Rizamo. In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     low: float = pydantic.Field()
     """
-    Below this, the team's owners get an email and its webhooks `balance.low`. In US dollars, to the micro-dollar: X's prices are below a cent.
+    Below this, the team's owners get an email and its webhooks `balance.low`. In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     state: BalanceState = pydantic.Field()

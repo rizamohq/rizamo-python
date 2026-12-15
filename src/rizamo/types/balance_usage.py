@@ -29,12 +29,12 @@ class BalanceUsage(UniversalBaseModel):
     currency: BalanceUsageCurrency
     spent: float = pydantic.Field()
     """
-    What X's calls cost in the period, less what was given back: what the balance paid. In US dollars, to the micro-dollar: X's prices are below a cent.
+    What X's calls cost in the period, less what was given back: what the balance paid. In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     change: float = pydantic.Field()
     """
-    How much the balance moved in the period: every line added up, top-ups, refunds and disputes too. In US dollars, to the micro-dollar: X's prices are below a cent.
+    How much the balance moved in the period: every line added up, top-ups, refunds and disputes too. In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     by_kind: typing_extensions.Annotated[

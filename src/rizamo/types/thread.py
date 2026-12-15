@@ -11,6 +11,8 @@ from .actor import Actor
 from .contact import Contact
 from .network import Network
 from .thread_kind import ThreadKind
+from .thread_mention import ThreadMention
+from .thread_private_reply import ThreadPrivateReply
 from .thread_review import ThreadReview
 from .thread_sentiment import ThreadSentiment
 from .thread_status import ThreadStatus
@@ -23,7 +25,7 @@ class Thread(UniversalBaseModel):
     network: Network
     kind: ThreadKind = pydantic.Field()
     """
-    comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: not collected yet.
+    comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook read them today.
     """
 
     review: typing.Optional[ThreadReview] = pydantic.Field(default=None)
@@ -33,7 +35,7 @@ class Thread(UniversalBaseModel):
 
     contact: typing.Optional[Contact] = pydantic.Field(default=None)
     """
-    The person on the other side. Null on a comment the account wrote itself ("Your comment"), which arrives done since there is nothing to answer, until someone replies to it: then it opens again with that person.
+    The person on the other side. Null on a comment the account wrote itself ("Your comment"), which arrives done since there is nothing to answer, until someone replies to it: then it opens again with that person. On a mention, who wrote it: Instagram names who wrote a caption but not who wrote a comment, shown as "Instagram user".
     """
 
     post_id: typing_extensions.Annotated[
@@ -53,11 +55,11 @@ class Thread(UniversalBaseModel):
         FieldMetadata(alias="networkPostId"),
         pydantic.Field(
             alias="networkPostId",
-            description="Comments: the post they are on (`npost_`), as `Get a post on a network` returns it, once Rizamo has listed it.",
+            description="Comments: the post they are on (`npost_`), as `Get a post on a network` returns it, once Rizamo has listed it. Null for mentions, which are on another account's post.",
         ),
     ] = None
     """
-    Comments: the post they are on (`npost_`), as `Get a post on a network` returns it, once Rizamo has listed it.
+    Comments: the post they are on (`npost_`), as `Get a post on a network` returns it, once Rizamo has listed it. Null for mentions, which are on another account's post.
     """
 
     preview: str = pydantic.Field()
@@ -86,6 +88,23 @@ class Thread(UniversalBaseModel):
     ] = None
     """
     Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null where the network sets no limit, as for comments.
+    """
+
+    mention: typing.Optional[ThreadMention] = pydantic.Field(default=None)
+    """
+    Mentions: whether the caption or a comment mentions the account. Null for every other kind.
+    """
+
+    private_reply: typing_extensions.Annotated[
+        typing.Optional[ThreadPrivateReply],
+        FieldMetadata(alias="privateReply"),
+        pydantic.Field(
+            alias="privateReply",
+            description="Comments on Instagram and Facebook: the one private message the person got about their first comment, sent with `Reply privately to a comment` or by a comment automation. Meta takes one per comment, within 7 days of it. Null until then, and for every other kind.",
+        ),
+    ] = None
+    """
+    Comments on Instagram and Facebook: the one private message the person got about their first comment, sent with `Reply privately to a comment` or by a comment automation. Meta takes one per comment, within 7 days of it. Null until then, and for every other kind.
     """
 
     if IS_PYDANTIC_V2:

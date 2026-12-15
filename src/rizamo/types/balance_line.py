@@ -9,6 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .balance_line_kind import BalanceLineKind
 from .balance_line_network import BalanceLineNetwork
+from .balance_line_top_up import BalanceLineTopUp
 
 
 class BalanceLine(UniversalBaseModel):
@@ -16,12 +17,12 @@ class BalanceLine(UniversalBaseModel):
     at: dt.datetime
     kind: BalanceLineKind = pydantic.Field()
     """
-    top_up: a payment in Checkout added it. charge: one X call, at X's price. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
+    top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
     """
 
     amount: float = pydantic.Field()
     """
-    What it added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's prices are below a cent.
+    What it added (above zero) or took (below zero). In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     network: typing.Optional[BalanceLineNetwork] = pydantic.Field(default=None)
@@ -73,6 +74,18 @@ class BalanceLine(UniversalBaseModel):
     ] = None
     """
     The X post a charge paid for, on X, where its line says so for certain: a post read's post, a reply received, the reply an answer from the inbox went to, or a reply hidden or shown again. Null for publishing (`postId` is the post in Rizamo), a delete (the post is gone), a user read and every other kind of line.
+    """
+
+    top_up: typing_extensions.Annotated[
+        typing.Optional[BalanceLineTopUp],
+        FieldMetadata(alias="topUp"),
+        pydantic.Field(
+            alias="topUp",
+            description="The top-up a `refund`, `refund_reversed`, `dispute` or `dispute_won` belongs to: its line's `id` and when it was paid. Null for every other kind.",
+        ),
+    ] = None
+    """
+    The top-up a `refund`, `refund_reversed`, `dispute` or `dispute_won` belongs to: its line's `id` and when it was paid. Null for every other kind.
     """
 
     if IS_PYDANTIC_V2:
