@@ -34,7 +34,7 @@ class BalanceUsage(UniversalBaseModel):
 
     change: float = pydantic.Field()
     """
-    How much the balance moved in the period: every line added up, top-ups, refunds and disputes too. In US dollars, to the micro-dollar: X's calls cost less than a cent.
+    How much the balance moved in the period: every line added up, top-ups, credits, refunds and disputes too. In US dollars, to the micro-dollar: X's calls cost less than a cent.
     """
 
     by_kind: typing_extensions.Annotated[
@@ -42,11 +42,11 @@ class BalanceUsage(UniversalBaseModel):
         FieldMetadata(alias="byKind"),
         pydantic.Field(
             alias="byKind",
-            description="The period's lines by kind: its top-ups, charges, charges given back (`release`), refunds and disputes. A kind with no line is left out.",
+            description="The period's lines by kind: its top-ups, credits from Rizamo, charges, charges given back (`release`), refunds and disputes. A kind with no line is left out.",
         ),
     ]
     """
-    The period's lines by kind: its top-ups, charges, charges given back (`release`), refunds and disputes. A kind with no line is left out.
+    The period's lines by kind: its top-ups, credits from Rizamo, charges, charges given back (`release`), refunds and disputes. A kind with no line is left out.
     """
 
     by_action: typing_extensions.Annotated[

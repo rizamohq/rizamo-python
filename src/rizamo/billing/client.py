@@ -116,7 +116,7 @@ class BillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> SyncPager[BalanceLine, LinesBillingResponse]:
         """
-        Every change to the team's balance, newest first: top-ups, X's calls and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+        Every change to the team's balance, newest first: top-ups, credits from Rizamo (with why, in `note`), X's calls and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 
         Parameters
         ----------
@@ -185,7 +185,7 @@ class BillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BalanceUsage:
         """
-        Where the team's balance went in a period, from its lines added up: what X's calls cost (charges less those given back), by kind of call and by account with how many calls, and the period's lines by kind (top-ups, charges, releases, refunds, disputes). A calendar `month` (UTC), or `from` and `to`, up to 366 days; this month (UTC) when left out. Only keys and people that reach every profile see it. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+        Where the team's balance went in a period, from its lines added up: what X's calls cost (charges less those given back), by kind of call and by account with how many calls, and the period's lines by kind (top-ups, credits, charges, releases, refunds, disputes). A calendar `month` (UTC), or `from` and `to`, up to 366 days; this month (UTC) when left out. Only keys and people that reach every profile see it. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 
         Parameters
         ----------
@@ -374,7 +374,7 @@ class AsyncBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncPager[BalanceLine, LinesBillingResponse]:
         """
-        Every change to the team's balance, newest first: top-ups, X's calls and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+        Every change to the team's balance, newest first: top-ups, credits from Rizamo (with why, in `note`), X's calls and charges given back, and refunds and disputes of top-ups with what came back of them, narrowed by account, kind of call, kind of line and time when asked. A page at a time: pass `nextCursor` as `cursor` for the next one, with the same filters. Only keys and people that reach every profile see them. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 
         Parameters
         ----------
@@ -452,7 +452,7 @@ class AsyncBillingClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> BalanceUsage:
         """
-        Where the team's balance went in a period, from its lines added up: what X's calls cost (charges less those given back), by kind of call and by account with how many calls, and the period's lines by kind (top-ups, charges, releases, refunds, disputes). A calendar `month` (UTC), or `from` and `to`, up to 366 days; this month (UTC) when left out. Only keys and people that reach every profile see it. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
+        Where the team's balance went in a period, from its lines added up: what X's calls cost (charges less those given back), by kind of call and by account with how many calls, and the period's lines by kind (top-ups, credits, charges, releases, refunds, disputes). A calendar `month` (UTC), or `from` and `to`, up to 366 days; this month (UTC) when left out. Only keys and people that reach every profile see it. The balance pays for X's calls, so it is offered only where X is: elsewhere this answers 409.
 
         Parameters
         ----------

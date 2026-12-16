@@ -20,7 +20,7 @@ class BalanceDay(UniversalBaseModel):
 
     kind: BalanceDayKind = pydantic.Field()
     """
-    top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
+    top_up: a payment in Checkout added it. credit: Rizamo added it without a payment, such as a refund for a problem on Rizamo's side; `note` says why. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
     """
 
     network: typing.Optional[BalanceDayNetwork] = pydantic.Field(default=None)
@@ -49,7 +49,7 @@ class BalanceDay(UniversalBaseModel):
 
     count: int = pydantic.Field()
     """
-    How many lines it adds up: for X's charges, the calls less those given back (`givenBack`); one for a top-up, a refund or a dispute, and for a charge given back on a later UTC day than it was made.
+    How many lines it adds up: for X's charges, the calls less those given back (`givenBack`); one for a top-up, a credit, a refund or a dispute, and for a charge given back on a later UTC day than it was made.
     """
 
     given_back: typing_extensions.Annotated[
@@ -102,6 +102,11 @@ class BalanceDay(UniversalBaseModel):
     ] = None
     """
     Its line, when it has one. The lines of a row of several (its charges and those given back) are listed by `List balance lines` with its `action` and `accountId`, `from` the start of `day` (UTC) `to` the next day's.
+    """
+
+    note: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why Rizamo added a `credit`, as `BalanceLine.note` says it. Null or left out for every other row.
     """
 
     top_up: typing_extensions.Annotated[

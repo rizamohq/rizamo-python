@@ -35,7 +35,7 @@ class Thread(UniversalBaseModel):
 
     contact: typing.Optional[Contact] = pydantic.Field(default=None)
     """
-    The person on the other side. Null on a comment the account wrote itself ("Your comment"), which arrives done since there is nothing to answer, until someone replies to it: then it opens again with that person. On a mention, who wrote it: Instagram names who wrote a caption but not who wrote a comment, shown as "Instagram user".
+    The person on the other side. Null on a comment the account wrote itself ("Your comment"), which arrives done since there is nothing to answer, until someone replies to it: then it opens again with that person. On a mention, who wrote it: Instagram names who wrote a caption, and may not name who wrote a comment, shown then as "Instagram user".
     """
 
     post_id: typing_extensions.Annotated[

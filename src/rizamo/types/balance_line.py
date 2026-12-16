@@ -17,7 +17,7 @@ class BalanceLine(UniversalBaseModel):
     at: dt.datetime
     kind: BalanceLineKind = pydantic.Field()
     """
-    top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
+    top_up: a payment in Checkout added it. credit: Rizamo added it without a payment, such as a refund for a problem on Rizamo's side; `note` says why. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
     """
 
     amount: float = pydantic.Field()
@@ -62,6 +62,11 @@ class BalanceLine(UniversalBaseModel):
     reference: typing.Optional[str] = pydantic.Field(default=None)
     """
     What else names a charge: the post's target for publishing, X's post id for a delete, a post's read, a reply received, a reply answered or a reply hidden, X's user id for an account's read, or the connect attempt for connecting. Null or left out when there is none.
+    """
+
+    note: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Why Rizamo added a `credit`, in Rizamo's words. Null or left out for every other kind.
     """
 
     network_url: typing_extensions.Annotated[

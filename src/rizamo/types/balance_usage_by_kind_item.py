@@ -10,7 +10,7 @@ from .balance_usage_by_kind_item_kind import BalanceUsageByKindItemKind
 class BalanceUsageByKindItem(UniversalBaseModel):
     kind: BalanceUsageByKindItemKind = pydantic.Field()
     """
-    top_up: a payment in Checkout added it. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
+    top_up: a payment in Checkout added it. credit: Rizamo added it without a payment, such as a refund for a problem on Rizamo's side; `note` says why. charge: one X call. release: a charge given back, as X refused the call and charged nothing. refund and dispute: a top-up paid back or disputed, taken off again. refund_reversed: a refund that failed or was cancelled, added back. dispute_won: a dispute's funds given back, added back.
     """
 
     count: int = pydantic.Field()

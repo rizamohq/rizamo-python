@@ -22,6 +22,11 @@ class ThreadMention(UniversalBaseModel):
     caption: the post's caption mentions the account. comment: a comment on the post does. Replying posts a comment under the caption or that comment.
     """
 
+    url: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    The post on the network, as Instagram's link. Null when Instagram does not give it.
+    """
+
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2
     else:

@@ -3,5 +3,6 @@
 import typing
 
 BalanceUsageByKindItemKind = typing.Union[
-    typing.Literal["top_up", "charge", "release", "refund", "refund_reversed", "dispute", "dispute_won"], typing.Any
+    typing.Literal["top_up", "credit", "charge", "release", "refund", "refund_reversed", "dispute", "dispute_won"],
+    typing.Any,
 ]
