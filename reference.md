@@ -4297,7 +4297,7 @@ client.inbox.list()
 <dl>
 <dd>
 
-**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook and TikTok accounts read them today.
+**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts and Facebook Pages read them today.
     
 </dd>
 </dl>

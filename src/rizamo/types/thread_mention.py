@@ -15,11 +15,11 @@ class ThreadMention(UniversalBaseModel):
         FieldMetadata(alias="in"),
         pydantic.Field(
             alias="in",
-            description="caption: the post's caption mentions the account. comment: a comment on the post does. Replying posts a comment under the caption or that comment; TikTok takes replies under comments only, so a TikTok caption mention is answered on TikTok.",
+            description="caption: the post's caption (on Facebook, its text) mentions the account. comment: a comment on the post does. Replying posts a comment under the caption or that comment; TikTok takes replies under comments only, so a TikTok caption mention is answered on TikTok.",
         ),
     ]
     """
-    caption: the post's caption mentions the account. comment: a comment on the post does. Replying posts a comment under the caption or that comment; TikTok takes replies under comments only, so a TikTok caption mention is answered on TikTok.
+    caption: the post's caption (on Facebook, its text) mentions the account. comment: a comment on the post does. Replying posts a comment under the caption or that comment; TikTok takes replies under comments only, so a TikTok caption mention is answered on TikTok.
     """
 
     url: typing.Optional[str] = pydantic.Field(default=None)
