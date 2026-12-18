@@ -44,6 +44,11 @@ class DiscordChannel(UniversalBaseModel):
     Why Rizamo cannot post there, and what the server's admin changes in Discord; null when it can.
     """
 
+    note: typing.Optional[str] = pydantic.Field(default=None)
+    """
+    Where Rizamo can post: what its posts there will not do, and what the server's admin changes in Discord, such as an announcement channel whose messages the bot cannot send on to following servers. Null when nothing.
+    """
+
     tags: typing.List[DiscordChannelTagsItem] = pydantic.Field()
     """
     A forum or media channel's tags, which a post can carry (up to 5). Empty for other channels.

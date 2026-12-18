@@ -21,12 +21,12 @@ class TargetOptionsDiscordPoll(UniversalBaseModel):
     2 to 10 answers, each up to 55 characters.
     """
 
-    hours: int = pydantic.Field()
+    hours: typing.Optional[int] = pydantic.Field(default=None)
     """
     How long it stays open, in hours: 1 to 768 (32 days). Left out: 24.
     """
 
-    multiple: bool = pydantic.Field()
+    multiple: typing.Optional[bool] = pydantic.Field(default=None)
     """
     People may pick more than one answer. Left out: one.
     """
