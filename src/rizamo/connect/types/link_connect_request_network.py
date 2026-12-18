@@ -15,6 +15,7 @@ LinkConnectRequestNetwork = typing.Union[
         "pinterest",
         "telegram",
         "x",
+        "discord",
     ],
     typing.Any,
 ]

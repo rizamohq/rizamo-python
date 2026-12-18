@@ -501,7 +501,7 @@ client.profiles.set_queue(
 </details>
 
 ## Accounts
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L43-L95">list</a>(...) -> ListAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L44-L96">list</a>(...) -> ListAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -598,7 +598,7 @@ client.accounts.list(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L97-L126">get</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L98-L127">get</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -671,7 +671,7 @@ client.accounts.get(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L128-L157">remove</a>(...) -> AccountRemoved</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L129-L158">remove</a>(...) -> AccountRemoved</code></summary>
 <dl>
 <dd>
 
@@ -744,7 +744,7 @@ client.accounts.remove(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L159-L192">update</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L160-L193">update</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -826,7 +826,7 @@ client.accounts.update(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L194-L225">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L195-L226">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
 <dl>
 <dd>
 
@@ -899,7 +899,7 @@ client.accounts.tiktok_creator_info(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L227-L256">pinterest_boards</a>(...) -> PinterestBoards</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L228-L257">pinterest_boards</a>(...) -> PinterestBoards</code></summary>
 <dl>
 <dd>
 
@@ -972,7 +972,7 @@ client.accounts.pinterest_boards(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L258-L317">create_pinterest_board</a>(...) -> PinterestBoard</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L259-L318">create_pinterest_board</a>(...) -> PinterestBoard</code></summary>
 <dl>
 <dd>
 
@@ -1072,7 +1072,7 @@ client.accounts.create_pinterest_board(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L319-L354">pinterest_board_sections</a>(...) -> PinterestBoardSections</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L320-L355">pinterest_board_sections</a>(...) -> PinterestBoardSections</code></summary>
 <dl>
 <dd>
 
@@ -1154,7 +1154,80 @@ client.accounts.pinterest_board_sections(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L356-L413">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L357-L386">discord_channels</a>(...) -> DiscordChannels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The text, announcement, forum and media channels of a Discord account's server, read from Discord now and never kept, each with whether Rizamo's bot can post there and, if not, why. Every message goes to one channel, named by `options.discord.channelId`; a forum or media channel's post takes a title and the channel's tags.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.discord_channels(
+    id="acc_01m9d4q7x2c8rbn3w5t6kpz1vh",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The Discord account's id (`acc_`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L388-L445">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1268,7 +1341,7 @@ client.accounts.search_music(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L415-L458">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L447-L490">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1358,7 +1431,7 @@ client.accounts.search_places(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L460-L503">update_x</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L492-L535">update_x</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -1448,7 +1521,7 @@ client.accounts.update_x(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L505-L534">removal</a>(...) -> AccountRemoval</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L537-L566">removal</a>(...) -> AccountRemoval</code></summary>
 <dl>
 <dd>
 
@@ -1585,7 +1658,7 @@ client.connect.link(
 <dl>
 <dd>
 
-**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
     
 </dd>
 </dl>
@@ -4297,7 +4370,7 @@ client.inbox.list()
 <dl>
 <dd>
 
-**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts and Facebook Pages read them today.
+**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages and LinkedIn Pages (as their administrator) read them today.
     
 </dd>
 </dl>

@@ -66,7 +66,7 @@ class RawInboxClient:
             open: still needs an answer. done: answered or closed; a new message opens it again.
 
         kind : typing.Optional[ListInboxRequestKind]
-            comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts and Facebook Pages read them today.
+            comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages and LinkedIn Pages (as their administrator) read them today.
 
         profile_id : typing.Optional[str]
             Only this profile's (`prof_`): one brand or client, from List profiles. A profile you do not reach is refused as not found.
@@ -1790,7 +1790,7 @@ class AsyncRawInboxClient:
             open: still needs an answer. done: answered or closed; a new message opens it again.
 
         kind : typing.Optional[ListInboxRequestKind]
-            comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts and Facebook Pages read them today.
+            comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages and LinkedIn Pages (as their administrator) read them today.
 
         profile_id : typing.Optional[str]
             Only this profile's (`prof_`): one brand or client, from List profiles. A profile you do not reach is refused as not found.

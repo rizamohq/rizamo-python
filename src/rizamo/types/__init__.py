@@ -125,6 +125,10 @@ if typing.TYPE_CHECKING:
     from .connect_link_profile import ConnectLinkProfile
     from .contact import Contact
     from .details_at import DetailsAt
+    from .discord_channel import DiscordChannel
+    from .discord_channel_kind import DiscordChannelKind
+    from .discord_channel_tags_item import DiscordChannelTagsItem
+    from .discord_channels import DiscordChannels
     from .error import Error
     from .error_error import ErrorError
     from .error_error_code import ErrorErrorCode
@@ -201,6 +205,8 @@ if typing.TYPE_CHECKING:
     from .target_edit_result import TargetEditResult
     from .target_options import TargetOptions
     from .target_options_bluesky import TargetOptionsBluesky
+    from .target_options_discord import TargetOptionsDiscord
+    from .target_options_discord_poll import TargetOptionsDiscordPoll
     from .target_options_facebook import TargetOptionsFacebook
     from .target_options_facebook_call_to_action import TargetOptionsFacebookCallToAction
     from .target_options_facebook_call_to_action_type import TargetOptionsFacebookCallToActionType
@@ -386,6 +392,10 @@ _dynamic_imports: typing.Dict[str, str] = {
     "ConnectLinkProfile": ".connect_link_profile",
     "Contact": ".contact",
     "DetailsAt": ".details_at",
+    "DiscordChannel": ".discord_channel",
+    "DiscordChannelKind": ".discord_channel_kind",
+    "DiscordChannelTagsItem": ".discord_channel_tags_item",
+    "DiscordChannels": ".discord_channels",
     "Error": ".error",
     "ErrorError": ".error_error",
     "ErrorErrorCode": ".error_error_code",
@@ -462,6 +472,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetEditResult": ".target_edit_result",
     "TargetOptions": ".target_options",
     "TargetOptionsBluesky": ".target_options_bluesky",
+    "TargetOptionsDiscord": ".target_options_discord",
+    "TargetOptionsDiscordPoll": ".target_options_discord_poll",
     "TargetOptionsFacebook": ".target_options_facebook",
     "TargetOptionsFacebookCallToAction": ".target_options_facebook_call_to_action",
     "TargetOptionsFacebookCallToActionType": ".target_options_facebook_call_to_action_type",
@@ -671,6 +683,10 @@ __all__ = [
     "ConnectLinkProfile",
     "Contact",
     "DetailsAt",
+    "DiscordChannel",
+    "DiscordChannelKind",
+    "DiscordChannelTagsItem",
+    "DiscordChannels",
     "Error",
     "ErrorError",
     "ErrorErrorCode",
@@ -747,6 +763,8 @@ __all__ = [
     "TargetEditResult",
     "TargetOptions",
     "TargetOptionsBluesky",
+    "TargetOptionsDiscord",
+    "TargetOptionsDiscordPoll",
     "TargetOptionsFacebook",
     "TargetOptionsFacebookCallToAction",
     "TargetOptionsFacebookCallToActionType",

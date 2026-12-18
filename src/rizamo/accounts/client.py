@@ -8,6 +8,7 @@ from ..core.request_options import RequestOptions
 from ..types.account import Account
 from ..types.account_removal import AccountRemoval
 from ..types.account_removed import AccountRemoved
+from ..types.discord_channels import DiscordChannels
 from ..types.pinterest_board import PinterestBoard
 from ..types.pinterest_board_sections import PinterestBoardSections
 from ..types.pinterest_boards import PinterestBoards
@@ -351,6 +352,37 @@ class AccountsClient:
         )
         """
         _response = self._raw_client.pinterest_board_sections(id, board_id, request_options=request_options)
+        return _response.data
+
+    def discord_channels(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> DiscordChannels:
+        """
+        The text, announcement, forum and media channels of a Discord account's server, read from Discord now and never kept, each with whether Rizamo's bot can post there and, if not, why. Every message goes to one channel, named by `options.discord.channelId`; a forum or media channel's post takes a title and the channel's tags.
+
+        Parameters
+        ----------
+        id : str
+            The Discord account's id (`acc_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DiscordChannels
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.accounts.discord_channels(
+            id="acc_01m9d4q7x2c8rbn3w5t6kpz1vh",
+        )
+        """
+        _response = self._raw_client.discord_channels(id, request_options=request_options)
         return _response.data
 
     def search_music(
@@ -929,6 +961,47 @@ class AsyncAccountsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.pinterest_board_sections(id, board_id, request_options=request_options)
+        return _response.data
+
+    async def discord_channels(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> DiscordChannels:
+        """
+        The text, announcement, forum and media channels of a Discord account's server, read from Discord now and never kept, each with whether Rizamo's bot can post there and, if not, why. Every message goes to one channel, named by `options.discord.channelId`; a forum or media channel's post takes a title and the channel's tags.
+
+        Parameters
+        ----------
+        id : str
+            The Discord account's id (`acc_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        DiscordChannels
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.accounts.discord_channels(
+                id="acc_01m9d4q7x2c8rbn3w5t6kpz1vh",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.discord_channels(id, request_options=request_options)
         return _response.data
 
     async def search_music(
