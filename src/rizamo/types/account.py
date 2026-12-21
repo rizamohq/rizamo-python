@@ -72,7 +72,7 @@ class Account(UniversalBaseModel):
 
     capabilities: typing.List[Capability] = pydantic.Field()
     """
-    What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login, and TikTok, for now).
+    What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login, Facebook Pages, TikTok and LinkedIn Pages).
     """
 
     formats: typing.List[PostFormat] = pydantic.Field()
@@ -90,6 +90,18 @@ class Account(UniversalBaseModel):
     ]
     """
     True when the account's owner turned off Instagram's "Allow access to messages": Instagram then gives Rizamo none of its messages. They turn it on in the Instagram app (Settings and activity, Messages and story replies, Message controls, Connected tools, Allow access to messages), and Rizamo reads them again within the hour. False on every other network.
+    """
+
+    mentions_need_login: typing_extensions.Annotated[
+        bool,
+        FieldMetadata(alias="mentionsNeedLogin"),
+        pydantic.Field(
+            alias="mentionsNeedLogin",
+            description="True when the account gets no mentions only because of its login: it was connected before Rizamo asked its network for them (16 December 2026), or the person did not allow them. Logging in again brings them. Facebook Pages and TikTok accounts only, never a TikTok account without TikTok's Advanced Access, which gets none either way. False on every other account.",
+        ),
+    ]
+    """
+    True when the account gets no mentions only because of its login: it was connected before Rizamo asked its network for them (16 December 2026), or the person did not allow them. Logging in again brings them. Facebook Pages and TikTok accounts only, never a TikTok account without TikTok's Advanced Access, which gets none either way. False on every other account.
     """
 
     x: typing.Optional[AccountX] = pydantic.Field(default=None)

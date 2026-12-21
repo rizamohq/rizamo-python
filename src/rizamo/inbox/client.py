@@ -260,11 +260,12 @@ class InboxClient:
         *,
         text: str,
         retry_of: typing.Optional[str] = OMIT,
+        human_agent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Message:
         """
-        Answers as the account: publicly under the comment or the mention (a comment on the other account's post), or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
+        Answers as the account: publicly under the comment or the mention (a comment on the other account's post), or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`), or 7 days with `humanAgent`, for a reply a person wrote. On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
 
         Parameters
         ----------
@@ -276,6 +277,9 @@ class InboxClient:
 
         retry_of : typing.Optional[str]
             A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
+
+        human_agent : typing.Optional[bool]
+            True when a person wrote this reply, never for one an automation or an AI wrote: Meta may limit an account that says so falsely. A message on a Facebook Page, or on an Instagram account connected through Facebook (the account's `login` is `facebook`), then takes it for 7 days after the person's last one instead of 24 hours (Meta's human agent tag). It changes nothing before then, nor on comments. Refused from MCP agents.
 
         idempotency_key : typing.Optional[str]
 
@@ -300,7 +304,12 @@ class InboxClient:
         )
         """
         _response = self._raw_client.reply(
-            id, text=text, retry_of=retry_of, idempotency_key=idempotency_key, request_options=request_options
+            id,
+            text=text,
+            retry_of=retry_of,
+            human_agent=human_agent,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
         )
         return _response.data
 
@@ -801,11 +810,12 @@ class AsyncInboxClient:
         *,
         text: str,
         retry_of: typing.Optional[str] = OMIT,
+        human_agent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Message:
         """
-        Answers as the account: publicly under the comment or the mention (a comment on the other account's post), or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
+        Answers as the account: publicly under the comment or the mention (a comment on the other account's post), or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`), or 7 days with `humanAgent`, for a reply a person wrote. On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
 
         Parameters
         ----------
@@ -817,6 +827,9 @@ class AsyncInboxClient:
 
         retry_of : typing.Optional[str]
             A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
+
+        human_agent : typing.Optional[bool]
+            True when a person wrote this reply, never for one an automation or an AI wrote: Meta may limit an account that says so falsely. A message on a Facebook Page, or on an Instagram account connected through Facebook (the account's `login` is `facebook`), then takes it for 7 days after the person's last one instead of 24 hours (Meta's human agent tag). It changes nothing before then, nor on comments. Refused from MCP agents.
 
         idempotency_key : typing.Optional[str]
 
@@ -849,7 +862,12 @@ class AsyncInboxClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.reply(
-            id, text=text, retry_of=retry_of, idempotency_key=idempotency_key, request_options=request_options
+            id,
+            text=text,
+            retry_of=retry_of,
+            human_agent=human_agent,
+            idempotency_key=idempotency_key,
+            request_options=request_options,
         )
         return _response.data
 

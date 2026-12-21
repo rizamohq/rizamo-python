@@ -4706,7 +4706,7 @@ client.inbox.update(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L257-L305">reply</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L257-L314">reply</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -4718,7 +4718,7 @@ client.inbox.update(
 <dl>
 <dd>
 
-Answers as the account: publicly under the comment or the mention (a comment on the other account's post), or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`). On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
+Answers as the account: publicly under the comment or the mention (a comment on the other account's post), or in a private message within 24 hours of the person's last one (`replyWindowEndsAt`), or 7 days with `humanAgent`, for a reply a person wrote. On Telegram the answer goes out as Rizamo's bot, never as the channel or the group. A Threads, LinkedIn or YouTube reply comes back `sending` and goes out within a minute: read the thread to follow it. One that failed says why in `deliveryError`; `retryOf` tries it once more, never sending it twice.
 </dd>
 </dl>
 </dd>
@@ -4784,6 +4784,14 @@ client.inbox.reply(
 <dl>
 <dd>
 
+**human_agent:** `typing.Optional[bool]` — True when a person wrote this reply, never for one an automation or an AI wrote: Meta may limit an account that says so falsely. A message on a Facebook Page, or on an Instagram account connected through Facebook (the account's `login` is `facebook`), then takes it for 7 days after the person's last one instead of 24 hours (Meta's human agent tag). It changes nothing before then, nor on comments. Refused from MCP agents.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -4796,7 +4804,7 @@ client.inbox.reply(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L307-L351">private_reply</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L316-L360">private_reply</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -4878,7 +4886,7 @@ client.inbox.private_reply(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L353-L401">mark_post_done</a>(...) -> MarkPostDoneInboxResponse</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L362-L410">mark_post_done</a>(...) -> MarkPostDoneInboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -4961,7 +4969,7 @@ client.inbox.mark_post_done(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L403-L438">delete_comment</a>(...) -> DeleteCommentInboxResponse</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L412-L447">delete_comment</a>(...) -> DeleteCommentInboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -5043,7 +5051,7 @@ client.inbox.delete_comment(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L440-L479">hide_comment</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L449-L488">hide_comment</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -5134,7 +5142,7 @@ client.inbox.hide_comment(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L481-L530">like_comment</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L490-L539">like_comment</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 

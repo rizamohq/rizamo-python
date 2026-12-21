@@ -83,11 +83,11 @@ class Thread(UniversalBaseModel):
         FieldMetadata(alias="replyWindowEndsAt"),
         pydantic.Field(
             alias="replyWindowEndsAt",
-            description="Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null where the network sets no limit, as for comments.",
+            description="Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). On an account whose `login` is `facebook`, a reply a person writes still goes out for 6 more days, sent with `humanAgent`. Null where the network sets no limit, as for comments.",
         ),
     ] = None
     """
-    Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). Null where the network sets no limit, as for comments.
+    Messages: replies are possible until then, 24 hours after the person's last message (Meta's messaging window). On an account whose `login` is `facebook`, a reply a person writes still goes out for 6 more days, sent with `humanAgent`. Null where the network sets no limit, as for comments.
     """
 
     mention: typing.Optional[ThreadMention] = pydantic.Field(default=None)
