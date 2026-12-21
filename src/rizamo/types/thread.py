@@ -25,7 +25,7 @@ class Thread(UniversalBaseModel):
     network: Network
     kind: ThreadKind = pydantic.Field()
     """
-    comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages and LinkedIn Pages (as their administrator) read them today.
+    comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages, LinkedIn Pages (as their administrator) and Bluesky accounts read them today.
     """
 
     review: typing.Optional[ThreadReview] = pydantic.Field(default=None)

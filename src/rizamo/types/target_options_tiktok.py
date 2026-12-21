@@ -101,11 +101,12 @@ class TargetOptionsTiktok(UniversalBaseModel):
         typing.Optional[bool],
         FieldMetadata(alias="autoAddMusic"),
         pydantic.Field(
-            alias="autoAddMusic", description="Photos: let TikTok pick the music. Not together with `music`."
+            alias="autoAddMusic",
+            description="Photos: true lets TikTok pick the music. TikTok is refusing photo posts without a track since 18 December 2026, so when it refuses one, Rizamo sends it with a calm lofi track from TikTok's Commercial Music Library, also when this is left out; the target's `error` names the track. false never adds one, and TikTok may refuse the post. Not together with `music`.",
         ),
     ] = None
     """
-    Photos: let TikTok pick the music. Not together with `music`.
+    Photos: true lets TikTok pick the music. TikTok is refusing photo posts without a track since 18 December 2026, so when it refuses one, Rizamo sends it with a calm lofi track from TikTok's Commercial Music Library, also when this is left out; the target's `error` names the track. false never adds one, and TikTok may refuse the post. Not together with `music`.
     """
 
     music: typing.Optional[TargetOptionsTiktokMusic] = pydantic.Field(default=None)

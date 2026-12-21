@@ -18,6 +18,7 @@ if typing.TYPE_CHECKING:
     from .comment_automations.client import AsyncCommentAutomationsClient, CommentAutomationsClient
     from .connect.client import AsyncConnectClient, ConnectClient
     from .events.client import AsyncEventsClient, EventsClient
+    from .feedback.client import AsyncFeedbackClient, FeedbackClient
     from .fields.client import AsyncFieldsClient, FieldsClient
     from .inbox.client import AsyncInboxClient, InboxClient
     from .links.client import AsyncLinksClient, LinksClient
@@ -135,6 +136,7 @@ class Rizamo:
         self._billing: typing.Optional[BillingClient] = None
         self._events: typing.Optional[EventsClient] = None
         self._webhooks: typing.Optional[WebhooksClient] = None
+        self._feedback: typing.Optional[FeedbackClient] = None
 
     @property
     def profiles(self):
@@ -264,6 +266,14 @@ class Rizamo:
             self._webhooks = WebhooksClient(client_wrapper=self._client_wrapper)
         return self._webhooks
 
+    @property
+    def feedback(self):
+        if self._feedback is None:
+            from .feedback.client import FeedbackClient  # noqa: E402
+
+            self._feedback = FeedbackClient(client_wrapper=self._client_wrapper)
+        return self._feedback
+
 
 def _make_default_async_client(
     timeout: typing.Optional[float],
@@ -391,6 +401,7 @@ class AsyncRizamo:
         self._billing: typing.Optional[AsyncBillingClient] = None
         self._events: typing.Optional[AsyncEventsClient] = None
         self._webhooks: typing.Optional[AsyncWebhooksClient] = None
+        self._feedback: typing.Optional[AsyncFeedbackClient] = None
 
     @property
     def profiles(self):
@@ -519,6 +530,14 @@ class AsyncRizamo:
 
             self._webhooks = AsyncWebhooksClient(client_wrapper=self._client_wrapper)
         return self._webhooks
+
+    @property
+    def feedback(self):
+        if self._feedback is None:
+            from .feedback.client import AsyncFeedbackClient  # noqa: E402
+
+            self._feedback = AsyncFeedbackClient(client_wrapper=self._client_wrapper)
+        return self._feedback
 
 
 def _get_base_url(*, base_url: typing.Optional[str] = None, environment: RizamoEnvironment) -> str:

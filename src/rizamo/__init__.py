@@ -296,6 +296,7 @@ if typing.TYPE_CHECKING:
         comment_automations,
         connect,
         events,
+        feedback,
         fields,
         inbox,
         links,
@@ -361,6 +362,7 @@ if typing.TYPE_CHECKING:
     from .connect import LinkConnectRequestNetwork
     from .environment import RizamoEnvironment
     from .events import ListEventsResponse
+    from .feedback import SendFeedbackRequestKind, SendFeedbackResponse
     from .fields import (
         CreateFieldsRequestEntity,
         CreateFieldsRequestType,
@@ -725,6 +727,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "SearchMusicAccountsRequestType": ".accounts",
     "SearchMusicAccountsResponse": ".accounts",
     "SearchPlacesAccountsResponse": ".accounts",
+    "SendFeedbackRequestKind": ".feedback",
+    "SendFeedbackResponse": ".feedback",
     "ServiceUnavailableError": ".errors",
     "SharePostsResponse": ".posts",
     "TargetEdit": ".types",
@@ -834,6 +838,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "comment_automations": ".comment_automations",
     "connect": ".connect",
     "events": ".events",
+    "feedback": ".feedback",
     "fields": ".fields",
     "inbox": ".inbox",
     "links": ".links",
@@ -1158,6 +1163,8 @@ __all__ = [
     "SearchMusicAccountsRequestType",
     "SearchMusicAccountsResponse",
     "SearchPlacesAccountsResponse",
+    "SendFeedbackRequestKind",
+    "SendFeedbackResponse",
     "ServiceUnavailableError",
     "SharePostsResponse",
     "TargetEdit",
@@ -1267,6 +1274,7 @@ __all__ = [
     "comment_automations",
     "connect",
     "events",
+    "feedback",
     "fields",
     "inbox",
     "links",

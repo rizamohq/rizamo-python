@@ -4370,7 +4370,7 @@ client.inbox.list()
 <dl>
 <dd>
 
-**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages and LinkedIn Pages (as their administrator) read them today.
+**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages, LinkedIn Pages (as their administrator) and Bluesky accounts read them today.
     
 </dd>
 </dl>
@@ -7941,6 +7941,107 @@ client.webhooks.replay_range(
 <dd>
 
 **cursor:** `typing.Optional[str]` — `nextCursor` from the call before, with the same range: continues after the last delivery it looked at.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Feedback
+<details><summary><code>client.feedback.<a href="src/rizamo/feedback/client.py#L30-L89">send</a>(...) -> SendFeedbackResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Reports a problem with the API or MCP server, or suggests something they lack, to the people who build Rizamo. The team and the key or agent are added to it. The same report again is counted on the first one, and a team sends up to 20 different ones in 24 hours. Any key may send it, whatever its scopes. Reports are read, not answered: for help with an account, write to hi@rizamo.com.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.feedback.send(
+    kind="problem",
+    message="validate_post passed a 95-second Instagram Story, then create_post refused it as too long. Expected both to answer the same.",
+    tool="validate_post",
+    request_id="req_4f1c2b7e9a0d4c6b8e2f1a3d5c7b9e0f",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**kind:** `SendFeedbackRequestKind` — `problem`: something of Rizamo's does not work as it says. `idea`: something it lacks.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**message:** `str` — What was tried, what was expected and what happened, or what is missing and what it is for. Without post text, messages, names, addresses, tokens or keys.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**tool:** `typing.Optional[str]` — The tool or endpoint it is about, such as `create_post` or `POST /v1/posts`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_id:** `typing.Optional[str]` — The `requestId` of the error, when there was one: it finds the call in Rizamo's logs.
     
 </dd>
 </dl>
