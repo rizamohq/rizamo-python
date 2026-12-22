@@ -54,11 +54,11 @@ class BalanceUsage(UniversalBaseModel):
         FieldMetadata(alias="byAction"),
         pydantic.Field(
             alias="byAction",
-            description="What the period's X calls paid for, by kind of call, the most spent first: posts, posts with a link, replies, deletes, alt text, post reads, user reads and replies received. A kind that came to nothing is left out.",
+            description="What the period's X calls paid for, by kind of call, the most spent first: posts, posts with a link, replies, deletes, alt text, post reads, user reads, replies received, mentions received and reposts of mentions. A kind that came to nothing is left out.",
         ),
     ]
     """
-    What the period's X calls paid for, by kind of call, the most spent first: posts, posts with a link, replies, deletes, alt text, post reads, user reads and replies received. A kind that came to nothing is left out.
+    What the period's X calls paid for, by kind of call, the most spent first: posts, posts with a link, replies, deletes, alt text, post reads, user reads, replies received, mentions received and reposts of mentions. A kind that came to nothing is left out.
     """
 
     by_account: typing_extensions.Annotated[

@@ -72,7 +72,7 @@ class Account(UniversalBaseModel):
 
     capabilities: typing.List[Capability] = pydantic.Field()
     """
-    What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login, Facebook Pages, TikTok, LinkedIn Pages and Bluesky).
+    What this account can do, from its login, your role on the network and the account's level. The API refuses the rest with `capability_missing`. `mentions`: Rizamo reads its mentions into the inbox (Instagram through Facebook login, Facebook Pages, TikTok, LinkedIn Pages, Bluesky, and X while its mentions are on).
     """
 
     formats: typing.List[PostFormat] = pydantic.Field()

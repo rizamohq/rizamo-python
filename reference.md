@@ -1431,7 +1431,7 @@ client.accounts.search_places(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L492-L535">update_x</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L492-L541">update_x</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -1443,7 +1443,7 @@ client.accounts.search_places(
 <dl>
 <dd>
 
-Turns an X account's reads or replies on or off (`x.reads` and `x.replies` on the account). Reads turned on: the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Replies turned on: within a minute, X starts sending each new reply to the account's posts, which comes into the inbox as a comment; replies written before are not fetched. Turned off, nothing more is read, received or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network, and replies (422 `capability_missing`) for an account whose login did not allow managing replies, which a new login fixes.
+Turns an X account's reads, replies or mentions on or off (`x.reads`, `x.replies` and `x.mentions` on the account). Reads turned on: the posts it makes from then, in Rizamo or on X, are found every hour, each post of the account Rizamo knows is read at 1 hour, 1 day, 7 days and 30 days after it went out (one past a read already is read once now, while under 31 days old), and its followers once a day; nothing older is read. Replies turned on: within a minute, X starts sending each new reply to the account's posts, which comes into the inbox as a comment; replies written before are not fetched. Mentions turned on: within a minute, X starts sending each new post by someone else that @mentions the account, which comes into the inbox as a mention, and each repost of one, billed and not shown; mentions written before are not fetched. Turned off, nothing more is read, received or billed, and what was read stays. A field left out stays as it is. Owners and editors may, and API keys and agents with `accounts:write`; viewers may not. Refused (400) for an account on another network, replies (422 `capability_missing`) for an account whose login did not allow managing replies, and mentions (422 `capability_missing`) for one whose login did not allow posting, which a new login fixes.
 </dd>
 </dl>
 </dd>
@@ -1501,7 +1501,15 @@ client.accounts.update_x(
 <dl>
 <dd>
 
-**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. Each reply X sends is billed to the team's balance, $0.006 (the same reply twice in a UTC day once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.012, with a link or not); hiding one, or showing it again, is billed $0.012. Mentions elsewhere on X are not read.
+**replies:** `typing.Optional[bool]` — Whether replies to the account's posts on X come into the inbox, as comments: X sends each one to Rizamo as it is written, for the inbox's threads, the comment events and webhooks. Each reply X sends is billed to the team's balance, $0.006 (the same reply twice in a UTC day once), so every X account starts with them off. While the balance does not cover them, or this month's X spending reached its cap, replies stop coming in and start again on their own once it does; those written meanwhile are not fetched. Answering one posts a reply on X, billed as a reply ($0.012, with a link or not); hiding one, or showing it again, is billed $0.012. Posts elsewhere that mention the account are its mentions (`mentions`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mentions:** `typing.Optional[bool]` — Whether posts by others on X that @mention the account come into the inbox, as mention threads: X sends each one to Rizamo as it is written, with the `message.received` events and webhooks. Each mention X sends is billed to the team's balance, $0.006, and so is each repost of a post that mentions the account, which X sends too and the inbox does not show ($0.006), so every X account starts with them off. Replies to the account's posts come as replies (`replies`), never as mentions. While the balance does not cover them, or this month's X spending reached its cap, mentions stop coming in and start again on their own once it does; those written meanwhile are not fetched, and a mention deleted on X stays in the inbox. Answering one posts a reply on X under it, billed as a reply ($0.012, with a link or not).
     
 </dd>
 </dl>
@@ -1521,7 +1529,7 @@ client.accounts.update_x(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L537-L566">removal</a>(...) -> AccountRemoval</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L543-L572">removal</a>(...) -> AccountRemoval</code></summary>
 <dl>
 <dd>
 
@@ -4370,7 +4378,7 @@ client.inbox.list()
 <dl>
 <dd>
 
-**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages, LinkedIn Pages (as their administrator) and Bluesky accounts read them today.
+**kind:** `typing.Optional[ListInboxRequestKind]` — comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages, LinkedIn Pages (as their administrator), Bluesky accounts and X accounts with their mentions on read them today.
     
 </dd>
 </dl>

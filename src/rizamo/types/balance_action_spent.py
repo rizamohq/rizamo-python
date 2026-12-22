@@ -9,7 +9,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 class BalanceActionSpent(UniversalBaseModel):
     action: str = pydantic.Field()
     """
-    X's kind of call, as `BalanceLine.action` names it: `post`, `post_with_link`, `reply`, `alt_text`, `delete`, `hide`, `post_read`, `user_read` or `reply_received`.
+    X's kind of call, as `BalanceLine.action` names it: `post`, `post_with_link`, `reply`, `alt_text`, `delete`, `hide`, `post_read`, `user_read`, `reply_received`, `mention_received` or `mention_repost`.
     """
 
     count: int = pydantic.Field()

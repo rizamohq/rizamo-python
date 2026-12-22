@@ -4,7 +4,17 @@ import typing
 
 LinesBillingRequestAction = typing.Union[
     typing.Literal[
-        "post", "post_with_link", "reply", "alt_text", "delete", "hide", "post_read", "user_read", "reply_received"
+        "post",
+        "post_with_link",
+        "reply",
+        "alt_text",
+        "delete",
+        "hide",
+        "post_read",
+        "user_read",
+        "reply_received",
+        "mention_received",
+        "mention_repost",
     ],
     typing.Any,
 ]
