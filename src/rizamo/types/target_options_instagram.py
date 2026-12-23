@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .target_options_instagram_fit import TargetOptionsInstagramFit
 from .target_options_instagram_music import TargetOptionsInstagramMusic
+from .target_options_instagram_poll import TargetOptionsInstagramPoll
 from .target_options_instagram_trial_reel import TargetOptionsInstagramTrialReel
 from .target_options_instagram_user_tags_item import TargetOptionsInstagramUserTagsItem
 
@@ -119,6 +120,11 @@ class TargetOptionsInstagram(UniversalBaseModel):
     ] = None
     """
     Reels: publish it as a trial reel, shown to people who do not follow the account first. manual: someone shares it with followers in the Instagram app. performance: Instagram shares it with followers if it does well.
+    """
+
+    poll: typing.Optional[TargetOptionsInstagramPoll] = pydantic.Field(default=None)
+    """
+    Feed posts, carousels and reels, on accounts connected through Facebook Login: a poll under the caption, which is its question, so the post needs a text. Not on stories, and nothing of it changes once it is live. If Instagram publishes the post without it, its target's `error` says so.
     """
 
     if IS_PYDANTIC_V2:

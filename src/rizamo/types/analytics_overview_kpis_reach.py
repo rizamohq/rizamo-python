@@ -8,7 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 
 class AnalyticsOverviewKpisReach(UniversalBaseModel):
     """
-    People reached, per post and per network: one person who saw two posts counts twice. received: what the period added to the posts, by the day it arrived; publish: so far, on the posts published in it. The accounts' own reach is `accountMetrics.reach`.
+    People reached, per post and per network: one person who saw two posts counts twice. received: what the period added to the posts, by the day it arrived (missing for a period that ended before the accounts were connected, as `notes` says); publish: so far, on the posts published in it. The accounts' own reach is `accountMetrics.reach`.
     """
 
     value: typing.Optional[float] = None

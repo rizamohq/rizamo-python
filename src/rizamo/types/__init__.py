@@ -179,6 +179,7 @@ if typing.TYPE_CHECKING:
     from .place_address import PlaceAddress
     from .post import Post
     from .post_details import PostDetails
+    from .post_details_poll_item import PostDetailsPollItem
     from .post_details_retention import PostDetailsRetention
     from .post_details_retention_points_item import PostDetailsRetentionPointsItem
     from .post_details_retention_unit import PostDetailsRetentionUnit
@@ -216,6 +217,7 @@ if typing.TYPE_CHECKING:
     from .target_options_instagram import TargetOptionsInstagram
     from .target_options_instagram_fit import TargetOptionsInstagramFit
     from .target_options_instagram_music import TargetOptionsInstagramMusic
+    from .target_options_instagram_poll import TargetOptionsInstagramPoll
     from .target_options_instagram_trial_reel import TargetOptionsInstagramTrialReel
     from .target_options_instagram_user_tags_item import TargetOptionsInstagramUserTagsItem
     from .target_options_linkedin import TargetOptionsLinkedin
@@ -446,6 +448,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PlaceAddress": ".place_address",
     "Post": ".post",
     "PostDetails": ".post_details",
+    "PostDetailsPollItem": ".post_details_poll_item",
     "PostDetailsRetention": ".post_details_retention",
     "PostDetailsRetentionPointsItem": ".post_details_retention_points_item",
     "PostDetailsRetentionUnit": ".post_details_retention_unit",
@@ -483,6 +486,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetOptionsInstagram": ".target_options_instagram",
     "TargetOptionsInstagramFit": ".target_options_instagram_fit",
     "TargetOptionsInstagramMusic": ".target_options_instagram_music",
+    "TargetOptionsInstagramPoll": ".target_options_instagram_poll",
     "TargetOptionsInstagramTrialReel": ".target_options_instagram_trial_reel",
     "TargetOptionsInstagramUserTagsItem": ".target_options_instagram_user_tags_item",
     "TargetOptionsLinkedin": ".target_options_linkedin",
@@ -737,6 +741,7 @@ __all__ = [
     "PlaceAddress",
     "Post",
     "PostDetails",
+    "PostDetailsPollItem",
     "PostDetailsRetention",
     "PostDetailsRetentionPointsItem",
     "PostDetailsRetentionUnit",
@@ -774,6 +779,7 @@ __all__ = [
     "TargetOptionsInstagram",
     "TargetOptionsInstagramFit",
     "TargetOptionsInstagramMusic",
+    "TargetOptionsInstagramPoll",
     "TargetOptionsInstagramTrialReel",
     "TargetOptionsInstagramUserTagsItem",
     "TargetOptionsLinkedin",

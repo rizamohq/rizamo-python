@@ -22,12 +22,12 @@ class AnalyticsOverviewKpis(UniversalBaseModel):
 
     reach: AnalyticsOverviewKpisReach = pydantic.Field()
     """
-    People reached, per post and per network: one person who saw two posts counts twice. received: what the period added to the posts, by the day it arrived; publish: so far, on the posts published in it. The accounts' own reach is `accountMetrics.reach`.
+    People reached, per post and per network: one person who saw two posts counts twice. received: what the period added to the posts, by the day it arrived (missing for a period that ended before the accounts were connected, as `notes` says); publish: so far, on the posts published in it. The accounts' own reach is `accountMetrics.reach`.
     """
 
     engagements: AnalyticsOverviewKpisEngagements = pydantic.Field()
     """
-    Interactions with the posts, as each network counts them: Instagram, its own total (total_interactions); Facebook, its likes, comments and shares added up (stories: their own total, story_interaction); TikTok, its likes, comments, shares and saves added up; Threads, its likes, comments, reposts, quotes and shares added up; LinkedIn, its likes, comments, reposts, shares and saves added up; YouTube, none; Google Business Profile, none; X, its likes, comments, reposts, quotes and saves added up; Bluesky, its likes, comments, reposts, quotes and saves added up; Telegram, its likes and comments added up; Discord, its likes, comments and votes added up. received: those that arrived in the period; publish: those so far on the posts published in it.
+    Interactions with the posts, as each network counts them: Instagram, its own total (total_interactions); Facebook, its likes, comments and shares added up (stories: their own total, story_interaction); TikTok, its likes, comments, shares and saves added up; Threads, its likes, comments, reposts, quotes and shares added up; LinkedIn, its likes, comments, reposts, shares and saves added up; YouTube, none; Google Business Profile, none; X, its likes, comments, reposts, quotes and saves added up; Bluesky, its likes, comments, reposts, quotes and saves added up; Telegram, its likes and comments added up; Discord, its likes, comments and votes added up. received: those that arrived in the period (missing for a period that ended before the accounts were connected, as `notes` says); publish: those so far on the posts published in it.
     """
 
     engagement_rate: typing_extensions.Annotated[

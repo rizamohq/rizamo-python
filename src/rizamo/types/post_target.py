@@ -75,7 +75,7 @@ class PostTarget(UniversalBaseModel):
     url: typing.Optional[str] = None
     error: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Why it failed or is unknown. On a published target, what to know about it: how late it went out after waiting at a posting limit, a chain stopped partway, a YouTube video still processing when Rizamo last asked, a thumbnail YouTube did not take, or a location Instagram or Facebook did not take, which it went out without; once deleted, what its network keeps all the same (a Discord forum post, without its first message). Null otherwise.
+    Why it failed or is unknown. On a published target, what to know about it: how late it went out after waiting at a posting limit, a chain stopped partway, a YouTube video still processing when Rizamo last asked, a thumbnail YouTube did not take, a location Instagram or Facebook did not take, which it went out without, or a poll Instagram left off; once deleted, what its network keeps all the same (a Discord forum post, without its first message). Null otherwise.
     """
 
     waiting: typing.Optional[str] = pydantic.Field(default=None)
