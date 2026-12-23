@@ -21,10 +21,13 @@ class TargetOptionsInstagramPoll(UniversalBaseModel):
     extended_duration: typing_extensions.Annotated[
         typing.Optional[bool],
         FieldMetadata(alias="extendedDuration"),
-        pydantic.Field(alias="extendedDuration", description="Keeps the poll open longer than Instagram's default."),
+        pydantic.Field(
+            alias="extendedDuration",
+            description="Keeps the poll open longer than Instagram's default of 3 days. Instagram's API then gives no closing time, so `details.poll_closes_at` stays empty.",
+        ),
     ] = None
     """
-    Keeps the poll open longer than Instagram's default.
+    Keeps the poll open longer than Instagram's default of 3 days. Instagram's API then gives no closing time, so `details.poll_closes_at` stays empty.
     """
 
     if IS_PYDANTIC_V2:

@@ -4714,7 +4714,7 @@ client.inbox.update(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L257-L314">reply</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L257-L319">reply</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -4784,6 +4784,14 @@ client.inbox.reply(
 <dl>
 <dd>
 
+**mention:** `typing.Optional[str]` — Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **retry_of:** `typing.Optional[str]` — A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
     
 </dd>
@@ -4812,7 +4820,7 @@ client.inbox.reply(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L316-L360">private_reply</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L321-L365">private_reply</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -4894,7 +4902,7 @@ client.inbox.private_reply(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L362-L410">mark_post_done</a>(...) -> MarkPostDoneInboxResponse</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L367-L415">mark_post_done</a>(...) -> MarkPostDoneInboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -4977,7 +4985,7 @@ client.inbox.mark_post_done(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L412-L447">delete_comment</a>(...) -> DeleteCommentInboxResponse</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L417-L452">delete_comment</a>(...) -> DeleteCommentInboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -5059,7 +5067,7 @@ client.inbox.delete_comment(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L449-L488">hide_comment</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L454-L493">hide_comment</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -5150,7 +5158,7 @@ client.inbox.hide_comment(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L490-L539">like_comment</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L495-L544">like_comment</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 

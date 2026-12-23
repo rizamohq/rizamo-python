@@ -676,6 +676,7 @@ class RawInboxClient:
         id: str,
         *,
         text: str,
+        mention: typing.Optional[str] = OMIT,
         retry_of: typing.Optional[str] = OMIT,
         human_agent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
@@ -691,6 +692,9 @@ class RawInboxClient:
 
         text : str
             The reply, as the account sends it.
+
+        mention : typing.Optional[str]
+            Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it.
 
         retry_of : typing.Optional[str]
             A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
@@ -716,6 +720,7 @@ class RawInboxClient:
             method="POST",
             json={
                 "text": text,
+                "mention": mention,
                 "retryOf": retry_of,
                 "humanAgent": human_agent,
             },
@@ -2411,6 +2416,7 @@ class AsyncRawInboxClient:
         id: str,
         *,
         text: str,
+        mention: typing.Optional[str] = OMIT,
         retry_of: typing.Optional[str] = OMIT,
         human_agent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
@@ -2426,6 +2432,9 @@ class AsyncRawInboxClient:
 
         text : str
             The reply, as the account sends it.
+
+        mention : typing.Optional[str]
+            Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it.
 
         retry_of : typing.Optional[str]
             A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
@@ -2451,6 +2460,7 @@ class AsyncRawInboxClient:
             method="POST",
             json={
                 "text": text,
+                "mention": mention,
                 "retryOf": retry_of,
                 "humanAgent": human_agent,
             },

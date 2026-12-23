@@ -259,6 +259,7 @@ class InboxClient:
         id: str,
         *,
         text: str,
+        mention: typing.Optional[str] = OMIT,
         retry_of: typing.Optional[str] = OMIT,
         human_agent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
@@ -274,6 +275,9 @@ class InboxClient:
 
         text : str
             The reply, as the account sends it.
+
+        mention : typing.Optional[str]
+            Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it.
 
         retry_of : typing.Optional[str]
             A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
@@ -306,6 +310,7 @@ class InboxClient:
         _response = self._raw_client.reply(
             id,
             text=text,
+            mention=mention,
             retry_of=retry_of,
             human_agent=human_agent,
             idempotency_key=idempotency_key,
@@ -809,6 +814,7 @@ class AsyncInboxClient:
         id: str,
         *,
         text: str,
+        mention: typing.Optional[str] = OMIT,
         retry_of: typing.Optional[str] = OMIT,
         human_agent: typing.Optional[bool] = OMIT,
         idempotency_key: typing.Optional[str] = None,
@@ -824,6 +830,9 @@ class AsyncInboxClient:
 
         text : str
             The reply, as the account sends it.
+
+        mention : typing.Optional[str]
+            Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it.
 
         retry_of : typing.Optional[str]
             A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
@@ -864,6 +873,7 @@ class AsyncInboxClient:
         _response = await self._raw_client.reply(
             id,
             text=text,
+            mention=mention,
             retry_of=retry_of,
             human_agent=human_agent,
             idempotency_key=idempotency_key,
