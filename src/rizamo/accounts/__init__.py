@@ -9,20 +9,34 @@ if typing.TYPE_CHECKING:
     from .types import (
         ListAccountsRequestStatus,
         ListAccountsResponse,
+        SearchAccountsAccountsResponse,
         SearchMusicAccountsRequestGenre,
         SearchMusicAccountsRequestPeriod,
         SearchMusicAccountsRequestType,
         SearchMusicAccountsResponse,
         SearchPlacesAccountsResponse,
+        SearchPostsAccountsRequestSort,
+        SearchPostsAccountsResponse,
+        SearchXAccountsRequestSort,
+        SearchXAccountsResponse,
+        SuggestHashtagsAccountsRequestLanguage,
+        SuggestHashtagsAccountsResponse,
     )
 _dynamic_imports: typing.Dict[str, str] = {
     "ListAccountsRequestStatus": ".types",
     "ListAccountsResponse": ".types",
+    "SearchAccountsAccountsResponse": ".types",
     "SearchMusicAccountsRequestGenre": ".types",
     "SearchMusicAccountsRequestPeriod": ".types",
     "SearchMusicAccountsRequestType": ".types",
     "SearchMusicAccountsResponse": ".types",
     "SearchPlacesAccountsResponse": ".types",
+    "SearchPostsAccountsRequestSort": ".types",
+    "SearchPostsAccountsResponse": ".types",
+    "SearchXAccountsRequestSort": ".types",
+    "SearchXAccountsResponse": ".types",
+    "SuggestHashtagsAccountsRequestLanguage": ".types",
+    "SuggestHashtagsAccountsResponse": ".types",
 }
 
 
@@ -50,9 +64,16 @@ def __dir__():
 __all__ = [
     "ListAccountsRequestStatus",
     "ListAccountsResponse",
+    "SearchAccountsAccountsResponse",
     "SearchMusicAccountsRequestGenre",
     "SearchMusicAccountsRequestPeriod",
     "SearchMusicAccountsRequestType",
     "SearchMusicAccountsResponse",
     "SearchPlacesAccountsResponse",
+    "SearchPostsAccountsRequestSort",
+    "SearchPostsAccountsResponse",
+    "SearchXAccountsRequestSort",
+    "SearchXAccountsResponse",
+    "SuggestHashtagsAccountsRequestLanguage",
+    "SuggestHashtagsAccountsResponse",
 ]

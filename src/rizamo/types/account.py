@@ -80,6 +80,18 @@ class Account(UniversalBaseModel):
     The formats this account can publish.
     """
 
+    text_limit: typing_extensions.Annotated[
+        typing.Optional[int],
+        FieldMetadata(alias="textLimit"),
+        pydantic.Field(
+            alias="textLimit",
+            description="The longest post this account takes, in characters, where its server sets its own limit (Mastodon). Null on every other network, whose limit is the same for every account, and where the server does not say (500 then).",
+        ),
+    ] = None
+    """
+    The longest post this account takes, in characters, where its server sets its own limit (Mastodon). Null on every other network, whose limit is the same for every account, and where the server does not say (500 then).
+    """
+
     messages_off: typing_extensions.Annotated[
         bool,
         FieldMetadata(alias="messagesOff"),

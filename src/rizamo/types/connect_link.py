@@ -11,18 +11,26 @@ from .connect_link_profile import ConnectLinkProfile
 
 
 class ConnectLink(UniversalBaseModel):
+    id: str = pydantic.Field()
+    """
+    The link's id (`cs_`), by which it is cancelled while unused.
+    """
+
     url: str = pydantic.Field()
     """
-    Send the person here within 30 minutes. It is Rizamo's address, which sends them straight on to the network; it connects accounts once.
+    Send the person here before `expiresAt`. It is Rizamo's address, which sends them straight on to the network; it connects accounts once.
     """
 
     expires_at: typing_extensions.Annotated[
         dt.datetime,
         FieldMetadata(alias="expiresAt"),
-        pydantic.Field(alias="expiresAt", description="Until when the link opens. After it, ask for another."),
+        pydantic.Field(
+            alias="expiresAt",
+            description="Until when the link opens: 30 minutes from now unless `expiresInMinutes` set another length. After it, ask for another.",
+        ),
     ]
     """
-    Until when the link opens. After it, ask for another.
+    Until when the link opens: 30 minutes from now unless `expiresInMinutes` set another length. After it, ask for another.
     """
 
     profile: typing.Optional[ConnectLinkProfile] = pydantic.Field(default=None)

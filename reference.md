@@ -501,7 +501,7 @@ client.profiles.set_queue(
 </details>
 
 ## Accounts
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L44-L96">list</a>(...) -> ListAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L54-L106">list</a>(...) -> ListAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -598,7 +598,7 @@ client.accounts.list(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L98-L127">get</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L108-L137">get</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -671,7 +671,7 @@ client.accounts.get(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L129-L158">remove</a>(...) -> AccountRemoved</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L139-L168">remove</a>(...) -> AccountRemoved</code></summary>
 <dl>
 <dd>
 
@@ -744,7 +744,7 @@ client.accounts.remove(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L160-L193">update</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L170-L203">update</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -826,7 +826,7 @@ client.accounts.update(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L195-L226">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L205-L236">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
 <dl>
 <dd>
 
@@ -899,7 +899,7 @@ client.accounts.tiktok_creator_info(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L228-L257">pinterest_boards</a>(...) -> PinterestBoards</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L238-L267">pinterest_boards</a>(...) -> PinterestBoards</code></summary>
 <dl>
 <dd>
 
@@ -972,7 +972,7 @@ client.accounts.pinterest_boards(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L259-L318">create_pinterest_board</a>(...) -> PinterestBoard</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L269-L328">create_pinterest_board</a>(...) -> PinterestBoard</code></summary>
 <dl>
 <dd>
 
@@ -1072,7 +1072,7 @@ client.accounts.create_pinterest_board(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L320-L355">pinterest_board_sections</a>(...) -> PinterestBoardSections</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L330-L365">pinterest_board_sections</a>(...) -> PinterestBoardSections</code></summary>
 <dl>
 <dd>
 
@@ -1154,7 +1154,7 @@ client.accounts.pinterest_board_sections(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L357-L386">discord_channels</a>(...) -> DiscordChannels</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L367-L396">discord_channels</a>(...) -> DiscordChannels</code></summary>
 <dl>
 <dd>
 
@@ -1227,7 +1227,7 @@ client.accounts.discord_channels(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L388-L445">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L398-L455">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1341,7 +1341,7 @@ client.accounts.search_music(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L447-L490">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L457-L500">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1431,7 +1431,518 @@ client.accounts.search_places(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L492-L541">update_x</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L502-L547">suggest_hashtags</a>(...) -> SuggestHashtagsAccountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Hashtags TikTok suggests for a keyword, up to 10: an exact match first, then by how many posts carry them. For TikTok accounts. The same keyword and language answer the same list for a day, and searches beyond Rizamo's limits on TikTok answer 429 with when to try again. Put the ones you pick in the post's text.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.suggest_hashtags(
+    id="acc_01m43kdrr0ebxa6wpz9f3zmaqa",
+    keyword="summer",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — A TikTok account (`acc_`): TikTok answers it with its suggestions.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**keyword:** `str` — What the post is about, in a word or two, such as `summer outfits`. The words are joined, as a hashtag is.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**language:** `typing.Optional[SuggestHashtagsAccountsRequestLanguage]` — The keyword's language, in TikTok's codes: the hashtags come in it. Portuguese is `pt-BR` only.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L549-L615">search_posts</a>(...) -> SearchPostsAccountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Public posts on the account's network that match `q`, by anyone, read from the network now: Rizamo keeps no copy. For Bluesky accounts. The search runs as the account, so people it blocks, or who block it, are left out, as are posts Bluesky labels as adult. A page can hold fewer posts than `limit`: only a null `nextCursor` ends the search. Searches beyond Rizamo's limits on Bluesky answer 429 with when to try again. For the team's own posts, list its posts on the networks.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+import datetime
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.search_posts(
+    id="acc_01m8w2n5v4t7ybq9d3x6hk1rjp",
+    q="pastel de nata",
+    since=datetime.datetime.fromisoformat("2026-10-01T00:00:00+00:00"),
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — A Bluesky account (`acc_`): the search runs as it, so people it blocks, or who block it, are left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `str` — What to look for in posts' text, such as `pastel de nata`. Put a phrase in quotes for its exact words.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[SearchPostsAccountsRequestSort]` — latest: newest first. top: the ones the network ranks highest.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**since:** `typing.Optional[datetime.datetime]` — Only posts from this moment on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — `nextCursor` from the page before, with the same search.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — How many to return, up to 100: 25 when left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L617-L660">search_accounts</a>(...) -> SearchAccountsAccountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Facebook Pages whose names match `q`, by anyone, verified ones first. Facebook leaves out Pages limited by age, such as a beer brand's: read those by their username. For Facebook accounts: Instagram has no search by name for apps. The same words answer the same list for an hour, and searches beyond Rizamo's limits on Meta answer 429 with when to try again. Read one with Get another account.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.search_accounts(
+    id="acc_01m42vcqc0e15apwrdjth3v2q5",
+    q="Pastelaria Aurora",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — A Facebook account (`acc_`) of the team's: it says which network to look on.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `str` — The name to look for, such as `Pastelaria Aurora`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — How many to return, up to 25: 10 when left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L662-L705">public_account</a>(...) -> PublicAccount</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+An account the team does not manage, as its network shows it to anyone: followers, description and latest posts with their public numbers. For Facebook accounts, any public Page; for Instagram accounts connected through Facebook Login, any business or creator account by its exact username. Reach, saves and audience are never public. An answer is kept for an hour, and lookups beyond Rizamo's limits on Meta answer 429 with when to try again.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.public_account(
+    id="acc_01m42vcqc0e15apwrdjth3v2q5",
+    handle="pastelaria.aurora",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — A Facebook or Instagram account (`acc_`) of the team's: the account is read on its network. An Instagram one must be connected through Facebook Login.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**handle:** `str` — Its exact username, with or without the `@`, or a Facebook Page's id (`networkId` in the accounts found).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — How many of its latest posts to return, up to 25: 10 when left out.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L707-L782">search_x</a>(...) -> SearchXAccountsResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Public posts on X that match `q`, by anyone, from the last 7 days, read from X now: Rizamo keeps no copy. Each post found is billed to the team's balance as a post read, $0.006, and with `authors` each author as a user read, $0.012, both once a UTC day: 10 posts cost $0.06, or up to $0.18 with their authors. A search is refused (400) before it reaches X when the balance does not cover the most it may cost. Whether the account's own reads are on (`x.reads`) makes no difference. Owners and editors may, and API keys and agents with `accounts:write`. Past X's limit for the account, or Rizamo's reads for the day, it answers 429.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.search_x(
+    id="acc_01m87g3y40f2kq8vd5x6tn1hzr",
+    q="\"pastel de nata\" -is:reply",
+    sort="latest",
+    authors=True,
+    limit=10,
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — An X account (`acc_`): the search runs as it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**q:** `str` — What to look for, such as `pastel de nata`: every word, anywhere in the post. Put a phrase in quotes for its exact words. X's own operators work too: `OR`, `-word`, `from:handle`, `lang:pt`, `-is:reply`, `min_likes:10`. Reposts are left out, unless it has `is:retweet`.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**sort:** `typing.Optional[SearchXAccountsRequestSort]` — latest: newest first. top: the ones X finds most relevant.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**since:** `typing.Optional[datetime.datetime]` — Only posts from this moment on. X goes back 7 days at most.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**authors:** `typing.Optional[bool]` — Whether each post says who wrote it. X bills each author as a user read, $0.012 more, once a UTC day. Without it, `url` still opens the post with its author.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**cursor:** `typing.Optional[str]` — `nextCursor` from the page before, with the same search. Each page is paid for.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**limit:** `typing.Optional[int]` — How many to return, 10 to 100: 10 when left out. Each one costs $0.006.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L784-L833">update_x</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -1529,7 +2040,7 @@ client.accounts.update_x(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L543-L572">removal</a>(...) -> AccountRemoval</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L835-L864">removal</a>(...) -> AccountRemoval</code></summary>
 <dl>
 <dd>
 
@@ -1603,7 +2114,7 @@ client.accounts.removal(
 </details>
 
 ## Connect
-<details><summary><code>client.connect.<a href="src/rizamo/connect/client.py#L27-L89">link</a>(...) -> ConnectLink</code></summary>
+<details><summary><code>client.connect.<a href="src/rizamo/connect/client.py#L29-L127">link</a>(...) -> ConnectLink</code></summary>
 <dl>
 <dd>
 
@@ -1615,7 +2126,7 @@ client.accounts.removal(
 <dl>
 <dd>
 
-A link to send a person to within 30 minutes: it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+A link to send a person to within 30 minutes, or the `expiresInMinutes` you give (up to 7 days, for a link sent by email): it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
 
 A login that reaches one new account the key may add connects it at once; one that reaches several (Pages, YouTube channels, Google Business Profile locations), or an account already in the team, shows the person a page to pick them, with only new accounts ticked. An account already in the team in a profile the key does not reach is never added. With `connectionId`, only that login's accounts are renewed.
 
@@ -1624,6 +2135,10 @@ Back at `redirectUrl`, Rizamo adds `status` (connected or error), `network`, `pr
 Accounts are billed as in the web app: the first 2 free. On the free plan the rest arrive `awaiting_payment` until an owner starts a plan. On a paid plan they are charged at once to the card on file: your call is the consent. A charge that needs the card holder, or more accounts than the owner lets the API add this period, leaves them `awaiting_payment` until an owner pays in the web app. The person connecting never sees prices.
 
 With `connectionId`, the person logs in again for that login's accounts (an expired login): only accounts already in the team are updated, and `network` must be the login's.
+
+A link is for the one person it is sent to: whoever opens it first and finishes connecting uses it, adding their accounts to the profile, so a link that lasts days is best sent where only they read it. Once opened, they have 30 minutes to log in and as many to pick, however long the link lasts. Cancel an unused link with `DELETE /connect/links/{id}`; deleting the key that made it stops it too.
+
+With a brand (the team's, `PATCH /branding`, or this link's `brandName`), the person first sees a welcome screen with it for 1 second, then the network's login; the pages after show it too. `welcome=false` skips the welcome screen.
 </dd>
 </dl>
 </dd>
@@ -1650,6 +2165,8 @@ client.connect.link(
     network="facebook",
     profile_id="prof_01m40k9k80fxd8cvng8derm7g9",
     redirect_url="https://example.com/rizamo/connected",
+    expires_in_minutes=10080,
+    brand_color="1D4ED8",
 )
 
 ```
@@ -1666,7 +2183,7 @@ client.connect.link(
 <dl>
 <dd>
 
-**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
     
 </dd>
 </dl>
@@ -1691,6 +2208,376 @@ client.connect.link(
 <dd>
 
 **connection_id:** `typing.Optional[str]` — Log in again for this login (`Account.connectionId`), to renew it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**expires_in_minutes:** `typing.Optional[int]` — How long the link opens, in minutes: 30 when left out, up to 10080 (7 days), for a link sent by email. Whoever opens it first and finishes connecting uses it. Once opened, the person has 30 minutes to log in and as many to pick, however long the link lasts.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**server:** `typing.Optional[str]` — With `mastodon` only: the account's server (`mastodon.social`) or its full handle (`@name@mastodon.social`). Left out, a Rizamo page asks the person for it. Refused with another network, and with `connectionId`, whose login has its server.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**brand_name:** `typing.Optional[str]` — The name this link's pages show, instead of the team's brand (`PATCH /branding`): for a client of yours, say. Needed when the team has no brand and you give a logo or colour.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**brand_color:** `typing.Optional[str]` — This link's button colour, `#rrggbb` (`%23` in an address for `#`, or without it).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**brand_logo_url:** `typing.Optional[str]` — This link's logo, copied now from a public https address, as the brand's: PNG, JPEG or WebP, up to 1 MB, 64 to 2048 pixels a side.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**welcome:** `typing.Optional[LinkConnectRequestWelcome]` — false skips the welcome screen on this link: the person goes straight to the network. It shows by default once the team or this link has a brand.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.connect.<a href="src/rizamo/connect/client.py#L129-L160">cancel_link</a>(...) -> CancelLinkConnectResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+It stops opening at once, and an attempt someone started with it stops too: they are told to ask for a new link. A link that connected accounts already is refused (409): it is used, and opens no more. Any key or person who may make a link for its profile may cancel it. An expired link is cancelled as an unused one.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.connect.cancel_link(
+    id="cs_01m9f2k7w4c1qbn8x3t5vpz6hd",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The connect link's id (`cs_`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+## Branding
+<details><summary><code>client.branding.<a href="src/rizamo/branding/client.py#L30-L54">get</a>() -> typing.Optional[Branding]</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The name, logo and colour your links' pages show, or null when the team has none: then they show Rizamo's.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.branding.get()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.branding.<a href="src/rizamo/branding/client.py#L56-L80">delete</a>() -> DeleteBrandingResponse</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Your links' pages show Rizamo's again, and the welcome screen goes, except on links that set a name of their own (`brandName`). Removing none is fine.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.branding.delete()
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.branding.<a href="src/rizamo/branding/client.py#L82-L153">update</a>(...) -> Branding</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Your name, logo and colour on every page a connect link's person sees: a welcome screen for 1 second before the network's login ("Acme wants to connect to your Instagram"), the page to pick accounts, the result and error pages, and the browser tab. No Rizamo mark shows on them. A link can set its own name, logo and colour (`GET /connect/{network}`), each over these.
+
+Fields left out stay as they are; null clears one. The first time, `name` is needed.
+
+Still not yours: the address (Rizamo's), the network's own login screen, which names the app it trusts, and the bots Telegram and Discord add.
+
+Any key or person who may connect accounts for the whole team may set it; a key or person limited to some profiles may not, since every link of the team shows it.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.branding.update(
+    name="Acme Social",
+    color="#1D4ED8",
+    privacy_url="https://acme.example/privacy",
+    logo_url="https://acme.example/logo.png",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**name:** `typing.Optional[str]` — Your brand's name, up to 60 characters. Needed the first time. A network's name, Rizamo's or one made to look like them is refused.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**color:** `typing.Optional[str]` — The buttons' colour, `#rrggbb`; null goes back to Rizamo's. Text on it is light or dark, whichever reads better.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**privacy_url:** `typing.Optional[str]` — Your privacy policy (https), linked in the pages' footer; null removes it.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**logo_url:** `typing.Optional[str]` — A logo to copy from a public https address, or null to remove the logo. Rizamo keeps its own copy, so your address is never shown to anyone: PNG, JPEG or WebP, up to 1 MB, from 64 to 2048 pixels a side; square reads best.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**logo_media_id:** `typing.Optional[str]` — A logo from media you uploaded (`POST /media`), instead of `logoUrl`: an image, with the same limits.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**welcome:** `typing.Optional[bool]` — Show the welcome screen when a link opens: true unless you say otherwise.
     
 </dd>
 </dl>
@@ -4714,7 +5601,7 @@ client.inbox.update(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L257-L319">reply</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L257-L329">reply</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -4776,7 +5663,7 @@ client.inbox.reply(
 <dl>
 <dd>
 
-**text:** `str` — The reply, as the account sends it.
+**text:** `typing.Optional[str]` — The reply, as the account sends it. Required without `mediaIds`.
     
 </dd>
 </dl>
@@ -4784,7 +5671,23 @@ client.inbox.reply(
 <dl>
 <dd>
 
-**mention:** `typing.Optional[str]` — Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it.
+**media_ids:** `typing.Optional[typing.List[str]]` — Files the reply carries, by media id (`med_`, from Add media). Under a comment on Facebook or TikTok: one image, with `text` or without on Facebook (JPEG or PNG, 10 MB), instead of `text` on TikTok (JPEG, PNG or WebP, 5 MB, from 360 by 360 to 1080 by 1920 pixels). In private messages on Instagram and Facebook: up to 10 JPEG or PNG images (8 MB each), or one MP4 or MOV video (25 MB); with `text`, they go out first, as a message of their own, and the answer is the text's. Refused elsewhere.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**reply_to:** `typing.Optional[str]` — The id of the message in this thread (`msg_`) the reply answers. In private messages on Instagram and Facebook, the network shows it quoted above the reply. Under comments on Threads, Bluesky, X and Telegram, the reply goes under that comment instead of the thread's first. Refused elsewhere, where every reply goes under the first comment.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**mention:** `typing.Optional[str]` — Comments on a Facebook or LinkedIn Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when the network does not say who wrote it.
     
 </dd>
 </dl>
@@ -4820,7 +5723,7 @@ client.inbox.reply(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L321-L365">private_reply</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L331-L375">private_reply</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -4902,7 +5805,7 @@ client.inbox.private_reply(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L367-L415">mark_post_done</a>(...) -> MarkPostDoneInboxResponse</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L377-L425">mark_post_done</a>(...) -> MarkPostDoneInboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -4985,7 +5888,7 @@ client.inbox.mark_post_done(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L417-L452">delete_comment</a>(...) -> DeleteCommentInboxResponse</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L427-L462">delete_comment</a>(...) -> DeleteCommentInboxResponse</code></summary>
 <dl>
 <dd>
 
@@ -5067,7 +5970,7 @@ client.inbox.delete_comment(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L454-L493">hide_comment</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L464-L503">hide_comment</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -5158,7 +6061,7 @@ client.inbox.hide_comment(
 </dl>
 </details>
 
-<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L495-L544">like_comment</a>(...) -> Message</code></summary>
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L505-L554">like_comment</a>(...) -> Message</code></summary>
 <dl>
 <dd>
 
@@ -5170,7 +6073,7 @@ client.inbox.hide_comment(
 <dl>
 <dd>
 
-Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages, where the like is the Page's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 </dd>
 </dl>
 </dd>
@@ -5230,6 +6133,97 @@ client.inbox.like_comment(
 <dd>
 
 **liked:** `typing.Optional[bool]` — True likes it (the default), false takes the like back.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.inbox.<a href="src/rizamo/inbox/client.py#L556-L605">edit_reply</a>(...) -> Message</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+Changes the text of a Facebook Page's own reply to a comment, on Facebook, then records it on the message. `text` replaces the whole text. When the reply tags someone, their name must stay in it, as the thread shows it, and the tag stays with it; a text without the name is refused. Other networks, private messages and other people's comments are refused. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.inbox.edit_reply(
+    id="thr_01m4bvs7w0fmf9g0mrdy7j6bc5",
+    message_id="msg_01m4e3wc00ecj9ez6jrr2c6eaj",
+    text="Yes, oat milk is free on Fridays!",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The thread's id (`thr_`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**message_id:** `str` — The comment's message id (`msg_`), from Get a thread.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**text:** `str` — The reply's whole new text.
     
 </dd>
 </dl>

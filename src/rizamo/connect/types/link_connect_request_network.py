@@ -16,6 +16,7 @@ LinkConnectRequestNetwork = typing.Union[
         "telegram",
         "x",
         "discord",
+        "mastodon",
     ],
     typing.Any,
 ]

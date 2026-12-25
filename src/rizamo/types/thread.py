@@ -10,6 +10,7 @@ from ..core.serialization import FieldMetadata
 from .actor import Actor
 from .contact import Contact
 from .network import Network
+from .thread_ad import ThreadAd
 from .thread_kind import ThreadKind
 from .thread_mention import ThreadMention
 from .thread_private_reply import ThreadPrivateReply
@@ -60,6 +61,11 @@ class Thread(UniversalBaseModel):
     ] = None
     """
     Comments: the post they are on (`npost_`), as `Get a post on a network` returns it, once Rizamo has listed it. Null for mentions, which are on another account's post.
+    """
+
+    ad: typing.Optional[ThreadAd] = pydantic.Field(default=None)
+    """
+    Comments on Instagram and Facebook: the ad the first comment was written on, a boosted post's included, when Meta says so. The post is then the one the ad was made from, or null when Meta does not name it. Null for every other thread, and for a comment stored before Rizamo kept this.
     """
 
     preview: str = pydantic.Field()

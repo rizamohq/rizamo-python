@@ -15,6 +15,7 @@ if typing.TYPE_CHECKING:
     from .accounts.client import AccountsClient, AsyncAccountsClient
     from .analytics.client import AnalyticsClient, AsyncAnalyticsClient
     from .billing.client import AsyncBillingClient, BillingClient
+    from .branding.client import AsyncBrandingClient, BrandingClient
     from .comment_automations.client import AsyncCommentAutomationsClient, CommentAutomationsClient
     from .connect.client import AsyncConnectClient, ConnectClient
     from .events.client import AsyncEventsClient, EventsClient
@@ -123,6 +124,7 @@ class Rizamo:
         self._profiles: typing.Optional[ProfilesClient] = None
         self._accounts: typing.Optional[AccountsClient] = None
         self._connect: typing.Optional[ConnectClient] = None
+        self._branding: typing.Optional[BrandingClient] = None
         self._fields: typing.Optional[FieldsClient] = None
         self._posts: typing.Optional[PostsClient] = None
         self._network_posts: typing.Optional[NetworkPostsClient] = None
@@ -161,6 +163,14 @@ class Rizamo:
 
             self._connect = ConnectClient(client_wrapper=self._client_wrapper)
         return self._connect
+
+    @property
+    def branding(self):
+        if self._branding is None:
+            from .branding.client import BrandingClient  # noqa: E402
+
+            self._branding = BrandingClient(client_wrapper=self._client_wrapper)
+        return self._branding
 
     @property
     def fields(self):
@@ -388,6 +398,7 @@ class AsyncRizamo:
         self._profiles: typing.Optional[AsyncProfilesClient] = None
         self._accounts: typing.Optional[AsyncAccountsClient] = None
         self._connect: typing.Optional[AsyncConnectClient] = None
+        self._branding: typing.Optional[AsyncBrandingClient] = None
         self._fields: typing.Optional[AsyncFieldsClient] = None
         self._posts: typing.Optional[AsyncPostsClient] = None
         self._network_posts: typing.Optional[AsyncNetworkPostsClient] = None
@@ -426,6 +437,14 @@ class AsyncRizamo:
 
             self._connect = AsyncConnectClient(client_wrapper=self._client_wrapper)
         return self._connect
+
+    @property
+    def branding(self):
+        if self._branding is None:
+            from .branding.client import AsyncBrandingClient  # noqa: E402
+
+            self._branding = AsyncBrandingClient(client_wrapper=self._client_wrapper)
+        return self._branding
 
     @property
     def fields(self):

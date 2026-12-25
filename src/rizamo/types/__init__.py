@@ -80,6 +80,7 @@ if typing.TYPE_CHECKING:
     from .billing_price import BillingPrice
     from .billing_price_currency import BillingPriceCurrency
     from .billing_status import BillingStatus
+    from .branding import Branding
     from .capability import Capability
     from .chain_part import ChainPart
     from .chain_part_result import ChainPartResult
@@ -139,6 +140,14 @@ if typing.TYPE_CHECKING:
     from .field_definition import FieldDefinition
     from .field_definition_entity import FieldDefinitionEntity
     from .field_definition_type import FieldDefinitionType
+    from .found_account import FoundAccount
+    from .found_post import FoundPost
+    from .found_post_author import FoundPostAuthor
+    from .found_post_media import FoundPostMedia
+    from .found_x_post import FoundXPost
+    from .found_x_post_author import FoundXPostAuthor
+    from .found_x_post_media import FoundXPostMedia
+    from .hashtag import Hashtag
     from .inbox_post import InboxPost
     from .kpi import Kpi
     from .link import Link
@@ -197,6 +206,9 @@ if typing.TYPE_CHECKING:
     from .post_target_removal import PostTargetRemoval
     from .post_target_status import PostTargetStatus
     from .profile import Profile
+    from .public_account import PublicAccount
+    from .public_post import PublicPost
+    from .public_post_media import PublicPostMedia
     from .queue import Queue
     from .queue_next_item import QueueNextItem
     from .queue_posts_item import QueuePostsItem
@@ -217,6 +229,7 @@ if typing.TYPE_CHECKING:
     from .target_options_instagram import TargetOptionsInstagram
     from .target_options_instagram_fit import TargetOptionsInstagramFit
     from .target_options_instagram_music import TargetOptionsInstagramMusic
+    from .target_options_instagram_paid_partnership import TargetOptionsInstagramPaidPartnership
     from .target_options_instagram_poll import TargetOptionsInstagramPoll
     from .target_options_instagram_trial_reel import TargetOptionsInstagramTrialReel
     from .target_options_instagram_user_tags_item import TargetOptionsInstagramUserTagsItem
@@ -225,6 +238,9 @@ if typing.TYPE_CHECKING:
     from .target_options_linkedin_call_to_action_label import TargetOptionsLinkedinCallToActionLabel
     from .target_options_linkedin_poll import TargetOptionsLinkedinPoll
     from .target_options_linkedin_visibility import TargetOptionsLinkedinVisibility
+    from .target_options_mastodon import TargetOptionsMastodon
+    from .target_options_mastodon_poll import TargetOptionsMastodonPoll
+    from .target_options_mastodon_visibility import TargetOptionsMastodonVisibility
     from .target_options_pinterest import TargetOptionsPinterest
     from .target_options_telegram import TargetOptionsTelegram
     from .target_options_telegram_format import TargetOptionsTelegramFormat
@@ -243,6 +259,7 @@ if typing.TYPE_CHECKING:
     from .teammate import Teammate
     from .teammate_role import TeammateRole
     from .thread import Thread
+    from .thread_ad import ThreadAd
     from .thread_kind import ThreadKind
     from .thread_mention import ThreadMention
     from .thread_mention_in import ThreadMentionIn
@@ -351,6 +368,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "BillingPrice": ".billing_price",
     "BillingPriceCurrency": ".billing_price_currency",
     "BillingStatus": ".billing_status",
+    "Branding": ".branding",
     "Capability": ".capability",
     "ChainPart": ".chain_part",
     "ChainPartResult": ".chain_part_result",
@@ -408,6 +426,14 @@ _dynamic_imports: typing.Dict[str, str] = {
     "FieldDefinition": ".field_definition",
     "FieldDefinitionEntity": ".field_definition_entity",
     "FieldDefinitionType": ".field_definition_type",
+    "FoundAccount": ".found_account",
+    "FoundPost": ".found_post",
+    "FoundPostAuthor": ".found_post_author",
+    "FoundPostMedia": ".found_post_media",
+    "FoundXPost": ".found_x_post",
+    "FoundXPostAuthor": ".found_x_post_author",
+    "FoundXPostMedia": ".found_x_post_media",
+    "Hashtag": ".hashtag",
     "InboxPost": ".inbox_post",
     "Kpi": ".kpi",
     "Link": ".link",
@@ -466,6 +492,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "PostTargetRemoval": ".post_target_removal",
     "PostTargetStatus": ".post_target_status",
     "Profile": ".profile",
+    "PublicAccount": ".public_account",
+    "PublicPost": ".public_post",
+    "PublicPostMedia": ".public_post_media",
     "Queue": ".queue",
     "QueueNextItem": ".queue_next_item",
     "QueuePostsItem": ".queue_posts_item",
@@ -486,6 +515,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetOptionsInstagram": ".target_options_instagram",
     "TargetOptionsInstagramFit": ".target_options_instagram_fit",
     "TargetOptionsInstagramMusic": ".target_options_instagram_music",
+    "TargetOptionsInstagramPaidPartnership": ".target_options_instagram_paid_partnership",
     "TargetOptionsInstagramPoll": ".target_options_instagram_poll",
     "TargetOptionsInstagramTrialReel": ".target_options_instagram_trial_reel",
     "TargetOptionsInstagramUserTagsItem": ".target_options_instagram_user_tags_item",
@@ -494,6 +524,9 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetOptionsLinkedinCallToActionLabel": ".target_options_linkedin_call_to_action_label",
     "TargetOptionsLinkedinPoll": ".target_options_linkedin_poll",
     "TargetOptionsLinkedinVisibility": ".target_options_linkedin_visibility",
+    "TargetOptionsMastodon": ".target_options_mastodon",
+    "TargetOptionsMastodonPoll": ".target_options_mastodon_poll",
+    "TargetOptionsMastodonVisibility": ".target_options_mastodon_visibility",
     "TargetOptionsPinterest": ".target_options_pinterest",
     "TargetOptionsTelegram": ".target_options_telegram",
     "TargetOptionsTelegramFormat": ".target_options_telegram_format",
@@ -512,6 +545,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "Teammate": ".teammate",
     "TeammateRole": ".teammate_role",
     "Thread": ".thread",
+    "ThreadAd": ".thread_ad",
     "ThreadKind": ".thread_kind",
     "ThreadMention": ".thread_mention",
     "ThreadMentionIn": ".thread_mention_in",
@@ -644,6 +678,7 @@ __all__ = [
     "BillingPrice",
     "BillingPriceCurrency",
     "BillingStatus",
+    "Branding",
     "Capability",
     "ChainPart",
     "ChainPartResult",
@@ -701,6 +736,14 @@ __all__ = [
     "FieldDefinition",
     "FieldDefinitionEntity",
     "FieldDefinitionType",
+    "FoundAccount",
+    "FoundPost",
+    "FoundPostAuthor",
+    "FoundPostMedia",
+    "FoundXPost",
+    "FoundXPostAuthor",
+    "FoundXPostMedia",
+    "Hashtag",
     "InboxPost",
     "Kpi",
     "Link",
@@ -759,6 +802,9 @@ __all__ = [
     "PostTargetRemoval",
     "PostTargetStatus",
     "Profile",
+    "PublicAccount",
+    "PublicPost",
+    "PublicPostMedia",
     "Queue",
     "QueueNextItem",
     "QueuePostsItem",
@@ -779,6 +825,7 @@ __all__ = [
     "TargetOptionsInstagram",
     "TargetOptionsInstagramFit",
     "TargetOptionsInstagramMusic",
+    "TargetOptionsInstagramPaidPartnership",
     "TargetOptionsInstagramPoll",
     "TargetOptionsInstagramTrialReel",
     "TargetOptionsInstagramUserTagsItem",
@@ -787,6 +834,9 @@ __all__ = [
     "TargetOptionsLinkedinCallToActionLabel",
     "TargetOptionsLinkedinPoll",
     "TargetOptionsLinkedinVisibility",
+    "TargetOptionsMastodon",
+    "TargetOptionsMastodonPoll",
+    "TargetOptionsMastodonVisibility",
     "TargetOptionsPinterest",
     "TargetOptionsTelegram",
     "TargetOptionsTelegramFormat",
@@ -805,6 +855,7 @@ __all__ = [
     "Teammate",
     "TeammateRole",
     "Thread",
+    "ThreadAd",
     "ThreadKind",
     "ThreadMention",
     "ThreadMentionIn",

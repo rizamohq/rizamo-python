@@ -258,7 +258,9 @@ class InboxClient:
         self,
         id: str,
         *,
-        text: str,
+        text: typing.Optional[str] = OMIT,
+        media_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        reply_to: typing.Optional[str] = OMIT,
         mention: typing.Optional[str] = OMIT,
         retry_of: typing.Optional[str] = OMIT,
         human_agent: typing.Optional[bool] = OMIT,
@@ -273,11 +275,17 @@ class InboxClient:
         id : str
             The thread's id (`thr_`).
 
-        text : str
-            The reply, as the account sends it.
+        text : typing.Optional[str]
+            The reply, as the account sends it. Required without `mediaIds`.
+
+        media_ids : typing.Optional[typing.Sequence[str]]
+            Files the reply carries, by media id (`med_`, from Add media). Under a comment on Facebook or TikTok: one image, with `text` or without on Facebook (JPEG or PNG, 10 MB), instead of `text` on TikTok (JPEG, PNG or WebP, 5 MB, from 360 by 360 to 1080 by 1920 pixels). In private messages on Instagram and Facebook: up to 10 JPEG or PNG images (8 MB each), or one MP4 or MOV video (25 MB); with `text`, they go out first, as a message of their own, and the answer is the text's. Refused elsewhere.
+
+        reply_to : typing.Optional[str]
+            The id of the message in this thread (`msg_`) the reply answers. In private messages on Instagram and Facebook, the network shows it quoted above the reply. Under comments on Threads, Bluesky, X and Telegram, the reply goes under that comment instead of the thread's first. Refused elsewhere, where every reply goes under the first comment.
 
         mention : typing.Optional[str]
-            Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it.
+            Comments on a Facebook or LinkedIn Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when the network does not say who wrote it.
 
         retry_of : typing.Optional[str]
             A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
@@ -310,6 +318,8 @@ class InboxClient:
         _response = self._raw_client.reply(
             id,
             text=text,
+            media_ids=media_ids,
+            reply_to=reply_to,
             mention=mention,
             retry_of=retry_of,
             human_agent=human_agent,
@@ -502,7 +512,7 @@ class InboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Message:
         """
-        Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages, where the like is the Page's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+        Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 
         Parameters
         ----------
@@ -540,6 +550,57 @@ class InboxClient:
         """
         _response = self._raw_client.like_comment(
             id, message_id, liked=liked, idempotency_key=idempotency_key, request_options=request_options
+        )
+        return _response.data
+
+    def edit_reply(
+        self,
+        id: str,
+        message_id: str,
+        *,
+        text: str,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Message:
+        """
+        Changes the text of a Facebook Page's own reply to a comment, on Facebook, then records it on the message. `text` replaces the whole text. When the reply tags someone, their name must stay in it, as the thread shows it, and the tag stays with it; a text without the name is refused. Other networks, private messages and other people's comments are refused. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+
+        Parameters
+        ----------
+        id : str
+            The thread's id (`thr_`).
+
+        message_id : str
+            The comment's message id (`msg_`), from Get a thread.
+
+        text : str
+            The reply's whole new text.
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Message
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.inbox.edit_reply(
+            id="thr_01m4bvs7w0fmf9g0mrdy7j6bc5",
+            message_id="msg_01m4e3wc00ecj9ez6jrr2c6eaj",
+            text="Yes, oat milk is free on Fridays!",
+        )
+        """
+        _response = self._raw_client.edit_reply(
+            id, message_id, text=text, idempotency_key=idempotency_key, request_options=request_options
         )
         return _response.data
 
@@ -813,7 +874,9 @@ class AsyncInboxClient:
         self,
         id: str,
         *,
-        text: str,
+        text: typing.Optional[str] = OMIT,
+        media_ids: typing.Optional[typing.Sequence[str]] = OMIT,
+        reply_to: typing.Optional[str] = OMIT,
         mention: typing.Optional[str] = OMIT,
         retry_of: typing.Optional[str] = OMIT,
         human_agent: typing.Optional[bool] = OMIT,
@@ -828,11 +891,17 @@ class AsyncInboxClient:
         id : str
             The thread's id (`thr_`).
 
-        text : str
-            The reply, as the account sends it.
+        text : typing.Optional[str]
+            The reply, as the account sends it. Required without `mediaIds`.
+
+        media_ids : typing.Optional[typing.Sequence[str]]
+            Files the reply carries, by media id (`med_`, from Add media). Under a comment on Facebook or TikTok: one image, with `text` or without on Facebook (JPEG or PNG, 10 MB), instead of `text` on TikTok (JPEG, PNG or WebP, 5 MB, from 360 by 360 to 1080 by 1920 pixels). In private messages on Instagram and Facebook: up to 10 JPEG or PNG images (8 MB each), or one MP4 or MOV video (25 MB); with `text`, they go out first, as a message of their own, and the answer is the text's. Refused elsewhere.
+
+        reply_to : typing.Optional[str]
+            The id of the message in this thread (`msg_`) the reply answers. In private messages on Instagram and Facebook, the network shows it quoted above the reply. Under comments on Threads, Bluesky, X and Telegram, the reply goes under that comment instead of the thread's first. Refused elsewhere, where every reply goes under the first comment.
 
         mention : typing.Optional[str]
-            Comments on a Facebook Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when Facebook does not say who wrote it.
+            Comments on a Facebook or LinkedIn Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when the network does not say who wrote it.
 
         retry_of : typing.Optional[str]
             A failed reply's message id, to try it again: the same message goes out with its own text, after Rizamo looks on the network for an earlier try, so it is never sent twice. One sent or on its way by then is returned as it is, and nothing is sent.
@@ -873,6 +942,8 @@ class AsyncInboxClient:
         _response = await self._raw_client.reply(
             id,
             text=text,
+            media_ids=media_ids,
+            reply_to=reply_to,
             mention=mention,
             retry_of=retry_of,
             human_agent=human_agent,
@@ -1096,7 +1167,7 @@ class AsyncInboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Message:
         """
-        Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages, where the like is the Page's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+        Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 
         Parameters
         ----------
@@ -1142,5 +1213,64 @@ class AsyncInboxClient:
         """
         _response = await self._raw_client.like_comment(
             id, message_id, liked=liked, idempotency_key=idempotency_key, request_options=request_options
+        )
+        return _response.data
+
+    async def edit_reply(
+        self,
+        id: str,
+        message_id: str,
+        *,
+        text: str,
+        idempotency_key: typing.Optional[str] = None,
+        request_options: typing.Optional[RequestOptions] = None,
+    ) -> Message:
+        """
+        Changes the text of a Facebook Page's own reply to a comment, on Facebook, then records it on the message. `text` replaces the whole text. When the reply tags someone, their name must stay in it, as the thread shows it, and the tag stays with it; a text without the name is refused. Other networks, private messages and other people's comments are refused. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+
+        Parameters
+        ----------
+        id : str
+            The thread's id (`thr_`).
+
+        message_id : str
+            The comment's message id (`msg_`), from Get a thread.
+
+        text : str
+            The reply's whole new text.
+
+        idempotency_key : typing.Optional[str]
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        Message
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.inbox.edit_reply(
+                id="thr_01m4bvs7w0fmf9g0mrdy7j6bc5",
+                message_id="msg_01m4e3wc00ecj9ez6jrr2c6eaj",
+                text="Yes, oat milk is free on Fridays!",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.edit_reply(
+            id, message_id, text=text, idempotency_key=idempotency_key, request_options=request_options
         )
         return _response.data

@@ -6,7 +6,9 @@ from ..core.client_wrapper import AsyncClientWrapper, SyncClientWrapper
 from ..core.request_options import RequestOptions
 from ..types.connect_link import ConnectLink
 from .raw_client import AsyncRawConnectClient, RawConnectClient
+from .types.cancel_link_connect_response import CancelLinkConnectResponse
 from .types.link_connect_request_network import LinkConnectRequestNetwork
+from .types.link_connect_request_welcome import LinkConnectRequestWelcome
 
 
 class ConnectClient:
@@ -31,10 +33,16 @@ class ConnectClient:
         profile_id: typing.Optional[str] = None,
         redirect_url: typing.Optional[str] = None,
         connection_id: typing.Optional[str] = None,
+        expires_in_minutes: typing.Optional[int] = None,
+        server: typing.Optional[str] = None,
+        brand_name: typing.Optional[str] = None,
+        brand_color: typing.Optional[str] = None,
+        brand_logo_url: typing.Optional[str] = None,
+        welcome: typing.Optional[LinkConnectRequestWelcome] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ConnectLink:
         """
-        A link to send a person to within 30 minutes: it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+        A link to send a person to within 30 minutes, or the `expiresInMinutes` you give (up to 7 days, for a link sent by email): it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
 
         A login that reaches one new account the key may add connects it at once; one that reaches several (Pages, YouTube channels, Google Business Profile locations), or an account already in the team, shows the person a page to pick them, with only new accounts ticked. An account already in the team in a profile the key does not reach is never added. With `connectionId`, only that login's accounts are renewed.
 
@@ -44,10 +52,14 @@ class ConnectClient:
 
         With `connectionId`, the person logs in again for that login's accounts (an expired login): only accounts already in the team are updated, and `network` must be the login's.
 
+        A link is for the one person it is sent to: whoever opens it first and finishes connecting uses it, adding their accounts to the profile, so a link that lasts days is best sent where only they read it. Once opened, they have 30 minutes to log in and as many to pick, however long the link lasts. Cancel an unused link with `DELETE /connect/links/{id}`; deleting the key that made it stops it too.
+
+        With a brand (the team's, `PATCH /branding`, or this link's `brandName`), the person first sees a welcome screen with it for 1 second, then the network's login; the pages after show it too. `welcome=false` skips the welcome screen.
+
         Parameters
         ----------
         network : LinkConnectRequestNetwork
-            Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+            Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
 
         profile_id : typing.Optional[str]
             The profile (`prof_`) new accounts go to. Required unless `connectionId` is given.
@@ -57,6 +69,24 @@ class ConnectClient:
 
         connection_id : typing.Optional[str]
             Log in again for this login (`Account.connectionId`), to renew it.
+
+        expires_in_minutes : typing.Optional[int]
+            How long the link opens, in minutes: 30 when left out, up to 10080 (7 days), for a link sent by email. Whoever opens it first and finishes connecting uses it. Once opened, the person has 30 minutes to log in and as many to pick, however long the link lasts.
+
+        server : typing.Optional[str]
+            With `mastodon` only: the account's server (`mastodon.social`) or its full handle (`@name@mastodon.social`). Left out, a Rizamo page asks the person for it. Refused with another network, and with `connectionId`, whose login has its server.
+
+        brand_name : typing.Optional[str]
+            The name this link's pages show, instead of the team's brand (`PATCH /branding`): for a client of yours, say. Needed when the team has no brand and you give a logo or colour.
+
+        brand_color : typing.Optional[str]
+            This link's button colour, `#rrggbb` (`%23` in an address for `#`, or without it).
+
+        brand_logo_url : typing.Optional[str]
+            This link's logo, copied now from a public https address, as the brand's: PNG, JPEG or WebP, up to 1 MB, 64 to 2048 pixels a side.
+
+        welcome : typing.Optional[LinkConnectRequestWelcome]
+            false skips the welcome screen on this link: the person goes straight to the network. It shows by default once the team or this link has a brand.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -77,6 +107,8 @@ class ConnectClient:
             network="facebook",
             profile_id="prof_01m40k9k80fxd8cvng8derm7g9",
             redirect_url="https://example.com/rizamo/connected",
+            expires_in_minutes=10080,
+            brand_color="1D4ED8",
         )
         """
         _response = self._raw_client.link(
@@ -84,8 +116,47 @@ class ConnectClient:
             profile_id=profile_id,
             redirect_url=redirect_url,
             connection_id=connection_id,
+            expires_in_minutes=expires_in_minutes,
+            server=server,
+            brand_name=brand_name,
+            brand_color=brand_color,
+            brand_logo_url=brand_logo_url,
+            welcome=welcome,
             request_options=request_options,
         )
+        return _response.data
+
+    def cancel_link(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CancelLinkConnectResponse:
+        """
+        It stops opening at once, and an attempt someone started with it stops too: they are told to ask for a new link. A link that connected accounts already is refused (409): it is used, and opens no more. Any key or person who may make a link for its profile may cancel it. An expired link is cancelled as an unused one.
+
+        Parameters
+        ----------
+        id : str
+            The connect link's id (`cs_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CancelLinkConnectResponse
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.connect.cancel_link(
+            id="cs_01m9f2k7w4c1qbn8x3t5vpz6hd",
+        )
+        """
+        _response = self._raw_client.cancel_link(id, request_options=request_options)
         return _response.data
 
 
@@ -111,10 +182,16 @@ class AsyncConnectClient:
         profile_id: typing.Optional[str] = None,
         redirect_url: typing.Optional[str] = None,
         connection_id: typing.Optional[str] = None,
+        expires_in_minutes: typing.Optional[int] = None,
+        server: typing.Optional[str] = None,
+        brand_name: typing.Optional[str] = None,
+        brand_color: typing.Optional[str] = None,
+        brand_logo_url: typing.Optional[str] = None,
+        welcome: typing.Optional[LinkConnectRequestWelcome] = None,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> ConnectLink:
         """
-        A link to send a person to within 30 minutes: it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+        A link to send a person to within 30 minutes, or the `expiresInMinutes` you give (up to 7 days, for a link sent by email): it goes straight to the network, and connects accounts once (a preview or a second browser that opens it uses nothing up). They log in on the network, with no Rizamo account, and come back to `redirectUrl`, or, without one, land on a Rizamo page that says what was connected (for a chat agent, a script or n8n). `instagram` is Instagram Login, for an Instagram professional account on its own; `facebook` is Facebook Login, its Pages and the Instagram accounts linked to them, which can also add music to reels and get each story's final numbers when it ends (deleting Instagram posts will need it too, once Meta reviews Rizamo's access). linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
 
         A login that reaches one new account the key may add connects it at once; one that reaches several (Pages, YouTube channels, Google Business Profile locations), or an account already in the team, shows the person a page to pick them, with only new accounts ticked. An account already in the team in a profile the key does not reach is never added. With `connectionId`, only that login's accounts are renewed.
 
@@ -124,10 +201,14 @@ class AsyncConnectClient:
 
         With `connectionId`, the person logs in again for that login's accounts (an expired login): only accounts already in the team are updated, and `network` must be the login's.
 
+        A link is for the one person it is sent to: whoever opens it first and finishes connecting uses it, adding their accounts to the profile, so a link that lasts days is best sent where only they read it. Once opened, they have 30 minutes to log in and as many to pick, however long the link lasts. Cancel an unused link with `DELETE /connect/links/{id}`; deleting the key that made it stops it too.
+
+        With a brand (the team's, `PATCH /branding`, or this link's `brandName`), the person first sees a welcome screen with it for 1 second, then the network's login; the pages after show it too. `welcome=false` skips the welcome screen.
+
         Parameters
         ----------
         network : LinkConnectRequestNetwork
-            Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+            Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
 
         profile_id : typing.Optional[str]
             The profile (`prof_`) new accounts go to. Required unless `connectionId` is given.
@@ -137,6 +218,24 @@ class AsyncConnectClient:
 
         connection_id : typing.Optional[str]
             Log in again for this login (`Account.connectionId`), to renew it.
+
+        expires_in_minutes : typing.Optional[int]
+            How long the link opens, in minutes: 30 when left out, up to 10080 (7 days), for a link sent by email. Whoever opens it first and finishes connecting uses it. Once opened, the person has 30 minutes to log in and as many to pick, however long the link lasts.
+
+        server : typing.Optional[str]
+            With `mastodon` only: the account's server (`mastodon.social`) or its full handle (`@name@mastodon.social`). Left out, a Rizamo page asks the person for it. Refused with another network, and with `connectionId`, whose login has its server.
+
+        brand_name : typing.Optional[str]
+            The name this link's pages show, instead of the team's brand (`PATCH /branding`): for a client of yours, say. Needed when the team has no brand and you give a logo or colour.
+
+        brand_color : typing.Optional[str]
+            This link's button colour, `#rrggbb` (`%23` in an address for `#`, or without it).
+
+        brand_logo_url : typing.Optional[str]
+            This link's logo, copied now from a public https address, as the brand's: PNG, JPEG or WebP, up to 1 MB, 64 to 2048 pixels a side.
+
+        welcome : typing.Optional[LinkConnectRequestWelcome]
+            false skips the welcome screen on this link: the person goes straight to the network. It shows by default once the team or this link has a brand.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -162,6 +261,8 @@ class AsyncConnectClient:
                 network="facebook",
                 profile_id="prof_01m40k9k80fxd8cvng8derm7g9",
                 redirect_url="https://example.com/rizamo/connected",
+                expires_in_minutes=10080,
+                brand_color="1D4ED8",
             )
 
 
@@ -172,6 +273,53 @@ class AsyncConnectClient:
             profile_id=profile_id,
             redirect_url=redirect_url,
             connection_id=connection_id,
+            expires_in_minutes=expires_in_minutes,
+            server=server,
+            brand_name=brand_name,
+            brand_color=brand_color,
+            brand_logo_url=brand_logo_url,
+            welcome=welcome,
             request_options=request_options,
         )
+        return _response.data
+
+    async def cancel_link(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> CancelLinkConnectResponse:
+        """
+        It stops opening at once, and an attempt someone started with it stops too: they are told to ask for a new link. A link that connected accounts already is refused (409): it is used, and opens no more. Any key or person who may make a link for its profile may cancel it. An expired link is cancelled as an unused one.
+
+        Parameters
+        ----------
+        id : str
+            The connect link's id (`cs_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        CancelLinkConnectResponse
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.connect.cancel_link(
+                id="cs_01m9f2k7w4c1qbn8x3t5vpz6hd",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.cancel_link(id, request_options=request_options)
         return _response.data

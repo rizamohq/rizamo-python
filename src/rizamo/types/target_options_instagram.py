@@ -8,6 +8,7 @@ from ..core.pydantic_utilities import IS_PYDANTIC_V2, UniversalBaseModel
 from ..core.serialization import FieldMetadata
 from .target_options_instagram_fit import TargetOptionsInstagramFit
 from .target_options_instagram_music import TargetOptionsInstagramMusic
+from .target_options_instagram_paid_partnership import TargetOptionsInstagramPaidPartnership
 from .target_options_instagram_poll import TargetOptionsInstagramPoll
 from .target_options_instagram_trial_reel import TargetOptionsInstagramTrialReel
 from .target_options_instagram_user_tags_item import TargetOptionsInstagramUserTagsItem
@@ -108,6 +109,18 @@ class TargetOptionsInstagram(UniversalBaseModel):
     ] = None
     """
     People tagged on the post, up to 20 on each file, public accounts only. Images need `x` and `y` for each tag; videos and reels take the username alone; on stories `x` and `y` are optional. On a carousel, `mediaIndex` picks the file.
+    """
+
+    paid_partnership: typing_extensions.Annotated[
+        typing.Optional[TargetOptionsInstagramPaidPartnership],
+        FieldMetadata(alias="paidPartnership"),
+        pydantic.Field(
+            alias="paidPartnership",
+            description='Feed posts, carousels and reels, on accounts connected through Facebook Login: Instagram\'s "Paid partnership" label. `{}` for the label alone. A brand that has not approved the account before is asked by Instagram, and its name shows once it accepts. Instagram does not let every account name brands: then use the label alone. If Instagram refuses the label or a brand, the post does not go out, so it never goes out unlabelled.',
+        ),
+    ] = None
+    """
+    Feed posts, carousels and reels, on accounts connected through Facebook Login: Instagram's "Paid partnership" label. `{}` for the label alone. A brand that has not approved the account before is asked by Instagram, and its name shows once it accepts. Instagram does not let every account name brands: then use the label alone. If Instagram refuses the label or a brand, the post does not go out, so it never goes out unlabelled.
     """
 
     trial_reel: typing_extensions.Annotated[

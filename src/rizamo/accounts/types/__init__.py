@@ -8,19 +8,33 @@ from importlib import import_module
 if typing.TYPE_CHECKING:
     from .list_accounts_request_status import ListAccountsRequestStatus
     from .list_accounts_response import ListAccountsResponse
+    from .search_accounts_accounts_response import SearchAccountsAccountsResponse
     from .search_music_accounts_request_genre import SearchMusicAccountsRequestGenre
     from .search_music_accounts_request_period import SearchMusicAccountsRequestPeriod
     from .search_music_accounts_request_type import SearchMusicAccountsRequestType
     from .search_music_accounts_response import SearchMusicAccountsResponse
     from .search_places_accounts_response import SearchPlacesAccountsResponse
+    from .search_posts_accounts_request_sort import SearchPostsAccountsRequestSort
+    from .search_posts_accounts_response import SearchPostsAccountsResponse
+    from .search_x_accounts_request_sort import SearchXAccountsRequestSort
+    from .search_x_accounts_response import SearchXAccountsResponse
+    from .suggest_hashtags_accounts_request_language import SuggestHashtagsAccountsRequestLanguage
+    from .suggest_hashtags_accounts_response import SuggestHashtagsAccountsResponse
 _dynamic_imports: typing.Dict[str, str] = {
     "ListAccountsRequestStatus": ".list_accounts_request_status",
     "ListAccountsResponse": ".list_accounts_response",
+    "SearchAccountsAccountsResponse": ".search_accounts_accounts_response",
     "SearchMusicAccountsRequestGenre": ".search_music_accounts_request_genre",
     "SearchMusicAccountsRequestPeriod": ".search_music_accounts_request_period",
     "SearchMusicAccountsRequestType": ".search_music_accounts_request_type",
     "SearchMusicAccountsResponse": ".search_music_accounts_response",
     "SearchPlacesAccountsResponse": ".search_places_accounts_response",
+    "SearchPostsAccountsRequestSort": ".search_posts_accounts_request_sort",
+    "SearchPostsAccountsResponse": ".search_posts_accounts_response",
+    "SearchXAccountsRequestSort": ".search_x_accounts_request_sort",
+    "SearchXAccountsResponse": ".search_x_accounts_response",
+    "SuggestHashtagsAccountsRequestLanguage": ".suggest_hashtags_accounts_request_language",
+    "SuggestHashtagsAccountsResponse": ".suggest_hashtags_accounts_response",
 }
 
 
@@ -48,9 +62,16 @@ def __dir__():
 __all__ = [
     "ListAccountsRequestStatus",
     "ListAccountsResponse",
+    "SearchAccountsAccountsResponse",
     "SearchMusicAccountsRequestGenre",
     "SearchMusicAccountsRequestPeriod",
     "SearchMusicAccountsRequestType",
     "SearchMusicAccountsResponse",
     "SearchPlacesAccountsResponse",
+    "SearchPostsAccountsRequestSort",
+    "SearchPostsAccountsResponse",
+    "SearchXAccountsRequestSort",
+    "SearchXAccountsResponse",
+    "SuggestHashtagsAccountsRequestLanguage",
+    "SuggestHashtagsAccountsResponse",
 ]

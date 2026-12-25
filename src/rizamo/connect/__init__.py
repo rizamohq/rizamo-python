@@ -6,8 +6,12 @@ import typing
 from importlib import import_module
 
 if typing.TYPE_CHECKING:
-    from .types import LinkConnectRequestNetwork
-_dynamic_imports: typing.Dict[str, str] = {"LinkConnectRequestNetwork": ".types"}
+    from .types import CancelLinkConnectResponse, LinkConnectRequestNetwork, LinkConnectRequestWelcome
+_dynamic_imports: typing.Dict[str, str] = {
+    "CancelLinkConnectResponse": ".types",
+    "LinkConnectRequestNetwork": ".types",
+    "LinkConnectRequestWelcome": ".types",
+}
 
 
 def __getattr__(attr_name: str) -> typing.Any:
@@ -31,4 +35,4 @@ def __dir__():
     return sorted(lazy_attrs)
 
 
-__all__ = ["LinkConnectRequestNetwork"]
+__all__ = ["CancelLinkConnectResponse", "LinkConnectRequestNetwork", "LinkConnectRequestWelcome"]

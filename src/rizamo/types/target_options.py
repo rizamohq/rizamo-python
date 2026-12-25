@@ -10,6 +10,7 @@ from .target_options_facebook import TargetOptionsFacebook
 from .target_options_google import TargetOptionsGoogle
 from .target_options_instagram import TargetOptionsInstagram
 from .target_options_linkedin import TargetOptionsLinkedin
+from .target_options_mastodon import TargetOptionsMastodon
 from .target_options_pinterest import TargetOptionsPinterest
 from .target_options_telegram import TargetOptionsTelegram
 from .target_options_threads import TargetOptionsThreads
@@ -35,6 +36,7 @@ class TargetOptions(UniversalBaseModel):
     telegram: typing.Optional[TargetOptionsTelegram] = None
     x: typing.Optional[TargetOptionsX] = None
     discord: typing.Optional[TargetOptionsDiscord] = None
+    mastodon: typing.Optional[TargetOptionsMastodon] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

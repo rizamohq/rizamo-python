@@ -28,7 +28,7 @@ class ValidatePostsRequestTargetsItem(UniversalBaseModel):
 
     text: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Its own text instead of the post's.
+    Its own text instead of the post's. Tags: on Facebook, `@[Name](<Page id>)` tags a Page; on LinkedIn, `@[Name](urn:li:organization:<id>)` does. Other networks show those as typed, so write them here, not in the post's `text`.
     """
 
     media_ids: typing_extensions.Annotated[
