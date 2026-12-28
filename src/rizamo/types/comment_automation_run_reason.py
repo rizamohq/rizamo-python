@@ -3,5 +3,5 @@
 import typing
 
 CommentAutomationRunReason = typing.Union[
-    typing.Literal["already_sent", "too_old", "refused", "unclear", "expired"], typing.Any
+    typing.Literal["already_sent", "too_old", "refused", "unclear", "expired", "opted_out"], typing.Any
 ]

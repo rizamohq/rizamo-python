@@ -82,16 +82,40 @@ class CommentAutomationStats(UniversalBaseModel):
     Null when the automation does not ask people to tap first and never had runs that did.
     """
 
+    sent_this_hour: typing_extensions.Annotated[
+        int,
+        FieldMetadata(alias="sentThisHour"),
+        pydantic.Field(
+            alias="sentThisHour",
+            description="Private replies to comments the account sent through automations in the last 60 minutes, against `hourlyCap`.",
+        ),
+    ]
+    """
+    Private replies to comments the account sent through automations in the last 60 minutes, against `hourlyCap`.
+    """
+
+    hourly_cap: typing_extensions.Annotated[
+        int,
+        FieldMetadata(alias="hourlyCap"),
+        pydantic.Field(
+            alias="hourlyCap",
+            description="Private replies to comments an account sends through automations in any 60 minutes at most; more wait for room, within Meta's 7 days. Messages to people who wrote to the account or tapped a button do not count and never wait for it.",
+        ),
+    ]
+    """
+    Private replies to comments an account sends through automations in any 60 minutes at most; more wait for room, within Meta's 7 days. Messages to people who wrote to the account or tapped a button do not count and never wait for it.
+    """
+
     sent_today: typing_extensions.Annotated[
         int,
         FieldMetadata(alias="sentToday"),
         pydantic.Field(
             alias="sentToday",
-            description="Messages the account sent through automations in the last 24 hours, against the daily cap.",
+            description="Messages the account sent through automations in the last 24 hours, of every kind.",
         ),
     ]
     """
-    Messages the account sent through automations in the last 24 hours, against the daily cap.
+    Messages the account sent through automations in the last 24 hours, of every kind.
     """
 
     daily_cap: typing_extensions.Annotated[
@@ -99,11 +123,11 @@ class CommentAutomationStats(UniversalBaseModel):
         FieldMetadata(alias="dailyCap"),
         pydantic.Field(
             alias="dailyCap",
-            description="Messages an account sends through automations in 24 hours at most; more wait for room, within Meta's 7 days.",
+            description="What `hourlyCap` adds up to in 24 hours. There is no limit a day of its own since 2026-12-28: read `hourlyCap`.",
         ),
     ]
     """
-    Messages an account sends through automations in 24 hours at most; more wait for room, within Meta's 7 days.
+    What `hourlyCap` adds up to in 24 hours. There is no limit a day of its own since 2026-12-28: read `hourlyCap`.
     """
 
     if IS_PYDANTIC_V2:
