@@ -61,7 +61,7 @@ class Message(UniversalBaseModel):
 
     liked: typing.Optional[bool] = pydantic.Field(default=None)
     """
-    Comments on Facebook, TikTok, LinkedIn Pages and Telegram: whether the account likes it (`Like a comment`). Null elsewhere, where Rizamo does not like comments.
+    Comments on Facebook, TikTok, LinkedIn Pages, Telegram and Mastodon (a favourite): whether the account likes it (`Like a comment`). Null elsewhere, where Rizamo does not like comments.
     """
 
     first: bool = pydantic.Field()

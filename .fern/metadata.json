@@ -7,10 +7,10 @@
       "class_name": "Rizamo"
     }
   },
-  "originGitCommit": "e2f88cf751211291b5d7ab456c76c944ecc11c69",
+  "originGitCommit": "2a3e8670691b62bb6ad7fbb4d6f6c1b37d0f8e6e",
   "originGitCommitIsDirty": false,
   "invokedBy": "ci",
-  "requestedVersion": "1.37.0",
+  "requestedVersion": "1.38.0",
   "ciProvider": "github",
-  "sdkVersion": "1.37.0"
+  "sdkVersion": "1.38.0"
 }

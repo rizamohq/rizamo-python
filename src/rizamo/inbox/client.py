@@ -59,7 +59,7 @@ class InboxClient:
             open: still needs an answer. done: answered or closed; a new message opens it again.
 
         kind : typing.Optional[ListInboxRequestKind]
-            comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages, LinkedIn Pages (as their administrator), Bluesky accounts and X accounts with their mentions on read them today.
+            comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages, LinkedIn Pages (as their administrator), Bluesky and Mastodon accounts, and X accounts with their mentions on read them today.
 
         profile_id : typing.Optional[str]
             Only this profile's (`prof_`): one brand or client, from List profiles. A profile you do not reach is refused as not found.
@@ -282,7 +282,7 @@ class InboxClient:
             Files the reply carries, by media id (`med_`, from Add media). Under a comment on Facebook or TikTok: one image, with `text` or without on Facebook (JPEG or PNG, 10 MB), instead of `text` on TikTok (JPEG, PNG or WebP, 5 MB, from 360 by 360 to 1080 by 1920 pixels). In private messages on Instagram and Facebook: up to 10 JPEG or PNG images (8 MB each), or one MP4 or MOV video (25 MB); with `text`, they go out first, as a message of their own, and the answer is the text's. Refused elsewhere.
 
         reply_to : typing.Optional[str]
-            The id of the message in this thread (`msg_`) the reply answers. In private messages on Instagram and Facebook, the network shows it quoted above the reply. Under comments on Threads, Bluesky, X and Telegram, the reply goes under that comment instead of the thread's first. Refused elsewhere, where every reply goes under the first comment.
+            The id of the message in this thread (`msg_`) the reply answers. In private messages on Instagram and Facebook, the network shows it quoted above the reply. Under comments on Threads, Bluesky, X, Telegram and Mastodon, the reply goes under that comment instead of the thread's first. Refused elsewhere, where every reply goes under the first comment.
 
         mention : typing.Optional[str]
             Comments on a Facebook or LinkedIn Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when the network does not say who wrote it.
@@ -512,7 +512,7 @@ class InboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Message:
         """
-        Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+        Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, on Mastodon, where it is a favourite, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 
         Parameters
         ----------
@@ -641,7 +641,7 @@ class AsyncInboxClient:
             open: still needs an answer. done: answered or closed; a new message opens it again.
 
         kind : typing.Optional[ListInboxRequestKind]
-            comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages, LinkedIn Pages (as their administrator), Bluesky accounts and X accounts with their mentions on read them today.
+            comment: a first comment on a post, with the replies under it. dm: private messages with one person. review: a Google Business Profile review (the first message), with the business's one reply, which replying again replaces. mention: a caption or comment by someone else, on another account's post, that @mentions the account (the first message), with the account's replies under it; Instagram accounts connected through Facebook, TikTok accounts, Facebook Pages, LinkedIn Pages (as their administrator), Bluesky and Mastodon accounts, and X accounts with their mentions on read them today.
 
         profile_id : typing.Optional[str]
             Only this profile's (`prof_`): one brand or client, from List profiles. A profile you do not reach is refused as not found.
@@ -898,7 +898,7 @@ class AsyncInboxClient:
             Files the reply carries, by media id (`med_`, from Add media). Under a comment on Facebook or TikTok: one image, with `text` or without on Facebook (JPEG or PNG, 10 MB), instead of `text` on TikTok (JPEG, PNG or WebP, 5 MB, from 360 by 360 to 1080 by 1920 pixels). In private messages on Instagram and Facebook: up to 10 JPEG or PNG images (8 MB each), or one MP4 or MOV video (25 MB); with `text`, they go out first, as a message of their own, and the answer is the text's. Refused elsewhere.
 
         reply_to : typing.Optional[str]
-            The id of the message in this thread (`msg_`) the reply answers. In private messages on Instagram and Facebook, the network shows it quoted above the reply. Under comments on Threads, Bluesky, X and Telegram, the reply goes under that comment instead of the thread's first. Refused elsewhere, where every reply goes under the first comment.
+            The id of the message in this thread (`msg_`) the reply answers. In private messages on Instagram and Facebook, the network shows it quoted above the reply. Under comments on Threads, Bluesky, X, Telegram and Mastodon, the reply goes under that comment instead of the thread's first. Refused elsewhere, where every reply goes under the first comment.
 
         mention : typing.Optional[str]
             Comments on a Facebook or LinkedIn Page's posts only: the id of a message in this thread (`msg_`) whose writer the reply tags. Their name goes before the text, so leave it out of `text`. Refused, with nothing sent, on other networks and kinds, for the account's own messages, and when the network does not say who wrote it.
@@ -1167,7 +1167,7 @@ class AsyncInboxClient:
         request_options: typing.Optional[RequestOptions] = None,
     ) -> Message:
         """
-        Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
+        Likes the comment, or takes the like back (`liked: false`), then records it on the message. It works on Facebook and LinkedIn Pages and on TikTok, where the like is the account's, on Mastodon, where it is a favourite, and on Telegram, where it is Rizamo's bot's 👍 reaction, on comments by others than the account; other networks refuse it. Errors: 400, before any call, when it is not a comment (a message, or a mention on another account's post) or its network does not allow it for this comment, with why (`moderationProblem`); 422 `capability_missing` when the account's login does not allow managing comments (on Threads, until Meta approves Rizamo's access to replies); 409 when the account needs a new login or is not active, the reply is still sending, or the network refused, with its reason; 404 for a thread or comment the caller does not reach.
 
         Parameters
         ----------
