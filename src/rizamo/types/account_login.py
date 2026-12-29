@@ -17,6 +17,7 @@ AccountLogin = typing.Union[
         "x",
         "discord",
         "mastodon",
+        "slack",
     ],
     typing.Any,
 ]

@@ -17,6 +17,7 @@ Network = typing.Union[
         "telegram",
         "discord",
         "mastodon",
+        "slack",
     ],
     typing.Any,
 ]

@@ -214,6 +214,8 @@ if typing.TYPE_CHECKING:
     from .queue_posts_item import QueuePostsItem
     from .queue_slot import QueueSlot
     from .queue_slot_weekday import QueueSlotWeekday
+    from .slack_channel import SlackChannel
+    from .slack_channels import SlackChannels
     from .target_edit import TargetEdit
     from .target_edit_result import TargetEditResult
     from .target_options import TargetOptions
@@ -242,6 +244,7 @@ if typing.TYPE_CHECKING:
     from .target_options_mastodon_poll import TargetOptionsMastodonPoll
     from .target_options_mastodon_visibility import TargetOptionsMastodonVisibility
     from .target_options_pinterest import TargetOptionsPinterest
+    from .target_options_slack import TargetOptionsSlack
     from .target_options_telegram import TargetOptionsTelegram
     from .target_options_telegram_format import TargetOptionsTelegramFormat
     from .target_options_threads import TargetOptionsThreads
@@ -500,6 +503,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "QueuePostsItem": ".queue_posts_item",
     "QueueSlot": ".queue_slot",
     "QueueSlotWeekday": ".queue_slot_weekday",
+    "SlackChannel": ".slack_channel",
+    "SlackChannels": ".slack_channels",
     "TargetEdit": ".target_edit",
     "TargetEditResult": ".target_edit_result",
     "TargetOptions": ".target_options",
@@ -528,6 +533,7 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetOptionsMastodonPoll": ".target_options_mastodon_poll",
     "TargetOptionsMastodonVisibility": ".target_options_mastodon_visibility",
     "TargetOptionsPinterest": ".target_options_pinterest",
+    "TargetOptionsSlack": ".target_options_slack",
     "TargetOptionsTelegram": ".target_options_telegram",
     "TargetOptionsTelegramFormat": ".target_options_telegram_format",
     "TargetOptionsThreads": ".target_options_threads",
@@ -810,6 +816,8 @@ __all__ = [
     "QueuePostsItem",
     "QueueSlot",
     "QueueSlotWeekday",
+    "SlackChannel",
+    "SlackChannels",
     "TargetEdit",
     "TargetEditResult",
     "TargetOptions",
@@ -838,6 +846,7 @@ __all__ = [
     "TargetOptionsMastodonPoll",
     "TargetOptionsMastodonVisibility",
     "TargetOptionsPinterest",
+    "TargetOptionsSlack",
     "TargetOptionsTelegram",
     "TargetOptionsTelegramFormat",
     "TargetOptionsThreads",

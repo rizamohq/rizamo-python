@@ -15,6 +15,7 @@ from ..types.pinterest_board import PinterestBoard
 from ..types.pinterest_board_sections import PinterestBoardSections
 from ..types.pinterest_boards import PinterestBoards
 from ..types.public_account import PublicAccount
+from ..types.slack_channels import SlackChannels
 from ..types.tik_tok_creator_info import TikTokCreatorInfo
 from .raw_client import AsyncRawAccountsClient, RawAccountsClient
 from .types.list_accounts_request_status import ListAccountsRequestStatus
@@ -393,6 +394,37 @@ class AccountsClient:
         )
         """
         _response = self._raw_client.discord_channels(id, request_options=request_options)
+        return _response.data
+
+    def slack_channels(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> SlackChannels:
+        """
+        The public channels of a Slack account's workspace, read from Slack now and never kept. Every message goes to one channel, named by `options.slack.channelId`. Rizamo joins a public channel the first time it posts there. A private channel is never listed: once someone types `/invite @Rizamo` in it, its id or link works as the channel.
+
+        Parameters
+        ----------
+        id : str
+            The Slack account's id (`acc_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SlackChannels
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.accounts.slack_channels(
+            id="acc_01m9k6r2v8d3tcp5x7y9mqz4wj",
+        )
+        """
+        _response = self._raw_client.slack_channels(id, request_options=request_options)
         return _response.data
 
     def search_music(
@@ -1300,6 +1332,47 @@ class AsyncAccountsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.discord_channels(id, request_options=request_options)
+        return _response.data
+
+    async def slack_channels(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> SlackChannels:
+        """
+        The public channels of a Slack account's workspace, read from Slack now and never kept. Every message goes to one channel, named by `options.slack.channelId`. Rizamo joins a public channel the first time it posts there. A private channel is never listed: once someone types `/invite @Rizamo` in it, its id or link works as the channel.
+
+        Parameters
+        ----------
+        id : str
+            The Slack account's id (`acc_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        SlackChannels
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.accounts.slack_channels(
+                id="acc_01m9k6r2v8d3tcp5x7y9mqz4wj",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.slack_channels(id, request_options=request_options)
         return _response.data
 
     async def search_music(

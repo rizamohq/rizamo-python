@@ -501,7 +501,7 @@ client.profiles.set_queue(
 </details>
 
 ## Accounts
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L54-L106">list</a>(...) -> ListAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L55-L107">list</a>(...) -> ListAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -598,7 +598,7 @@ client.accounts.list(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L108-L137">get</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L109-L138">get</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -671,7 +671,7 @@ client.accounts.get(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L139-L168">remove</a>(...) -> AccountRemoved</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L140-L169">remove</a>(...) -> AccountRemoved</code></summary>
 <dl>
 <dd>
 
@@ -744,7 +744,7 @@ client.accounts.remove(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L170-L203">update</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L171-L204">update</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -826,7 +826,7 @@ client.accounts.update(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L205-L236">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L206-L237">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
 <dl>
 <dd>
 
@@ -899,7 +899,7 @@ client.accounts.tiktok_creator_info(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L238-L267">pinterest_boards</a>(...) -> PinterestBoards</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L239-L268">pinterest_boards</a>(...) -> PinterestBoards</code></summary>
 <dl>
 <dd>
 
@@ -972,7 +972,7 @@ client.accounts.pinterest_boards(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L269-L328">create_pinterest_board</a>(...) -> PinterestBoard</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L270-L329">create_pinterest_board</a>(...) -> PinterestBoard</code></summary>
 <dl>
 <dd>
 
@@ -1072,7 +1072,7 @@ client.accounts.create_pinterest_board(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L330-L365">pinterest_board_sections</a>(...) -> PinterestBoardSections</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L331-L366">pinterest_board_sections</a>(...) -> PinterestBoardSections</code></summary>
 <dl>
 <dd>
 
@@ -1154,7 +1154,7 @@ client.accounts.pinterest_board_sections(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L367-L396">discord_channels</a>(...) -> DiscordChannels</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L368-L397">discord_channels</a>(...) -> DiscordChannels</code></summary>
 <dl>
 <dd>
 
@@ -1227,7 +1227,80 @@ client.accounts.discord_channels(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L398-L455">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L399-L428">slack_channels</a>(...) -> SlackChannels</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+The public channels of a Slack account's workspace, read from Slack now and never kept. Every message goes to one channel, named by `options.slack.channelId`. Rizamo joins a public channel the first time it posts there. A private channel is never listed: once someone types `/invite @Rizamo` in it, its id or link works as the channel.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.slack_channels(
+    id="acc_01m9k6r2v8d3tcp5x7y9mqz4wj",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The Slack account's id (`acc_`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L430-L487">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1341,7 +1414,7 @@ client.accounts.search_music(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L457-L500">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L489-L532">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1431,7 +1504,7 @@ client.accounts.search_places(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L502-L547">suggest_hashtags</a>(...) -> SuggestHashtagsAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L534-L579">suggest_hashtags</a>(...) -> SuggestHashtagsAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1521,7 +1594,7 @@ client.accounts.suggest_hashtags(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L549-L615">search_posts</a>(...) -> SearchPostsAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L581-L647">search_posts</a>(...) -> SearchPostsAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1637,7 +1710,7 @@ client.accounts.search_posts(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L617-L660">search_accounts</a>(...) -> SearchAccountsAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L649-L692">search_accounts</a>(...) -> SearchAccountsAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1727,7 +1800,7 @@ client.accounts.search_accounts(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L662-L705">public_account</a>(...) -> PublicAccount</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L694-L737">public_account</a>(...) -> PublicAccount</code></summary>
 <dl>
 <dd>
 
@@ -1817,7 +1890,7 @@ client.accounts.public_account(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L707-L782">search_x</a>(...) -> SearchXAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L739-L814">search_x</a>(...) -> SearchXAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1942,7 +2015,7 @@ client.accounts.search_x(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L784-L833">update_x</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L816-L865">update_x</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -2040,7 +2113,7 @@ client.accounts.update_x(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L835-L864">removal</a>(...) -> AccountRemoval</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L867-L896">removal</a>(...) -> AccountRemoval</code></summary>
 <dl>
 <dd>
 
@@ -2183,7 +2256,7 @@ client.connect.link(
 <dl>
 <dd>
 
-**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon: a Mastodon account on any server running Mastodon 4.3 or newer; name it with `server`, or the person is asked for it. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest is coming: until Rizamo offers it, a link for it is refused as not available yet. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon: a Mastodon account on any server running Mastodon 4.3 or newer; name it with `server`, or the person is asked for it. slack is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
     
 </dd>
 </dl>
