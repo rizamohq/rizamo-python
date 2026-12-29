@@ -33,11 +33,11 @@ class TargetOptionsThreads(UniversalBaseModel):
         FieldMetadata(alias="topicTag"),
         pydantic.Field(
             alias="topicTag",
-            description="The post's topic, 1 to 50 characters, without periods (.) or ampersands (&). One per post.",
+            description="The post's topic, 1 to 50 characters, without periods (.) or ampersands (&). One per post. Threads refuses a video whose text's first hashtag is not its topic: it then goes out without the topic, and its target's `error` says so.",
         ),
     ] = None
     """
-    The post's topic, 1 to 50 characters, without periods (.) or ampersands (&). One per post.
+    The post's topic, 1 to 50 characters, without periods (.) or ampersands (&). One per post. Threads refuses a video whose text's first hashtag is not its topic: it then goes out without the topic, and its target's `error` says so.
     """
 
     reply_control: typing_extensions.Annotated[
