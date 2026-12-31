@@ -26,11 +26,12 @@ class BillingPrice(UniversalBaseModel):
         float,
         FieldMetadata(alias="nextAccount"),
         pydantic.Field(
-            alias="nextAccount", description="What one more account adds per period, before any discount and tax."
+            alias="nextAccount",
+            description="What one more account adds per period, before any discount and tax. The first charge, when it connects, is only for the rest of the period.",
         ),
     ]
     """
-    What one more account adds per period, before any discount and tax.
+    What one more account adds per period, before any discount and tax. The first charge, when it connects, is only for the rest of the period.
     """
 
     discount_percent: typing_extensions.Annotated[

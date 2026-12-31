@@ -3,6 +3,8 @@
 import typing
 
 PostFormat = typing.Union[
-    typing.Literal["feed", "carousel", "reel", "story", "video", "short", "photo", "document", "pin", "event", "offer"],
+    typing.Literal[
+        "feed", "carousel", "reel", "story", "video", "short", "photo", "document", "pin", "event", "offer", "article"
+    ],
     typing.Any,
 ]

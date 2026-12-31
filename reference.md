@@ -501,7 +501,7 @@ client.profiles.set_queue(
 </details>
 
 ## Accounts
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L55-L107">list</a>(...) -> ListAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L56-L108">list</a>(...) -> ListAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -562,7 +562,7 @@ client.accounts.list(
 <dl>
 <dd>
 
-**status:** `typing.Optional[ListAccountsRequestStatus]` — connected: works. expiring: reconnect before `reconnectBy`. disconnected: the network revoked access; reconnect to publish again.
+**status:** `typing.Optional[ListAccountsRequestStatus]` — Only the accounts in one state; left out, every account. connected: works, its login not about to end. expiring: works too, until `reconnectBy`. disconnected: needs a new login to publish.
     
 </dd>
 </dl>
@@ -598,7 +598,7 @@ client.accounts.list(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L109-L138">get</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L110-L139">get</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -671,7 +671,7 @@ client.accounts.get(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L140-L169">remove</a>(...) -> AccountRemoved</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L141-L170">remove</a>(...) -> AccountRemoved</code></summary>
 <dl>
 <dd>
 
@@ -744,7 +744,7 @@ client.accounts.remove(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L171-L204">update</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L172-L205">update</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -826,7 +826,7 @@ client.accounts.update(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L206-L237">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L207-L238">tiktok_creator_info</a>(...) -> TikTokCreatorInfo</code></summary>
 <dl>
 <dd>
 
@@ -899,7 +899,7 @@ client.accounts.tiktok_creator_info(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L239-L268">pinterest_boards</a>(...) -> PinterestBoards</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L240-L269">pinterest_boards</a>(...) -> PinterestBoards</code></summary>
 <dl>
 <dd>
 
@@ -972,7 +972,7 @@ client.accounts.pinterest_boards(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L270-L329">create_pinterest_board</a>(...) -> PinterestBoard</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L271-L330">create_pinterest_board</a>(...) -> PinterestBoard</code></summary>
 <dl>
 <dd>
 
@@ -1072,7 +1072,7 @@ client.accounts.create_pinterest_board(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L331-L366">pinterest_board_sections</a>(...) -> PinterestBoardSections</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L332-L367">pinterest_board_sections</a>(...) -> PinterestBoardSections</code></summary>
 <dl>
 <dd>
 
@@ -1154,7 +1154,7 @@ client.accounts.pinterest_board_sections(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L368-L397">discord_channels</a>(...) -> DiscordChannels</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L369-L398">discord_channels</a>(...) -> DiscordChannels</code></summary>
 <dl>
 <dd>
 
@@ -1227,7 +1227,7 @@ client.accounts.discord_channels(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L399-L428">slack_channels</a>(...) -> SlackChannels</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L400-L429">slack_channels</a>(...) -> SlackChannels</code></summary>
 <dl>
 <dd>
 
@@ -1300,7 +1300,80 @@ client.accounts.slack_channels(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L430-L487">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L431-L460">wordpress_site</a>(...) -> WordPressSite</code></summary>
+<dl>
+<dd>
+
+#### 📝 Description
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+What an article on a WordPress account chooses from, read from the site now and never kept: its categories, who an article can be by, the SEO plugin it uses, its time zone, and what the connected user's role lets Rizamo do there.
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### 🔌 Usage
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+```python
+from rizamo import Rizamo
+from rizamo.environment import RizamoEnvironment
+
+client = Rizamo(
+    api_key="<token>",
+    environment=RizamoEnvironment.PRODUCTION,
+)
+
+client.accounts.wordpress_site(
+    id="acc_01mdq4t8h2k6rbv9n3x5wyz7cf",
+)
+
+```
+</dd>
+</dl>
+</dd>
+</dl>
+
+#### ⚙️ Parameters
+
+<dl>
+<dd>
+
+<dl>
+<dd>
+
+**id:** `str` — The WordPress account's id (`acc_`).
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
+**request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
+    
+</dd>
+</dl>
+</dd>
+</dl>
+
+
+</dd>
+</dl>
+</details>
+
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L462-L519">search_music</a>(...) -> SearchMusicAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1414,7 +1487,7 @@ client.accounts.search_music(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L489-L532">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L521-L564">search_places</a>(...) -> SearchPlacesAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1504,7 +1577,7 @@ client.accounts.search_places(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L534-L579">suggest_hashtags</a>(...) -> SuggestHashtagsAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L566-L611">suggest_hashtags</a>(...) -> SuggestHashtagsAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1594,7 +1667,7 @@ client.accounts.suggest_hashtags(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L581-L647">search_posts</a>(...) -> SearchPostsAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L613-L679">search_posts</a>(...) -> SearchPostsAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1710,7 +1783,7 @@ client.accounts.search_posts(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L649-L692">search_accounts</a>(...) -> SearchAccountsAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L681-L724">search_accounts</a>(...) -> SearchAccountsAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -1800,7 +1873,7 @@ client.accounts.search_accounts(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L694-L737">public_account</a>(...) -> PublicAccount</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L726-L769">public_account</a>(...) -> PublicAccount</code></summary>
 <dl>
 <dd>
 
@@ -1890,7 +1963,7 @@ client.accounts.public_account(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L739-L814">search_x</a>(...) -> SearchXAccountsResponse</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L771-L846">search_x</a>(...) -> SearchXAccountsResponse</code></summary>
 <dl>
 <dd>
 
@@ -2015,7 +2088,7 @@ client.accounts.search_x(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L816-L865">update_x</a>(...) -> Account</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L848-L897">update_x</a>(...) -> Account</code></summary>
 <dl>
 <dd>
 
@@ -2113,7 +2186,7 @@ client.accounts.update_x(
 </dl>
 </details>
 
-<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L867-L896">removal</a>(...) -> AccountRemoval</code></summary>
+<details><summary><code>client.accounts.<a href="src/rizamo/accounts/client.py#L899-L928">removal</a>(...) -> AccountRemoval</code></summary>
 <dl>
 <dd>
 
@@ -2256,7 +2329,7 @@ client.connect.link(
 <dl>
 <dd>
 
-**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest: the Pinterest account that logs in, business or personal. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon: a Mastodon account on any server running Mastodon 4.3 or newer; name it with `server`, or the person is asked for it. slack: a Slack workspace the person adds Rizamo to, from Slack's own page; the workspace may ask an admin to approve it. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest: the Pinterest account that logs in, business or personal. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon: a Mastodon account on any server running Mastodon 4.3 or newer; name it with `server`, or the person is asked for it. slack: a Slack workspace the person adds Rizamo to, from Slack's own page; the workspace may ask an admin to approve it. wordpress is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
     
 </dd>
 </dl>
@@ -2296,7 +2369,7 @@ client.connect.link(
 <dl>
 <dd>
 
-**server:** `typing.Optional[str]` — With `mastodon` only: the account's server (`mastodon.social`) or its full handle (`@name@mastodon.social`). Left out, a Rizamo page asks the person for it. Refused with another network, and with `connectionId`, whose login has its server.
+**server:** `typing.Optional[str]` — Where the person logs in, with `mastodon` and `wordpress` only. `mastodon`: the account's server (`mastodon.social`) or its full handle (`@name@mastodon.social`). `wordpress`: the site's address (`example.com`). Left out, a Rizamo page asks the person for it. Refused with another network, and with `connectionId`, whose login has its own.
     
 </dd>
 </dl>
@@ -3507,7 +3580,7 @@ client.posts.delete(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L318-L411">update</a>(...) -> UpdatePostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L318-L416">update</a>(...) -> UpdatePostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3651,6 +3724,14 @@ client.posts.update(
 <dl>
 <dd>
 
+**overwrite:** `typing.Optional[bool]` — WordPress articles already live, with `applyToPublished`: write over what a person changed on the site since Rizamo last wrote the article. Left out, an article changed there is left as it is and its edit fails saying so.
+    
+</dd>
+</dl>
+
+<dl>
+<dd>
+
 **request_options:** `typing.Optional[RequestOptions]` — Request-specific configuration.
     
 </dd>
@@ -3663,7 +3744,7 @@ client.posts.update(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L413-L516">validate</a>(...) -> ValidatePostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L418-L521">validate</a>(...) -> ValidatePostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -3827,7 +3908,7 @@ client.posts.validate(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L518-L555">publish</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L523-L560">publish</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -3900,7 +3981,7 @@ client.posts.publish(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L557-L594">restore</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L562-L599">restore</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -3973,7 +4054,7 @@ client.posts.restore(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L596-L633">share</a>(...) -> SharePostsResponse</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L601-L638">share</a>(...) -> SharePostsResponse</code></summary>
 <dl>
 <dd>
 
@@ -4046,7 +4127,7 @@ client.posts.share(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L635-L672">unshare</a>(...) -> Post</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L640-L677">unshare</a>(...) -> Post</code></summary>
 <dl>
 <dd>
 
@@ -4119,7 +4200,7 @@ client.posts.unshare(
 </dl>
 </details>
 
-<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L674-L713">refresh_metrics</a>(...) -> MetricsRefresh</code></summary>
+<details><summary><code>client.posts.<a href="src/rizamo/posts/client.py#L679-L718">refresh_metrics</a>(...) -> MetricsRefresh</code></summary>
 <dl>
 <dd>
 

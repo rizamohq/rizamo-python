@@ -24,7 +24,7 @@ class Account(UniversalBaseModel):
     name: str
     status: AccountStatus = pydantic.Field()
     """
-    connected: works. expiring: reconnect before `reconnectBy`. disconnected: the network revoked access; reconnect to publish again.
+    connected: works. expiring: still works, until `reconnectBy`: reconnect before then. disconnected: the network revoked access; reconnect to publish again.
     """
 
     billing: AccountBilling

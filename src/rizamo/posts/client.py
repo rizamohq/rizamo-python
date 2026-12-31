@@ -329,6 +329,7 @@ class PostsClient:
         fields: typing.Optional[typing.Dict[str, typing.Optional[UpdatePostsRequestFieldsValue]]] = OMIT,
         targets: typing.Optional[typing.Sequence[UpdatePostsRequestTargetsItem]] = OMIT,
         apply_to_published: typing.Optional[bool] = OMIT,
+        overwrite: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdatePostsResponse:
         """
@@ -369,6 +370,9 @@ class PostsClient:
         apply_to_published : typing.Optional[bool]
             Also edit targets already live, where the network allows it. Each one's result is in `edits`.
 
+        overwrite : typing.Optional[bool]
+            WordPress articles already live, with `applyToPublished`: write over what a person changed on the site since Rizamo last wrote the article. Left out, an article changed there is left as it is and its edit fails saying so.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -406,6 +410,7 @@ class PostsClient:
             fields=fields,
             targets=targets,
             apply_to_published=apply_to_published,
+            overwrite=overwrite,
             request_options=request_options,
         )
         return _response.data
@@ -1041,6 +1046,7 @@ class AsyncPostsClient:
         fields: typing.Optional[typing.Dict[str, typing.Optional[UpdatePostsRequestFieldsValue]]] = OMIT,
         targets: typing.Optional[typing.Sequence[UpdatePostsRequestTargetsItem]] = OMIT,
         apply_to_published: typing.Optional[bool] = OMIT,
+        overwrite: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> UpdatePostsResponse:
         """
@@ -1080,6 +1086,9 @@ class AsyncPostsClient:
 
         apply_to_published : typing.Optional[bool]
             Also edit targets already live, where the network allows it. Each one's result is in `edits`.
+
+        overwrite : typing.Optional[bool]
+            WordPress articles already live, with `applyToPublished`: write over what a person changed on the site since Rizamo last wrote the article. Left out, an article changed there is left as it is and its edit fails saying so.
 
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
@@ -1125,6 +1134,7 @@ class AsyncPostsClient:
             fields=fields,
             targets=targets,
             apply_to_published=apply_to_published,
+            overwrite=overwrite,
             request_options=request_options,
         )
         return _response.data

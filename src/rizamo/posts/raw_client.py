@@ -767,6 +767,7 @@ class RawPostsClient:
         fields: typing.Optional[typing.Dict[str, typing.Optional[UpdatePostsRequestFieldsValue]]] = OMIT,
         targets: typing.Optional[typing.Sequence[UpdatePostsRequestTargetsItem]] = OMIT,
         apply_to_published: typing.Optional[bool] = OMIT,
+        overwrite: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> HttpResponse[UpdatePostsResponse]:
         """
@@ -807,6 +808,9 @@ class RawPostsClient:
         apply_to_published : typing.Optional[bool]
             Also edit targets already live, where the network allows it. Each one's result is in `edits`.
 
+        overwrite : typing.Optional[bool]
+            WordPress articles already live, with `applyToPublished`: write over what a person changed on the site since Rizamo last wrote the article. Left out, an article changed there is left as it is and its edit fails saying so.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -837,6 +841,7 @@ class RawPostsClient:
                     object_=targets, annotation=typing.Sequence[UpdatePostsRequestTargetsItem], direction="write"
                 ),
                 "applyToPublished": apply_to_published,
+                "overwrite": overwrite,
             },
             headers={
                 "content-type": "application/json",
@@ -2807,6 +2812,7 @@ class AsyncRawPostsClient:
         fields: typing.Optional[typing.Dict[str, typing.Optional[UpdatePostsRequestFieldsValue]]] = OMIT,
         targets: typing.Optional[typing.Sequence[UpdatePostsRequestTargetsItem]] = OMIT,
         apply_to_published: typing.Optional[bool] = OMIT,
+        overwrite: typing.Optional[bool] = OMIT,
         request_options: typing.Optional[RequestOptions] = None,
     ) -> AsyncHttpResponse[UpdatePostsResponse]:
         """
@@ -2847,6 +2853,9 @@ class AsyncRawPostsClient:
         apply_to_published : typing.Optional[bool]
             Also edit targets already live, where the network allows it. Each one's result is in `edits`.
 
+        overwrite : typing.Optional[bool]
+            WordPress articles already live, with `applyToPublished`: write over what a person changed on the site since Rizamo last wrote the article. Left out, an article changed there is left as it is and its edit fails saying so.
+
         request_options : typing.Optional[RequestOptions]
             Request-specific configuration.
 
@@ -2877,6 +2886,7 @@ class AsyncRawPostsClient:
                     object_=targets, annotation=typing.Sequence[UpdatePostsRequestTargetsItem], direction="write"
                 ),
                 "applyToPublished": apply_to_published,
+                "overwrite": overwrite,
             },
             headers={
                 "content-type": "application/json",

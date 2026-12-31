@@ -18,6 +18,7 @@ LinkConnectRequestNetwork = typing.Union[
         "discord",
         "mastodon",
         "slack",
+        "wordpress",
     ],
     typing.Any,
 ]

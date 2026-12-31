@@ -253,6 +253,8 @@ if typing.TYPE_CHECKING:
     from .target_options_tiktok import TargetOptionsTiktok
     from .target_options_tiktok_music import TargetOptionsTiktokMusic
     from .target_options_tiktok_privacy_level import TargetOptionsTiktokPrivacyLevel
+    from .target_options_wordpress import TargetOptionsWordpress
+    from .target_options_wordpress_body_format import TargetOptionsWordpressBodyFormat
     from .target_options_x import TargetOptionsX
     from .target_options_x_poll import TargetOptionsXPoll
     from .target_options_x_who_can_reply import TargetOptionsXWhoCanReply
@@ -292,6 +294,13 @@ if typing.TYPE_CHECKING:
     from .webhook_event_type import WebhookEventType
     from .webhook_replay import WebhookReplay
     from .webhook_secret import WebhookSecret
+    from .word_press_author import WordPressAuthor
+    from .word_press_category import WordPressCategory
+    from .word_press_site import WordPressSite
+    from .word_press_site_can import WordPressSiteCan
+    from .word_press_site_more import WordPressSiteMore
+    from .word_press_site_seo import WordPressSiteSeo
+    from .word_press_site_user import WordPressSiteUser
 _dynamic_imports: typing.Dict[str, str] = {
     "Account": ".account",
     "AccountAudience": ".account_audience",
@@ -542,6 +551,8 @@ _dynamic_imports: typing.Dict[str, str] = {
     "TargetOptionsTiktok": ".target_options_tiktok",
     "TargetOptionsTiktokMusic": ".target_options_tiktok_music",
     "TargetOptionsTiktokPrivacyLevel": ".target_options_tiktok_privacy_level",
+    "TargetOptionsWordpress": ".target_options_wordpress",
+    "TargetOptionsWordpressBodyFormat": ".target_options_wordpress_body_format",
     "TargetOptionsX": ".target_options_x",
     "TargetOptionsXPoll": ".target_options_x_poll",
     "TargetOptionsXWhoCanReply": ".target_options_x_who_can_reply",
@@ -581,6 +592,13 @@ _dynamic_imports: typing.Dict[str, str] = {
     "WebhookEventType": ".webhook_event_type",
     "WebhookReplay": ".webhook_replay",
     "WebhookSecret": ".webhook_secret",
+    "WordPressAuthor": ".word_press_author",
+    "WordPressCategory": ".word_press_category",
+    "WordPressSite": ".word_press_site",
+    "WordPressSiteCan": ".word_press_site_can",
+    "WordPressSiteMore": ".word_press_site_more",
+    "WordPressSiteSeo": ".word_press_site_seo",
+    "WordPressSiteUser": ".word_press_site_user",
 }
 
 
@@ -855,6 +873,8 @@ __all__ = [
     "TargetOptionsTiktok",
     "TargetOptionsTiktokMusic",
     "TargetOptionsTiktokPrivacyLevel",
+    "TargetOptionsWordpress",
+    "TargetOptionsWordpressBodyFormat",
     "TargetOptionsX",
     "TargetOptionsXPoll",
     "TargetOptionsXWhoCanReply",
@@ -894,4 +914,11 @@ __all__ = [
     "WebhookEventType",
     "WebhookReplay",
     "WebhookSecret",
+    "WordPressAuthor",
+    "WordPressCategory",
+    "WordPressSite",
+    "WordPressSiteCan",
+    "WordPressSiteMore",
+    "WordPressSiteSeo",
+    "WordPressSiteUser",
 ]

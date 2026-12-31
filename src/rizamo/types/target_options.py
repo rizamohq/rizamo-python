@@ -16,6 +16,7 @@ from .target_options_slack import TargetOptionsSlack
 from .target_options_telegram import TargetOptionsTelegram
 from .target_options_threads import TargetOptionsThreads
 from .target_options_tiktok import TargetOptionsTiktok
+from .target_options_wordpress import TargetOptionsWordpress
 from .target_options_x import TargetOptionsX
 from .target_options_youtube import TargetOptionsYoutube
 
@@ -39,6 +40,7 @@ class TargetOptions(UniversalBaseModel):
     discord: typing.Optional[TargetOptionsDiscord] = None
     mastodon: typing.Optional[TargetOptionsMastodon] = None
     slack: typing.Optional[TargetOptionsSlack] = None
+    wordpress: typing.Optional[TargetOptionsWordpress] = None
 
     if IS_PYDANTIC_V2:
         model_config: typing.ClassVar[pydantic.ConfigDict] = pydantic.ConfigDict(extra="allow", frozen=True)  # type: ignore # Pydantic v2

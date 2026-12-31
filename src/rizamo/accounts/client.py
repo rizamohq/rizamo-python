@@ -17,6 +17,7 @@ from ..types.pinterest_boards import PinterestBoards
 from ..types.public_account import PublicAccount
 from ..types.slack_channels import SlackChannels
 from ..types.tik_tok_creator_info import TikTokCreatorInfo
+from ..types.word_press_site import WordPressSite
 from .raw_client import AsyncRawAccountsClient, RawAccountsClient
 from .types.list_accounts_request_status import ListAccountsRequestStatus
 from .types.list_accounts_response import ListAccountsResponse
@@ -70,7 +71,7 @@ class AccountsClient:
             Only this profile's (`prof_`): one brand or client, from List profiles. A profile you do not reach is refused as not found.
 
         status : typing.Optional[ListAccountsRequestStatus]
-            connected: works. expiring: reconnect before `reconnectBy`. disconnected: the network revoked access; reconnect to publish again.
+            Only the accounts in one state; left out, every account. connected: works, its login not about to end. expiring: works too, until `reconnectBy`. disconnected: needs a new login to publish.
 
         limit : typing.Optional[int]
             How many to return. Left out: every account.
@@ -425,6 +426,37 @@ class AccountsClient:
         )
         """
         _response = self._raw_client.slack_channels(id, request_options=request_options)
+        return _response.data
+
+    def wordpress_site(self, id: str, *, request_options: typing.Optional[RequestOptions] = None) -> WordPressSite:
+        """
+        What an article on a WordPress account chooses from, read from the site now and never kept: its categories, who an article can be by, the SEO plugin it uses, its time zone, and what the connected user's role lets Rizamo do there.
+
+        Parameters
+        ----------
+        id : str
+            The WordPress account's id (`acc_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        WordPressSite
+            OK
+
+        Examples
+        --------
+        from rizamo import Rizamo
+
+        client = Rizamo(
+            api_key="YOUR_API_KEY",
+        )
+        client.accounts.wordpress_site(
+            id="acc_01mdq4t8h2k6rbv9n3x5wyz7cf",
+        )
+        """
+        _response = self._raw_client.wordpress_site(id, request_options=request_options)
         return _response.data
 
     def search_music(
@@ -929,7 +961,7 @@ class AsyncAccountsClient:
             Only this profile's (`prof_`): one brand or client, from List profiles. A profile you do not reach is refused as not found.
 
         status : typing.Optional[ListAccountsRequestStatus]
-            connected: works. expiring: reconnect before `reconnectBy`. disconnected: the network revoked access; reconnect to publish again.
+            Only the accounts in one state; left out, every account. connected: works, its login not about to end. expiring: works too, until `reconnectBy`. disconnected: needs a new login to publish.
 
         limit : typing.Optional[int]
             How many to return. Left out: every account.
@@ -1373,6 +1405,47 @@ class AsyncAccountsClient:
         asyncio.run(main())
         """
         _response = await self._raw_client.slack_channels(id, request_options=request_options)
+        return _response.data
+
+    async def wordpress_site(
+        self, id: str, *, request_options: typing.Optional[RequestOptions] = None
+    ) -> WordPressSite:
+        """
+        What an article on a WordPress account chooses from, read from the site now and never kept: its categories, who an article can be by, the SEO plugin it uses, its time zone, and what the connected user's role lets Rizamo do there.
+
+        Parameters
+        ----------
+        id : str
+            The WordPress account's id (`acc_`).
+
+        request_options : typing.Optional[RequestOptions]
+            Request-specific configuration.
+
+        Returns
+        -------
+        WordPressSite
+            OK
+
+        Examples
+        --------
+        import asyncio
+
+        from rizamo import AsyncRizamo
+
+        client = AsyncRizamo(
+            api_key="YOUR_API_KEY",
+        )
+
+
+        async def main() -> None:
+            await client.accounts.wordpress_site(
+                id="acc_01mdq4t8h2k6rbv9n3x5wyz7cf",
+            )
+
+
+        asyncio.run(main())
+        """
+        _response = await self._raw_client.wordpress_site(id, request_options=request_options)
         return _response.data
 
     async def search_music(
