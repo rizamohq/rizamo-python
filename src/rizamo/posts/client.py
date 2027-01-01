@@ -166,7 +166,7 @@ class PostsClient:
             The profile (`prof_`) the post is for: the brand whose accounts it goes to.
 
         text : str
-            The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`).
+            The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`). In a post that also goes to one WordPress site, `{{articleUrl}}` stands for the article's address: the accounts whose text has it go out once the article is live, with the address in its place. The article itself is in its target's `options.wordpress`.
 
         targets : typing.Sequence[CreatePostsRequestTargetsItem]
             Where the post goes, up to 100. Each target is one account and format: one Instagram account can take a reel and a story of the same post.
@@ -440,7 +440,7 @@ class PostsClient:
             The profile (`prof_`) the post is for: the brand whose accounts it goes to.
 
         text : str
-            The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`).
+            The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`). In a post that also goes to one WordPress site, `{{articleUrl}}` stands for the article's address: the accounts whose text has it go out once the article is live, with the address in its place. The article itself is in its target's `options.wordpress`.
 
         targets : typing.Sequence[ValidatePostsRequestTargetsItem]
             Where the post goes, up to 100. Each target is one account and format: one Instagram account can take a reel and a story of the same post.
@@ -860,7 +860,7 @@ class AsyncPostsClient:
             The profile (`prof_`) the post is for: the brand whose accounts it goes to.
 
         text : str
-            The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`).
+            The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`). In a post that also goes to one WordPress site, `{{articleUrl}}` stands for the article's address: the accounts whose text has it go out once the article is live, with the address in its place. The article itself is in its target's `options.wordpress`.
 
         targets : typing.Sequence[CreatePostsRequestTargetsItem]
             Where the post goes, up to 100. Each target is one account and format: one Instagram account can take a reel and a story of the same post.
@@ -1164,7 +1164,7 @@ class AsyncPostsClient:
             The profile (`prof_`) the post is for: the brand whose accounts it goes to.
 
         text : str
-            The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`).
+            The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`). In a post that also goes to one WordPress site, `{{articleUrl}}` stands for the article's address: the accounts whose text has it go out once the article is live, with the address in its place. The article itself is in its target's `options.wordpress`.
 
         targets : typing.Sequence[ValidatePostsRequestTargetsItem]
             Where the post goes, up to 100. Each target is one account and format: one Instagram account can take a reel and a story of the same post.

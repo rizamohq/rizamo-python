@@ -80,7 +80,7 @@ class PostTarget(UniversalBaseModel):
 
     waiting: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Why it is held back. While publishing: its account reached a daily posting limit, the network's (Instagram and Threads count posts from every app) or the one Rizamo keeps under it; Rizamo looks for room every hour, for up to 24 hours, then fails it. While pending (X): the team's balance does not cover all its calls, or this month's X spending reached the cap; it goes out on its own once the balance covers it (a top-up, or the next month), and a thread goes on from the part it reached. Null otherwise.
+    Why it is held back. While publishing: its account reached a daily posting limit, the network's (Instagram and Threads count posts from every app) or the one Rizamo keeps under it; Rizamo looks for room every hour, for up to 24 hours, then fails it. While pending (X): the team's balance does not cover all its calls, or this month's X spending reached the cap; it goes out on its own once the balance covers it (a top-up, or the next month), and a thread goes on from the part it reached. While pending, with `{{articleUrl}}` in its words: the post's WordPress article is not live yet; it goes out within a minute or so of it. Null otherwise.
     """
 
     removal: typing.Optional[PostTargetRemoval] = pydantic.Field(default=None)

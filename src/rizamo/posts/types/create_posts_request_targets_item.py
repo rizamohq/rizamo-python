@@ -28,7 +28,7 @@ class CreatePostsRequestTargetsItem(UniversalBaseModel):
 
     text: typing.Optional[str] = pydantic.Field(default=None)
     """
-    Its own text instead of the post's. Tags: on Facebook, `@[Name](<Page id>)` tags a Page; on LinkedIn, `@[Name](urn:li:organization:<id>)` does. Other networks show those as typed, so write them here, not in the post's `text`.
+    Its own text instead of the post's. Tags: on Facebook, `@[Name](<Page id>)` tags a Page; on LinkedIn, `@[Name](urn:li:organization:<id>)` does. Other networks show those as typed, so write them here, not in the post's `text`. `{{articleUrl}}` is the address of the post's WordPress article, as in the post's `text`.
     """
 
     media_ids: typing_extensions.Annotated[
@@ -46,11 +46,11 @@ class CreatePostsRequestTargetsItem(UniversalBaseModel):
         FieldMetadata(alias="firstComment"),
         pydantic.Field(
             alias="firstComment",
-            description="Posted as the first comment right after publishing: on Threads, the first reply. Not with a chain, whose next part is its first reply.",
+            description="Posted as the first comment right after publishing: on Threads, the first reply. Not with a chain, whose next part is its first reply. `{{articleUrl}}` works in it.",
         ),
     ] = None
     """
-    Posted as the first comment right after publishing: on Threads, the first reply. Not with a chain, whose next part is its first reply.
+    Posted as the first comment right after publishing: on Threads, the first reply. Not with a chain, whose next part is its first reply. `{{articleUrl}}` works in it.
     """
 
     chain: typing.Optional[typing.List[CreatePostsRequestTargetsItemChainItem]] = pydantic.Field(default=None)

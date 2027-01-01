@@ -2329,7 +2329,7 @@ client.connect.link(
 <dl>
 <dd>
 
-**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest: the Pinterest account that logs in, business or personal. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon: a Mastodon account on any server running Mastodon 4.3 or newer; name it with `server`, or the person is asked for it. slack: a Slack workspace the person adds Rizamo to, from Slack's own page; the workspace may ask an admin to approve it. wordpress is coming: until Rizamo offers it, a link for it is refused as not available yet. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
+**network:** `LinkConnectRequestNetwork` — Where the person logs in: instagram (Instagram Login, a professional account on its own), facebook (Facebook Login: Pages and the Instagram accounts linked to them), tiktok, threads, youtube or google (Google Business Profile: the locations the person owns or manages, each one account). bluesky: the Bluesky account that logs in, hosted by Bluesky (one on its own server connects in the web app). pinterest: the Pinterest account that logs in, business or personal. telegram: a channel or group the person adds Rizamo's bot to, from Telegram's own chat picker; they must be its owner or an admin. discord: a Discord server the person adds Rizamo's bot to, from Discord's own page; they need Manage Server there. mastodon: a Mastodon account on any server running Mastodon 4.3 or newer; name it with `server`, or the person is asked for it. slack: a Slack workspace the person adds Rizamo to, from Slack's own page; the workspace may ask an admin to approve it. wordpress: a WordPress site, on its own hosting or on WordPress.com; name its address with `server`, or the person is asked for it. They approve Rizamo on their own site, as a user who can publish. linkedin is LinkedIn's login: the person's own profile and the Pages they hold a posting role on.
     
 </dd>
 </dl>
@@ -3350,7 +3350,7 @@ client.posts.create(
 <dl>
 <dd>
 
-**text:** `str` — The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`).
+**text:** `str` — The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`). In a post that also goes to one WordPress site, `{{articleUrl}}` stands for the article's address: the accounts whose text has it go out once the article is live, with the address in its place. The article itself is in its target's `options.wordpress`.
     
 </dd>
 </dl>
@@ -3824,7 +3824,7 @@ client.posts.validate(
 <dl>
 <dd>
 
-**text:** `str` — The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`).
+**text:** `str` — The caption, on every target that has no text of its own. A draft may have none; to go out, each target needs a text or a file (or for Facebook a `link`). In a post that also goes to one WordPress site, `{{articleUrl}}` stands for the article's address: the accounts whose text has it go out once the article is live, with the address in its place. The article itself is in its target's `options.wordpress`.
     
 </dd>
 </dl>
